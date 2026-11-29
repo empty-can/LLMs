@@ -1005,7 +1005,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >   "mcpServers": {
 >     "brave-search": {
 >       "command": "npx",
->       "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+>       "args": ["-y", "@modelcontextprotocol/server-brave-search@0.6.2"],
 >       "env": {
 >         "BRAVE_API_KEY": "<PUT YOUR BRAVE API KEY>"
 >       }
@@ -6437,7 +6437,7 @@ The Filesystem Server and many other MCP servers require Node.js to run. Verify 
 node --version
 ```
 
-If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/). We recommend the LTS (Long Term Support) version for stability.
+If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/). We recommend the LTS (Long Term Support) version for stability. The Filesystem Server requires Node.js 24 or later.
 
 ## Understanding MCP Servers
 
@@ -6489,7 +6489,7 @@ Replace the contents of the configuration file with the following JSON structure
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/Users/username/Desktop",
         "/Users/username/Downloads"
       ]
@@ -6505,7 +6505,7 @@ Replace the contents of the configuration file with the following JSON structure
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "C:\\Users\\username\\Desktop",
         "C:\\Users\\username\\Downloads"
       ]
@@ -6523,8 +6523,14 @@ Replace `username` with your actual computer username. The paths listed in the `
 > * `"filesystem"`: A friendly name for the server that appears in Claude Desktop
 > * `"command": "npx"`: Uses Node.js's npx tool to run the server
 > * `"-y"`: Automatically confirms the installation of the server package
-> * `"@modelcontextprotocol/server-filesystem"`: The package name of the Filesystem Server
+> * `"@modelcontextprotocol/server-filesystem@2.4.1"`: The package name and exact version of the Filesystem Server
 > * The remaining arguments: Directories the server is allowed to access
+
+> [!NOTE]
+>
+> **Pin the Version**
+>
+> Always specify an exact version, as shown above. Check the package's [npm page](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem) for the current version, and update the pin when a security fix is released. The pin doesn't cover the package's dependencies. See [Local Server Security](/docs/2026-07-28/tutorials/security/local-server-security#check-provenance-before-you-install).
 
 > [!WARNING]
 >
@@ -6577,11 +6583,11 @@ If you encounter issues setting up or using the Filesystem Server, these solutio
 > 5. In your command line, try manually running the server (replacing `username` as you did in `claude_desktop_config.json`) to see if you get any errors:
 >
 > ```bash macOS/Linux theme={null}
-> npx -y @modelcontextprotocol/server-filesystem /Users/username/Desktop /Users/username/Downloads
+> npx -y @modelcontextprotocol/server-filesystem@2.4.1 /Users/username/Desktop /Users/username/Downloads
 > ```
 >
 > ```powershell Windows theme={null}
-> npx -y @modelcontextprotocol/server-filesystem C:\Users\username\Desktop C:\Users\username\Downloads
+> npx -y @modelcontextprotocol/server-filesystem@2.4.1 C:\Users\username\Desktop C:\Users\username\Downloads
 > ```
 
 > [accordion] Getting logs from Claude Desktop
@@ -6635,7 +6641,7 @@ If you encounter issues setting up or using the Filesystem Server, these solutio
 >       "command": "npx",
 >       "args": [
 >         "-y",
->         "@modelcontextprotocol/server-filesystem",
+>         "@modelcontextprotocol/server-filesystem@2.4.1",
 >         "C:\\Users\\username\\Desktop",
 >         "C:\\Users\\username\\Downloads"
 >       ],
@@ -8457,7 +8463,7 @@ For example in `claude_desktop_config.json`, use:
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/Users/username/data"
       ]
     }
@@ -13560,19 +13566,21 @@ Visit the MCP Registry at [registry.modelcontextprotocol.io](https://registry.mo
 TypeScript-based servers can be used directly with `npx`:
 
 ```bash theme={null}
-npx -y @modelcontextprotocol/server-memory
+npx -y @modelcontextprotocol/server-memory@2.2.2
 ```
 
 Python-based servers can be used with `uvx` (recommended) or `pip`:
 
 ```bash theme={null}
 # Using uvx
-uvx mcp-server-git
+uvx mcp-server-git@2026.11.27
 
 # Using pip
-pip install mcp-server-git
+pip install mcp-server-git==2026.11.27
 python -m mcp_server_git
 ```
+
+Always specify an exact version, as shown above. Check the package's npm or PyPI page for the current version, and update the pin when a security fix is released. The pin doesn't cover the package's dependencies. See [Local Server Security](/docs/tutorials/security/local-server-security#check-provenance-before-you-install).
 
 ### Configuring with Claude
 
@@ -13583,13 +13591,16 @@ To use an MCP server with Claude, add it to your configuration:
   "mcpServers": {
     "memory": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-memory"]
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.2"],
+      "env": {
+        "MEMORY_FILE_PATH": "/path/to/memory.jsonl"
+      }
     },
     "filesystem": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/path/to/allowed/files"
       ]
     }
@@ -13640,19 +13651,21 @@ Visit the MCP Registry at [registry.modelcontextprotocol.io](https://registry.mo
 TypeScript-based servers can be used directly with `npx`:
 
 ```bash theme={null}
-npx -y @modelcontextprotocol/server-memory
+npx -y @modelcontextprotocol/server-memory@2.2.2
 ```
 
 Python-based servers can be used with `uvx` (recommended) or `pip`:
 
 ```bash theme={null}
 # Using uvx
-uvx mcp-server-git
+uvx mcp-server-git@2026.11.27
 
 # Using pip
-pip install mcp-server-git
+pip install mcp-server-git==2026.11.27
 python -m mcp_server_git
 ```
+
+Always specify an exact version, as shown above. Check the package's npm or PyPI page for the current version, and update the pin when a security fix is released. The pin doesn't cover the package's dependencies. See [Local Server Security](/docs/tutorials/security/local-server-security#check-provenance-before-you-install).
 
 ### Configuring with Claude
 
@@ -13663,13 +13676,16 @@ To use an MCP server with Claude, add it to your configuration:
   "mcpServers": {
     "memory": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-memory"]
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.2"],
+      "env": {
+        "MEMORY_FILE_PATH": "/path/to/memory.jsonl"
+      }
     },
     "filesystem": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/path/to/allowed/files"
       ]
     }
@@ -24414,7 +24430,6 @@ This matrix shows which MCP clients support each [official extension](/extension
 | [ChatGPT](https://chatgpt.com/) | | | | [Partial](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) | | [Partial](https://developers.openai.com/plugins/build/mcp-events) |
 | [Cursor](https://cursor.com/) | | | | | | |
 | [Archestra.AI](https://www.archestra.ai/) | | | | | | |
-| [PostHog Code](https://posthog.com/code/) | | | | | | |
 | [Kiro Crew](https://kiro.dev/crew/) | | | | | | |
 | [fast-agent](https://github.com/evalstate/fast-agent) | | | | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) | | |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/docs/mcp-app-review.md) | | | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify) | | |
@@ -30876,7 +30891,7 @@ exploratory finance-specific extensions.
 | - | - | - | - | - |
 | Xin Fu | Bloomberg | [@imfing](https://github.com/imfing) | *TBD* | Participant |
 | Kengo Arao | Bloomberg | [@KengoA](https://github.com/KengoA) | *TBD* | Participant |
-| King Yew Choo | True Primary | [@kychooo](https://github.com/kychooo) | kychooo | Participant |
+| King Yew Choo | True Primary | [@kingyewchoo](https://github.com/kingyewchoo) | kingyewchoo | Participant |
 
 Open to anyone. Join the `#financial-services-ig` channel on the [MCP Contributors Discord](/community/communication#discord). Calls are
 open and no approval is required to attend or contribute. The group especially welcomes contributors from regulated institutions who can
