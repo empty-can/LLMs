@@ -151,7 +151,7 @@ pwsh -NoProfile -File .claude\scripts\register-doc-summary-task.ps1 -At 15:00
 ```
 タスクスケジューラ（毎週月曜 06:00・CC-WeeklySummaryBot）
   └─ run-weekly-summary.ps1
-       0. 14:30〜17:30（日次 bot・ja 追従 bot の時間帯）なら何もせず終了
+       0. 14:30〜17:30（日次 bot の時間帯）なら何もせず終了（手動の -IgnoreBusyWindow で解除）
        1. 前提チェック（tracked 未コミットなし・最大 20 分待つ）
        2. bot ブランチ bot/doc-summary を準備（main を取り込み）
        3. weekly_window.py で対象週を決める（JST 日曜 15:00 〜 土曜 15:00 の取り込み分。

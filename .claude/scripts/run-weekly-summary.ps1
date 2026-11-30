@@ -25,6 +25,10 @@
 .PARAMETER RestoreBranch
   終了時に開始前のブランチへ戻す（手動テスト時の利便）。
 
+.PARAMETER IgnoreBusyWindow
+  日次 bot の時間帯ガード（14:30〜17:30）を無視する。その日の日次 bot が終わっていることを
+  人が確かめたうえでの手動実行専用（スケジュール実行では付けない）。
+
 .NOTES
   - 取り込み（日次 bot の 15:00）とは時刻が離れているが、StartWhenAvailable で遅れて起動した場合に
     重なりうるため、起動直後に作業ツリーが汚れていれば最大 20 分待つ（ja 追従 bot と同じ）。
@@ -36,7 +40,8 @@ param(
     [string]$WeekStart,
     [switch]$Force,
     [switch]$DryRun,
-    [switch]$RestoreBranch
+    [switch]$RestoreBranch,
+    [switch]$IgnoreBusyWindow
 )
 
 Set-StrictMode -Version Latest
@@ -55,8 +60,9 @@ $WINDOW_PY    = ".claude/skills/update-weekly-doc-summary/scripts/weekly_window.
 $GEN_MODEL    = "opus"
 # Skill が使うツール（単純コマンドのみ許可。SKILL.md の手順は単純コマンドで書いてある）
 $ALLOWED_TOOLS = "Read Write Edit Grep Bash(python:*) Bash(python3:*) Task Agent(weekly-summary-reviewer)"
-# 日次 bot（15:00 起動・所要は日により 1 時間超）と ja 追従 bot（15:30）が動く時間帯。
-# 両 bot は official-doc-update-summary を丸ごと add / checkout / clean するので、生成中に重なると
+# 日次 bot（15:00 起動・所要は日により 1 時間超）が動く時間帯。日次 bot と ja 追従 bot
+# （CC-DocJaFollowBot、2026-11-30 時点で日曜 20:00）は official-doc-update-summary を丸ごと
+# add / checkout / clean するので、生成中に重なると
 # 未レビューの weekly.md を取り込まれたり消されたりする。この時間帯に起動したら何もせず終える
 # （見送った週は、次回の実行が weekly.md の次の週から順に作るので取りこぼさない）。
 $BUSY_FROM = "14:30"
@@ -123,8 +129,8 @@ $skipped     = $false
 try {
     # 0. 他の bot の時間帯なら起動しない（-WeekStart 指定の手動実行でも同じ）
     $now = (Get-Date).ToString('HH:mm')
-    if ($now -ge $BUSY_FROM -and $now -lt $BUSY_TO) {
-        Write-Log "日次 bot・ja 追従 bot の時間帯（$BUSY_FROM 〜 $BUSY_TO）のため起動しない。次回の実行で未作成の週から作る" "WARN"
+    if ($now -ge $BUSY_FROM -and $now -lt $BUSY_TO -and -not $IgnoreBusyWindow) {
+        Write-Log "日次 bot の時間帯（$BUSY_FROM 〜 $BUSY_TO）のため起動しない。次回の実行で未作成の週から作る" "WARN"
         $skipped = $true
         return
     }
