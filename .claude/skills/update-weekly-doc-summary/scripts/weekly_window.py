@@ -286,8 +286,11 @@ def main() -> int:
     if a.candidates:
         info["candidates"] = write_candidates(Path(a.candidates), iso_week, sunday, saturday, new, bodies)
 
-    json.dump(info, sys.stdout, ensure_ascii=False, indent=2)
-    sys.stdout.write("\n")
+    text = json.dumps(info, ensure_ascii=False, indent=2) + "\n"
+    sys.stdout.write(text)
+    if a.json:
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.json).write_text(text, encoding="utf-8", newline="\n")
     return 0
 
 
