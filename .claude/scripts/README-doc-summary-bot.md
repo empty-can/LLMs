@@ -151,17 +151,21 @@ pwsh -NoProfile -File .claude\scripts\register-doc-summary-task.ps1 -At 15:00
 ```
 タスクスケジューラ（毎週月曜 06:00・CC-WeeklySummaryBot）
   └─ run-weekly-summary.ps1
+       0. 14:30〜17:30（日次 bot・ja 追従 bot の時間帯）なら何もせず終了
        1. 前提チェック（tracked 未コミットなし・最大 20 分待つ）
        2. bot ブランチ bot/doc-summary を準備（main を取り込み）
        3. weekly_window.py で対象週を決める（JST 日曜 15:00 〜 土曜 15:00 の取り込み分。
           base/head は履歴上の commit で決まり、HEAD には依存しない）
-          ※ weekly.md が既に対象週なら終了（-Force で作り直し）
+          ※ weekly.md の次の週から締め済みの直近週まで、古い順に最大 4 週を作る（見送り・停止の週も拾う）
           ※ 公式 What's new（en/whats-new.md）が Week 38 以降を載せていたら WARN を残す
-       4. claude -p（Opus）で /update-weekly-doc-summary --week-start <日曜> --automated
-            └─ weekly-summary-reviewer（Sonnet）で第三者レビュー（無人時必須・最大 3 回）
-       5. weekly.md が対象週を指しているか検証。失敗なら weekly.md と archives/weekly/ を HEAD に戻す
-       6. weekly.md と archives/weekly/ だけを commit
-       7. bot ブランチ限定 push（日次 bot と同じ Invoke-BotPush）
+       週ごとに:
+       4. 前回の作業ファイル（draft.json 等）を消す
+       5. claude -p（Opus）で /update-weekly-doc-summary --week-start <日曜> --automated
+            └─ 下書き → 機械検査 → weekly-summary-reviewer（Sonnet）のレビュー（最大 3 回）→ PASS なら整形
+       6. review-verdict.txt が PASS で、対象週のファイルが書かれているか検証。
+          失敗なら weekly.md と archives/weekly/ を HEAD に戻して中止
+       7. weekly.md と archives/weekly/ だけを commit
+       8. bot ブランチ限定 push（日次 bot と同じ Invoke-BotPush）
 ```
 
 | ファイル | 役割 |
