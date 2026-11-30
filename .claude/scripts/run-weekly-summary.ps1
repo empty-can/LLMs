@@ -55,6 +55,13 @@ $WINDOW_PY    = ".claude/skills/update-weekly-doc-summary/scripts/weekly_window.
 $GEN_MODEL    = "opus"
 # Skill が使うツール（単純コマンドのみ許可。SKILL.md の手順は単純コマンドで書いてある）
 $ALLOWED_TOOLS = "Read Write Edit Grep Bash(python:*) Bash(python3:*) Task Agent(weekly-summary-reviewer)"
+# 日次 bot（15:00 起動・所要は日により 1 時間超）と ja 追従 bot（15:30）が動く時間帯。
+# 両 bot は official-doc-update-summary を丸ごと add / checkout / clean するので、生成中に重なると
+# 未レビューの weekly.md を取り込まれたり消されたりする。この時間帯に起動したら何もせず終える
+# （見送った週は、次回の実行が weekly.md の次の週から順に作るので取りこぼさない）。
+$BUSY_FROM = "14:30"
+$BUSY_TO   = "17:30"
+$MAX_WEEKS_PER_RUN = 4
 $DIRTY_WAIT_MAX_MINUTES  = 20
 $DIRTY_WAIT_POLL_SECONDS = 120
 
@@ -90,6 +97,20 @@ function Get-WeeklyStart {
     if ($m) { return $m.Matches[0].Groups[1].Value } else { return $null }
 }
 
+# weekly_window.py を実行して範囲の JSON を返す（--summary-dir で前週の covered_versions を自動で除く）
+function Get-Window {
+    param([string[]]$WinArgs)
+    $py = Resolve-PythonExe
+    New-Item -ItemType Directory -Force -Path $WORK_DIR | Out-Null
+    $probe = Join-Path $WORK_DIR "probe-window.json"
+    Remove-Item $probe -ErrorAction SilentlyContinue
+    $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $out = & $py $WINDOW_PY @WinArgs --summary-dir $SUMMARY_DIR --json $probe 2>&1; $code = $LASTEXITCODE }
+    finally { $ErrorActionPreference = $prevEAP }
+    if ($code -ne 0 -or -not (Test-Path $probe)) { throw "weekly_window.py が失敗 (exit $code): $(@($out | ForEach-Object { $_.ToString() }) -join "`n")" }
+    return (Get-Content $probe -Raw -Encoding utf8 | ConvertFrom-Json)
+}
+
 # --- メイン -----------------------------------------------------------------
 Set-Location $REPO_ROOT
 Write-Log "=== run-weekly-summary 開始 (WeekStart=$WeekStart Force=$Force DryRun=$DryRun) ==="
@@ -100,6 +121,14 @@ $committed   = $false
 $skipped     = $false
 
 try {
+    # 0. 他の bot の時間帯なら起動しない（-WeekStart 指定の手動実行でも同じ）
+    $now = (Get-Date).ToString('HH:mm')
+    if ($now -ge $BUSY_FROM -and $now -lt $BUSY_TO) {
+        Write-Log "日次 bot・ja 追従 bot の時間帯（$BUSY_FROM 〜 $BUSY_TO）のため起動しない。次回の実行で未作成の週から作る" "WARN"
+        $skipped = $true
+        return
+    }
+
     # 1. 作業ツリー（tracked）がクリーンになるのを待つ
     $deadline = (Get-Date).AddMinutes($DIRTY_WAIT_MAX_MINUTES)
     $dirty = & git status --porcelain --untracked-files=no
@@ -121,18 +150,25 @@ try {
     }
 
     # 3. 対象週を決める（Skill と同じスクリプトで計算する）
-    $py = Resolve-PythonExe
-    New-Item -ItemType Directory -Force -Path $WORK_DIR | Out-Null
-    $probe = Join-Path $WORK_DIR "probe-window.json"
-    # 要素 1 つの配列は if 式の戻りでスカラーに潰れ、splat で渡らなくなるので型を固定する
-    [string[]]$winArgs = if ($WeekStart) { @("--week-start", $WeekStart) } else { @("--latest") }
-    $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    try { $out = & $py $WINDOW_PY @winArgs --summary-dir $SUMMARY_DIR --json $probe 2>&1; $code = $LASTEXITCODE }
-    finally { $ErrorActionPreference = $prevEAP }
-    if ($code -ne 0) { throw "weekly_window.py が失敗 (exit $code): $(@($out | ForEach-Object { $_.ToString() }) -join "`n")" }
-    $win = Get-Content $probe -Raw -Encoding utf8 | ConvertFrom-Json
-    $target = $win.week_start
-    Write-Log ("対象週: Week {0} ({1} 〜 {2}) 版 {3} 件 base={4} head={5}" -f $win.week, $win.week_start, $win.week_end, @($win.versions).Count, $win.base_commit.Substring(0,7), $win.head_commit.Substring(0,7))
+    #    -WeekStart が無ければ、weekly.md の次の週から締め済みの直近週までを順に作る
+    #    （PC が止まっていた週や、時間帯ガードで見送った週を取りこぼさないため）
+    $latest = Get-Window @("--latest")
+    $current = Get-WeeklyStart
+    $targets = @()
+    if ($WeekStart) {
+        $targets = @($WeekStart)
+    } elseif (-not $current) {
+        $targets = @($latest.week_start)
+    } else {
+        $d = ([datetime]::ParseExact($current, 'yyyy-MM-dd', $null)).AddDays(7)
+        $last = [datetime]::ParseExact($latest.week_start, 'yyyy-MM-dd', $null)
+        while ($d -le $last) { $targets += $d.ToString('yyyy-MM-dd'); $d = $d.AddDays(7) }
+        if ($targets.Count -eq 0 -and $Force) { $targets = @($current) }
+    }
+    if ($targets.Count -gt $MAX_WEEKS_PER_RUN) {
+        Write-Log ("未作成の週が {0} 週ある。古い順に {1} 週だけ作る（残りは次回）" -f $targets.Count, $MAX_WEEKS_PER_RUN) "WARN"
+        $targets = $targets[0..($MAX_WEEKS_PER_RUN - 1)]
+    }
 
     # 公式 What's new の再開検知（日次の取り込みが en/whats-new.md を取得している）。
     # 再開していたら、独自作成の週を公式の翻訳に差し替えるか人が判断するので、ログに残すだけにする。
@@ -144,12 +180,21 @@ try {
         }
     }
 
-    $current = Get-WeeklyStart
-    if ($current -eq $target -and -not $Force) {
-        Write-Log "weekly.md は既に Week $($win.week) を指している。スキップ（作り直すなら -Force）"
+    if ($targets.Count -eq 0) {
+        Write-Log "weekly.md は既に直近週（$current）を指している。スキップ（作り直すなら -Force）"
         $skipped = $true
-    } else {
-        # 4. ヘッドレス生成
+    }
+
+    foreach ($target in $targets) {
+        $win = Get-Window @("--week-start", $target)
+        Write-Log ("対象週: Week {0} ({1} 〜 {2}) 版 {3} 件 base={4} head={5}" -f $win.week, $win.week_start, $win.week_end, @($win.versions).Count, $win.base_commit.Substring(0,7), $win.head_commit.Substring(0,7))
+
+        # 4. 前回の作業ファイルを消す（残っていると前週の draft を読んでしまう）
+        foreach ($f in @("window.json", "draft.json", "extract.md", "candidates.md", "review-verdict.txt")) {
+            Remove-Item (Join-Path $WORK_DIR $f) -ErrorAction SilentlyContinue
+        }
+
+        # 5. ヘッドレス生成（Skill はレビュー PASS の後にだけ整形し、review-verdict.txt を書く）
         $raw = & claude -p "/update-weekly-doc-summary --week-start $target --automated" `
             --model $GEN_MODEL `
             --permission-mode acceptEdits `
@@ -160,17 +205,21 @@ try {
         $jsonLine = @($raw | ForEach-Object { $_.ToString() } | Where-Object { $_ -match '"type":"result"' }) | Select-Object -Last 1
         if ($jsonLine) { try { $isError = [bool]($jsonLine | ConvertFrom-Json).is_error } catch { $isError = $true } }
 
-        # 5. 生成物の検証（weekly.md が対象週を指していること）
-        $after = Get-WeeklyStart
-        if ($cliExit -ne 0 -or $isError -or $after -ne $target) {
-            Write-Log "生成失敗 (exit=$cliExit is_error=$isError weekly.week_start=$after 期待=$target)。生成物を破棄し push 抑止" "ERROR"
+        # 6. 生成物の検証: レビュー PASS の記録があり、対象週のファイルが書かれていること
+        $verdictFile = Join-Path $WORK_DIR "review-verdict.txt"
+        $passed = (Test-Path $verdictFile) -and ((Get-Content $verdictFile -TotalCount 1 -Encoding utf8) -match '^VERDICT:\s*PASS')
+        $written = if ($target -lt $current) {
+            Test-Path (Join-Path $WEEKLY_ARCH ("Week{0:D2}-{1}.md" -f [int]$win.week, $target))
+        } else { (Get-WeeklyStart) -eq $target }
+        if ($cliExit -ne 0 -or $isError -or -not $passed -or -not $written) {
+            Write-Log "生成失敗 (exit=$cliExit is_error=$isError reviewPASS=$passed written=$written 対象=$target)。生成物を破棄し push 抑止" "ERROR"
             Write-Log (@($raw | ForEach-Object { $_.ToString() }) -join "`n") "ERROR"
             Reset-WeeklyPath @($WEEKLY, $WEEKLY_ARCH)
-            throw "週次サマリの生成に失敗"
+            throw "週次サマリの生成に失敗（Week $($win.week)）"
         }
-        Write-Log "生成成功 (レビュー含む)"
+        Write-Log "生成成功 (レビュー PASS)"
 
-        # 6. commit（weekly.md と archives/weekly/ だけ）
+        # 7. commit（weekly.md と archives/weekly/ だけ）
         Invoke-Git add -- $WEEKLY $WEEKLY_ARCH | Out-Null
         & git diff --cached --quiet | Out-Null
         if ($LASTEXITCODE -ne 0) {
@@ -181,9 +230,10 @@ try {
         } else {
             Write-Log "生成物の差分なし"
         }
+        $current = Get-WeeklyStart
     }
 
-    # 7. push（commit した場合のみ・bot ブランチ限定）
+    # 8. push（commit した場合のみ・bot ブランチ限定）
     if (-not $committed) {
         Write-Log "commit なしのため push 不要"
     } elseif ($DryRun) {

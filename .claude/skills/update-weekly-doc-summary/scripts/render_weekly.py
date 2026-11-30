@@ -198,7 +198,15 @@ def cmd_render(a) -> int:
     text = doc(w["week"], sunday, created, "Claude Code changelog からの独自作成", note,
                d["headline"], d["also"], [releases_line(versions)], fields, d["evidence"])
     cur = sd / "weekly.md"
-    if cur.exists() and read_footer(cur.read_text(encoding="utf-8")).get("week_start") == w["week_start"]:
+    cur_start = read_footer(cur.read_text(encoding="utf-8")).get("week_start") if cur.exists() else None
+    if cur_start and w["week_start"] < cur_start:
+        # weekly.md より古い週の作り直し: weekly.md は動かさず、アーカイブへ直接書いて一覧だけ更新する
+        dst = sd / "archives" / "weekly" / file_name(w["week"], sunday)
+        write(dst, text)
+        write(cur, with_past(cur.read_text(encoding="utf-8"), sd))
+        print(json.dumps({"weekly": str(cur), "archived": str(dst), "older_week": True}, ensure_ascii=False))
+        return 0
+    if cur_start == w["week_start"]:
         cur.unlink()  # 同じ週の作り直し（退避しない）
     moved = rotate(sd)
     write(cur, with_past(text, sd))

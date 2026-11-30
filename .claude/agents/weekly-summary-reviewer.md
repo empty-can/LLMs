@@ -15,14 +15,14 @@ model: sonnet
 |---|---|
 | `WINDOW` | 対象週の範囲（`weekly_window.py` の JSON。`versions` が対象版） |
 | `DRAFT` | 下書き（`headline` / `also` / `evidence`） |
-| `WEEKLY` | 整形後の `weekly.md` |
+| `WEEKLY` | 整形後のファイル（任意。無人実行では整形の前にレビューするので渡されない） |
 | `EXTRACT` | 対象版の changelog 全文の抜粋（**唯一の根拠**） |
 
 要約ルールは `.claude/skills/update-weekly-doc-summary/references/weekly-rules.md`。最初に全文を読む。
 
 ## 手順
 
-1. `WINDOW`・`DRAFT`・`WEEKLY` と要約ルールを Read で読む
+1. `WINDOW`・`DRAFT`（渡されていれば `WEEKLY` も）と要約ルールを Read で読む
 2. `DRAFT` の各項目（`headline` の太字 1 件、`also` の各太字）について、`evidence` の版の節を `EXTRACT` から Grep で取り出し、下の検査軸 A で照合する。`EXTRACT` は大きいので全読みしない
 3. 検査軸 B・C を確かめる
 4. 結果を出力形式どおりに返す
@@ -42,7 +42,7 @@ model: sonnet
 ## 検査軸 C: 書きぶり（要約ルール 3.）
 
 - [ ] 太字は機能名だけ・「です・ます」・用語（auto モード、サブエージェント等）が既存の日次サマリと揃っている。逸脱は **[SUGGESTION]**
-- [ ] `WEEKLY` の対象週・対象リリースの表示が `WINDOW` と一致している。不一致は **[IMPORTANT]**
+- [ ] `WEEKLY` が渡された場合のみ: 対象週・対象リリースの表示が `WINDOW` と一致している。不一致は **[IMPORTANT]**
 
 ## 判定
 

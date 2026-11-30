@@ -72,31 +72,34 @@ python .claude/skills/update-weekly-doc-summary/scripts/weekly_window.py --lates
 - 項目の事実（数値・プラン・OS・提供段階・名前）は、すべて根拠の版の changelog の行にあるものだけを書く。**書いたら、その語を `$W/extract.md` で Grep して実在を確かめる**
 - 新モデルの価格は「100 万トークンあたり N ドル／M ドル」と書く（`$` は使わない）
 
-### 4. 機械検査と整形
+### 4. 機械検査
 
 ```
 python .claude/skills/update-weekly-doc-summary/scripts/render_weekly.py check --window work/weekly-summary-bot/window.json --draft work/weekly-summary-bot/draft.json
 ```
 
-`"ok": false` なら `errors` を直して再実行する。通ったら整形する:
+`"ok": false` なら `errors` を直して再実行する。
 
-```
-python .claude/skills/update-weekly-doc-summary/scripts/render_weekly.py render --window work/weekly-summary-bot/window.json --draft work/weekly-summary-bot/draft.json
-```
-
-`render` は、既存の `weekly.md` を `archives/weekly/<WeekNN-日曜>.md` へ退避してから新しい `weekly.md` を書き、末尾に「過去の週」の一覧を作り直す。同じ週の `weekly.md` が既にあれば、退避せずに置き換える。
-
-### 5. 第三者レビュー（`--automated` では必須）
+### 5. 第三者レビュー（`--automated` では必須。**整形の前に行う**）
 
 `weekly-summary-reviewer` Agent を起動し、次を渡す:
 
 - `WINDOW` = `work/weekly-summary-bot/window.json`
 - `DRAFT` = `work/weekly-summary-bot/draft.json`
-- `WEEKLY` = `official-doc-update-summary/claude-code-docs/weekly.md`
 - `EXTRACT` = `work/weekly-summary-bot/extract.md`
 
-`FAIL` なら指摘を直し、手順 4 からやり直す（`render` は同じ週を置き換えるので、何度実行してもよい）。**最大 3 回**で `PASS` にならなければ、`--automated` では失敗として終了する（ラッパーが生成物を破棄する）。修正の際も、書き足した語は `$W/extract.md` で Grep して裏を取る（修正で足した文が次の FAIL を生みやすい）。
+`FAIL` なら指摘を直し、手順 4 からやり直す。**最大 3 回**で `PASS` にならなければ、整形せずに終了する（`--automated` では失敗として報告する）。修正の際も、書き足した語は `$W/extract.md` で Grep して裏を取る（修正で足した文が次の FAIL を生みやすい）。
 
-### 6. 終了
+`PASS` になったら、レビュアーの出力の `VERDICT:` の行をそのまま `$W/review-verdict.txt` に Write で書く（ラッパーはこのファイルが `VERDICT: PASS` で始まることを確かめてから commit する）。
+
+### 6. 整形
+
+```
+python .claude/skills/update-weekly-doc-summary/scripts/render_weekly.py render --window work/weekly-summary-bot/window.json --draft work/weekly-summary-bot/draft.json
+```
+
+`render` は、既存の `weekly.md` を `archives/weekly/<WeekNN-日曜>.md` へ退避してから新しい `weekly.md` を書き、末尾に「過去の週」の一覧を作り直す。同じ週の `weekly.md` が既にあれば、退避せずに置き換える。`weekly.md` より古い週を作り直したときは、`weekly.md` は動かさずにアーカイブへ直接書く。
+
+### 7. 終了
 
 commit・push はしない（ラッパー、または手動なら人が行う）。最後に、対象週・対象版の範囲・目玉の機能名・レビュー結果を 1〜3 行で報告する。
