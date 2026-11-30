@@ -10,7 +10,7 @@
 
 **MCP サーバーのスキル**: MCP サーバーが提供するスキルを使えるようになりました（ベータ）。`/` のメニューには `server:skill` の形で表示され、ほかのスキルの名前は変わりません。
 
-今週はほかに、Amazon Bedrock・Google Cloud の Agent Platform・Microsoft Foundry・Claude Platform on AWS のターミナルのセッションで **Code Mode** を使えるようになりました。フックのイベント **`PreSkillShellCommand`** は、スキルやコマンドが読み込み時に実行するインラインのシェルコマンドを拒否できます。**VS Code 拡張機能**には、エラーや警告、失敗したテストをチャットに入れるクイックフィックス「Fix with Claude Code」などが加わりました。
+今週はほかに、Amazon Bedrock・Google Cloud の Agent Platform・Microsoft Foundry・Claude Platform on AWS のターミナルのセッションでも **Code Mode** を使えるようになりました。フックのイベント **`PreSkillShellCommand`** は、スキルやコマンドが読み込み時に実行するインラインのシェルコマンドを拒否できます。プラグインのマニフェストの **`optionalDependencies`** には、一緒にインストールされ、単独で無効化やアンインストールもできるプラグインを書けます。
 
 - 対象リリース: v2.1.331 〜 v2.1.332（2 リリース、[changelog（English）](https://code.claude.com/docs/en/changelog#2-1-332)）
 
@@ -59,13 +59,10 @@ week_end: 2026-11-28
 source: changelog
 base_commit: ce16f1e71371e20a9c4f0a67d194aeaac2f29797
 head_commit: cd88de09f06e974f587aa1cc588ab04c4032c433
-generated_at: 2026-11-30T14:33:54+09:00
+generated_at: 2026-11-30T15:16:58+09:00
 covered_versions: 2.1.331 2.1.332
-evidence: 2.1.332 | skills from MCP servers (beta)
-evidence: 2.1.331 | Code Mode on Amazon Bedrock, Agent Platform, Foundry and Claude Platform on AWS
-evidence: 2.1.332 | PreSkillShellCommand hook event
-evidence: 2.1.331 | [VSCode] Fix with Claude Code
-evidence: 2.1.331 | [VSCode] Resolve Merge Conflicts
-evidence: 2.1.331 | [VSCode] Add Cell to Chat
-evidence: 2.1.331 | [VSCode] Add to Chat (Source Control)
+evidence: 2.1.332 | MCP サーバーのスキル
+evidence: 2.1.331 | Code Mode
+evidence: 2.1.332 | PreSkillShellCommand
+evidence: 2.1.331 | optionalDependencies
 -->
