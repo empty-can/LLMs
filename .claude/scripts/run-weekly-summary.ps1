@@ -124,7 +124,8 @@ try {
     $py = Resolve-PythonExe
     New-Item -ItemType Directory -Force -Path $WORK_DIR | Out-Null
     $probe = Join-Path $WORK_DIR "probe-window.json"
-    $winArgs = if ($WeekStart) { @("--week-start", $WeekStart) } else { @("--latest") }
+    # 要素 1 つの配列は if 式の戻りでスカラーに潰れ、splat で渡らなくなるので型を固定する
+    [string[]]$winArgs = if ($WeekStart) { @("--week-start", $WeekStart) } else { @("--latest") }
     $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try { $out = & $py $WINDOW_PY @winArgs --summary-dir $SUMMARY_DIR --json $probe 2>&1; $code = $LASTEXITCODE }
     finally { $ErrorActionPreference = $prevEAP }
