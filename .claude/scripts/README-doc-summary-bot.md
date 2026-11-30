@@ -144,9 +144,47 @@ pwsh -NoProfile -File .claude\scripts\register-doc-summary-task.ps1 -At 15:00
 | スケジュール実行だけ push が失敗 | S4U での DPAPI 復号失敗の可能性。Interactive ログオン構成へ変更（既定）|
 | 初版が `スキップ` される | 当該サイトの `latest-detail.md` 未作成。手動で `/update-official-doc-summary --site <slug> --from <commit>` を一度実行して初版を作る |
 
+## 週次サマリ bot（weekly-summary-bot）
+
+日次 bot とは**独立した**週次の bot。`update-weekly-doc-summary` Skill で `official-doc-update-summary/claude-code-docs/weekly.md` を作る。安定運用を確認できたら、日次バッチの再設計（3 ジョブ分割）に組み込む予定。
+
+```
+タスクスケジューラ（毎週月曜 06:00・CC-WeeklySummaryBot）
+  └─ run-weekly-summary.ps1
+       1. 前提チェック（tracked 未コミットなし・最大 20 分待つ）
+       2. bot ブランチ bot/doc-summary を準備（main を取り込み）
+       3. weekly_window.py で対象週を決める（JST 日曜 15:00 〜 土曜 15:00 の取り込み分。
+          base/head は履歴上の commit で決まり、HEAD には依存しない）
+          ※ weekly.md が既に対象週なら終了（-Force で作り直し）
+          ※ 公式 What's new（en/whats-new.md）が Week 38 以降を載せていたら WARN を残す
+       4. claude -p（Opus）で /update-weekly-doc-summary --week-start <日曜> --automated
+            └─ weekly-summary-reviewer（Sonnet）で第三者レビュー（無人時必須・最大 3 回）
+       5. weekly.md が対象週を指しているか検証。失敗なら weekly.md と archives/weekly/ を HEAD に戻す
+       6. weekly.md と archives/weekly/ だけを commit
+       7. bot ブランチ限定 push（日次 bot と同じ Invoke-BotPush）
+```
+
+| ファイル | 役割 |
+|---|---|
+| `.claude/scripts/run-weekly-summary.ps1` | ラッパー（`-WeekStart` `-Force` `-DryRun` `-RestoreBranch`） |
+| `.claude/scripts/register-weekly-summary-task.ps1` | 週次登録ヘルパー（既定 月曜 06:00・`-WhatIfOnly` で内容確認） |
+| `.claude/skills/update-weekly-doc-summary/` | 生成本体。要約ルールは `references/weekly-rules.md`、体裁は `scripts/render_weekly.py` が決める |
+| `.claude/agents/weekly-summary-reviewer.md` | 第三者レビューア（Sonnet, read-only） |
+
+登録と検証:
+
+```powershell
+pwsh -NoProfile -File .claude/scripts/run-weekly-summary.ps1 -DryRun -RestoreBranch   # 一周検証（push しない）
+pwsh -NoProfile -File .claude/scripts/register-weekly-summary-task.ps1 -WhatIfOnly    # 登録内容の確認
+pwsh -NoProfile -File .claude/scripts/register-weekly-summary-task.ps1                # 登録
+```
+
+ログは `work/weekly-summary-bot/run-*.log`（Git 管理外）。
+
 ## 関連
 
 - Skill 仕様: `.claude/skills/update-official-doc-summary/README.md`
+- 週次サマリの Skill: `.claude/skills/update-weekly-doc-summary/SKILL.md`
 - 第三者レビューア: `.claude/agents/doc-summary-reviewer.md`
 - ブランチ運用ルール: `.claude/CLAUDE.md`（`main`（公開）＋ `bot/doc-summary`（bot push 先）、bot → 人手レビュー → main マージ）
 - タグ運用ルール: `.claude/CLAUDE.md` §タグ運用ルール（`anchor/*` = 外部文書が引用している断面の保全。**リモートへ push 厳禁・ローカル限定**、移動と履歴書き換えは禁止、削除は「引用元文書のアンカー更新と対で行う場合」のみ可）

@@ -238,25 +238,30 @@ LLMs/  (= リポジトリルート)
 │   ├── CLAUDE.md                           # 本ファイル（メンテナー向けガイド）
 │   ├── settings.json                       # 権限 + SessionStart notify hook
 │   ├── skills/update-official-doc-summary/ # 更新サマリ生成 Skill（SKILL.md / templates / derive_light.py）
+│   ├── skills/update-weekly-doc-summary/   # 週次サマリ生成 Skill（要約ルール references/weekly-rules.md・体裁は scripts/render_weekly.py）
 │   ├── agents/doc-summary-reviewer.md      # Phase 3 第三者レビュー Agent（sonnet）
+│   ├── agents/weekly-summary-reviewer.md   # 週次サマリの第三者レビュー Agent（sonnet）
 │   └── scripts/
 │       ├── run-doc-summary.ps1             # 無人実行ラッパー（dl→生成→Phase3→commit→bot push）
+│       ├── run-weekly-summary.ps1          # 週次サマリの無人実行ラッパー（日次とは独立・月曜 06:00）
+│       ├── register-weekly-summary-task.ps1 # 週次スケジューラ登録ヘルパー
 │       ├── dl_llms.sh / download_list.tsv  # 公式 llms.txt 取得
 │       ├── notify-bot-branch.sh            # SessionStart 通知
 │       ├── merge-bot-to-main.ps1           # bot→main 合流（アンカー保全チェック付き・--ff-only 固定・push しない）
 │       ├── register-doc-summary-task.ps1   # スケジューラ登録ヘルパー
 │       └── README-doc-summary-bot.md       # 運用手順の集約
 ├── official-llms-txts/                     # 入力（ナビは同 dir の README.md。CLAUDE.md は置かない）
-└── official-doc-update-summary/            # 出力（claude-code-docs / mcp、各 latest・latest-detail・archives）
+└── official-doc-update-summary/            # 出力（claude-code-docs / mcp、各 latest・latest-detail・archives。claude-code-docs には weekly.md と archives/weekly/ も）
 ```
 
 ## パイプラインの要点
 
 - **実行**: `pwsh -NoProfile -File .claude/scripts/run-doc-summary.ps1 -Site all`（リポジトリルートから。スクリプトは `$PSScriptRoot\..\..` で本リポジトリルートを解決し自分で `Set-Location` する）。`-DryRun` は push のみ抑止、`-SkipDownload` は dl をスキップ。
 - **`claude -p` の前提**: ラッパーは `cwd=本リポジトリ（B）` で `claude -p "/update-official-doc-summary --site <slug> --automated"` を起動する。Skill は本リポジトリの `.claude/skills/` からロードされる。
-- **差分検出**: 各サマリ末尾フッタの `head_commit` を起点に サイトの入力ファイル（`llms.txt` / `llms-full.txt` / docs_map）だけを pathspec にした `git diff <BASE> <HEAD> -- <入力ファイル...>` で原文差分を取得する（ラッパーの `$SITES[].InputFiles`・SKILL 手順 2・reviewer 手順 1 で同じ集合）。**`official-llms-txts` やサイトのディレクトリ全体で取らない**。要約対象外の取り込みファイル（`code.claude.com/docs/en/changelog.md`、`ja/` ミラー、2026-11-03 追加の他サイト分）が同じツリーにあり、混入するため。フッタの運用メタ（`base_commit` / `head_commit` / `generated_at_full`）が次回実行の差分起点。
+- **差分検出**: 各サマリ末尾フッタの `head_commit` を起点に サイトの入力ファイル（`llms.txt` / `llms-full.txt` / docs_map）だけを pathspec にした `git diff <BASE> <HEAD> -- <入力ファイル...>` で原文差分を取得する（ラッパーの `$SITES[].InputFiles`・SKILL 手順 2・reviewer 手順 1 で同じ集合）。**`official-llms-txts` やサイトのディレクトリ全体で取らない**。要約対象外の取り込みファイル（`code.claude.com/docs/en/changelog.md`、`en/whats-new.md`、`ja/` ミラー、2026-11-03 追加の他サイト分）が同じツリーにあり、混入するため。フッタの運用メタ（`base_commit` / `head_commit` / `generated_at_full`）が次回実行の差分起点。
 - **第三者レビュー（Phase 3）**: 無人実行（`--automated`）では `doc-summary-reviewer` Agent によるレビューを必須化し、PASS まで反復（最大 3 回）。打ち切り時は生成物を破棄して push を抑止。
 - **アーカイブ命名**: 旧版は `archives/<作成日=対象期間の最終日>/` へ退避。同一作成日のサマリを同日に複数生成した場合は衝突回避のため `<YYYY-MM-DD>_<HHMM>` を使う。
+- **週次サマリ（`claude-code-docs/weekly.md`）**: 日次とは独立の週次 bot（`run-weekly-summary.ps1`・月曜 06:00）が作る。入力は **Claude Code の changelog だけ**（日次サマリは使わない）。対象週は JST の日曜 15:00 〜 土曜 15:00 の取り込み分で、`weekly_window.py` が履歴から base/head を決める。旧週は `archives/weekly/Week<NN>-<その週の日曜>.md`（週番号は翌月曜の ISO 週＝公式の Week N）。W13〜W37 は公式 What's new の翻訳（原文は `5ed6008^` の llms-full.txt。公式は 2026-11-11 に一覧から外れた）、W38 以降は独自作成。公式の再開検知のため `en/whats-new.md` を取り込んでいる（要約対象外）。安定したら日次バッチの再設計に組み込む。
 
 ## 運用メタ
 

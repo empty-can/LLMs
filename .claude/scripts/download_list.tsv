@@ -15,3 +15,4 @@ https://agentskills.io/llms.txt	llms.txt	./agentskills.io	TRUE
 https://agentskills.io/llms-full.txt	llms-full.txt	./agentskills.io	TRUE
 https://raw.githubusercontent.com/anthropics/claude-plugins-official/refs/heads/main/.claude-plugin/marketplace.json	marketplace.json	./anthropics/claude-plugins-official/.claude-plugin	TRUE
 https://raw.githubusercontent.com/anthropics/skills/refs/heads/main/.claude-plugin/marketplace.json	marketplace.json	./anthropics/skills/.claude-plugin	TRUE
+https://code.claude.com/docs/en/whats-new.md	whats-new.md	./code.claude.com/docs/en	TRUE
