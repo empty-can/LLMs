@@ -4,26 +4,16 @@
 
 > 校正に使った原文は `f3975026a5a190630de14f0fa0603c6c42e4c299:official-llms-txts/code.claude.com/docs/llms-full.txt`（= `5ed6008^`。What's new が一覧から外れる直前の取り込み）の `whats-new/*` 節。
 
-> [!WARNING]
-> 2026-12-02 改訂の体裁・構成（0.・1.・3.・4.・5.）に、`render_weekly.py`（下書き JSON の形・`render`・`check`）と `weekly-summary-reviewer` の入力形式はまだ対応していない。対応するまで、週次 bot の自動実行は `check` で失敗しうる。Week 48 は手作業でこの改訂に合わせた試作である。
+## 0. 体裁（テンプレートが決める）
 
-## 0. 体裁（ファイル冒頭とサマリの注意事項）
+体裁は [`weekly-template.md`](weekly-template.md) が正本で、`render_weekly.py scaffold` がテンプレートから下書きを作る。書き手はテンプレートの frontmatter・見出し・注意事項・区分の見出しを書き換えない。テンプレートの各部分の理由は次のとおり（テンプレートを直すときに参照する）。
 
-- frontmatter は次の順に 4 行
-  1. `作成日: YYYY-MM-DD`
-  2. `対象週: Week <NN>（YYYY年M月D日〜YYYY年M月D日）`。終了日にも年と月を書く（月末・年末をまたぐ週で省略の規則が要らないように）。数字は 0 埋めしない（`2026年9月13日`）
-  3. `対象リリース: '[v<最初>](https://code.claude.com/docs/en/changelog#<最初のアンカー>) 〜 [v<最後>](https://code.claude.com/docs/en/changelog#<最後のアンカー>)'`。始点と終点の両方に changelog の該当箇所へのリンクを付ける（アンカーは版の `.` を `-` にしたもの。`2.1.332` → `#2-1-332`）。1 リリースだけの週は `'[v<版>](…#<アンカー>)'`、0 件の週は `なし`
-  4. `出典: '[Claude Code changelog](https://code.claude.com/docs/en/changelog)'` に固定する
-  - YAML では値の先頭の `[` が配列の始まりになるので、リンクで始まる値（対象リリース・出典）は単引用符で囲む
-- 見出しは `# Claude Code 週次サマリ: Week <NN>（YYYY年M月D日〜YYYY年M月D日）`。範囲の書き方は frontmatter と同じ
-- 見出しの直後に、サマリの注意事項を GitHub のアラートで置く。種類は `NOTE`（読み飛ばしても目に入るべき補足。毎週同じ文面なので、より強い `IMPORTANT` は警告疲れを招く）。文面は固定:
-
-  ```markdown
-  > [!NOTE]
-  > 本サマリは、[Claude Code changelog](https://code.claude.com/docs/en/changelog) から独自にまとめたものです。
-  > また、[Desktop アプリ（Claude Code デスクトップ版）](https://code.claude.com/docs/ja/desktop-quickstart)単独の更新は Claude Code changelog に記載されないため含みません。
-  ```
-
+- frontmatter は「作成日・対象週・対象リリース・出典」の 4 行
+  - 対象週は終了日にも年と月を書く（月末・年末をまたぐ週で省略の規則が要らないように）。数字は 0 埋めしない（`2026年9月13日`）
+  - 対象リリースは始点と終点の両方に changelog の該当箇所へのリンクを付ける（アンカーはバージョンの `.` を `-` にしたもの。`2.1.332` → `#2-1-332`）。1 リリースだけの週は 1 つ、0 件の週は `なし`
+  - 出典は `[Claude Code changelog](https://code.claude.com/docs/en/changelog)` に固定
+  - YAML では値の先頭の `[` が配列の始まりになるので、リンクで始まる値は単引用符で囲む
+- 注意事項は GitHub のアラートの `NOTE`（読み飛ばしても目に入るべき補足。毎週同じ文面なので、より強い `IMPORTANT` は警告疲れを招く）
 - 取り込みの時間帯（日曜 15:00〜土曜 15:00 JST）は本文に書かない。対象週と対象リリースは frontmatter で足りる（時間帯の定義は SKILL.md「対象期間」）
 
 ## 1. 構成（変更区分の見出しの下に、全項目をフラットに並べる）
@@ -33,10 +23,10 @@
 - 例外は**新モデルの追加**だけ。新モデルは `## 主要な変更` の直後、区分の見出しより上に `> [!IMPORTANT]` のアラートで 1 件だけ置き、区分の節には含めない
 - 項目数は **4 件**を目安にする（公式の一覧の「目玉 1 件＋その他 3 件」と同じ粒度。公式 24 週中 21 週が計 4 件）。同じ週に選定の観点（2.）を満たす項目が多ければ 5 件まで
 - **変更区分は項目ごとに書かず、`### <変更区分の表示名>` の見出し（`## 主要な変更` の下の h3）にする**。各項目は、その区分の節に置く（changelog の掲載順は維持しない）
-  - 見出しの順は 4. の表の順（docs サイトの見出しの順 `Added` → `Changed` → `Improved` → `Fixed` に合わせ、`Changed` の見出しに入る更新・廃止は仕様変更の直後）
-  - 項目が 0 件の区分は見出しを置かない
+  - 区分の見出しとその順はテンプレートにある。書き手は該当する区分の見出しの下に項目を書くだけで、並べ替えない
+  - 項目の無い区分は空のままにしておき、`render_weekly.py prune` が見出しごと消す（書き手が消さない）
 - 各項目の 1 行目は `- [<機能領域>] <項目名>`（changelog の `[VSCode]` と同じ書き方）
-  - 機能領域は 5. の語彙から 1〜3 個を `, ` で区切って 1 つの `[]` に入れる（`[Skills, MCP]`）。主な領域を先に書く
+  - 機能領域は 5. の語彙（`areas.json`）から 1〜3 個を `, ` で区切って 1 つの `[]` に入れる（`[Skills, MCP]`）。主な領域を先に書く
   - 項目名は体言止めで、「。」を付けない。太字にしない
 - 2 段目以下に内容を書く。深さは内容の関係に合わせる（3.）
 - 同じ区分の節の中では、選定の優先順位（2.1）の高い順に並べる。同順位なら changelog の掲載順
@@ -141,13 +131,13 @@ W32〜W37 の公式が取り上げなかった項目の傾向。原則として�
 
 changelog の各項目は先頭の語（`Added` など）で区分が分かる。docs サイトの changelog は、これを `Added` / `Changed` / `Improved` / `Fixed` の 4 見出し（と折りたたみの「N improvements」「N bug fixes」）にまとめて表示している（2026-12-02 の全量調査。`Updated` と `Removed` は `Changed` の見出しに入る）。
 
-見出しは下の表の上から順に並べる（1.）。
+表示名と見出しの並びの正本はテンプレート（[`weekly-template.md`](weekly-template.md) の `###` 見出し）。下の表はテンプレートと同じ順に並べ、表示名を変えるときは両方を直す。
 
-| 先頭語 | 件数（全版） | 表示名（見出し） | 使い方 |
+| 先頭語 | 件数（全バージョン） | 表示名（見出し） | 使い方 |
 |---|---|---|---|
 | `Added` | 1,165 | 追加 | 新しい機能・コマンド・設定・イベント・フィールド。提供の拡大も区分は「追加」とし、項目名で示す（3.3） |
-| `Changed` | 880 | 仕様変更 | 既定値・上限・権限・名称や文言・挙動を、別の仕様に置き換える（評価を含まない中立の語）。改善・bug fix・更新のいずれでもない変更 |
-| `Updated` | 51 | 更新 | 中身を最新の状態に合わせる（同梱 skill の中身、UI の文言、価格・プランの表示など。skill に限らない） |
+| `Changed` | 880 | 仕様変更 | 既定値・上限・権限・名称や文言・挙動を、別の仕様に置き換える（評価を含まない中立の語）。改善・bug fix・最新化・軽微な変更のいずれでもない変更 |
+| `Updated` | 51 | 最新化・軽微な変更 | 実装やサービスの実態に合わせる（同梱 skill を最新の API に合わせる、価格・プランの表示など）か、変更が行われた機能の本質には影響しない程度の変更（UI の文言・表示、小さな挙動の調整など）。2026-12-02 の調査では 51 件中 41 件がこれに収まり、収まらない 7 件はすべて 2.1.76 以前 |
 | `Removed` | 58 | 廃止 | 機能・設定・コマンドを取り除く |
 | `Improved` | 1,200 | 改善 | 性能・信頼性・分かりやすさの向上（評価を含む語。`now`・`faster`・`clearer` を伴いやすい） |
 | `Fixed` | 6,546 | bug fix | 不具合の修正。**実際の変更内容を読み、不具合の修正であると確かめたものだけ**この表示名にする。修正でないもの（仕様の変更など）は内容に合う区分にし、`evidence` に元の先頭語を残す |
@@ -159,50 +149,17 @@ changelog の各項目は先頭の語（`Added` など）で区分が分かる�
 ## 5. 機能領域
 
 - 機能領域は**変わった機能**を示す。提供先（プロバイダー・OS・プラン）ではない（Code Mode が Bedrock で使えるようになった変更は `Code Mode`。プロバイダー名は本文に書く）
-- 下の語彙だけを使う。当てはまる語が無いときは、この表に 1 行足してから使う（「Other」のような逃げ道の語は作らない）
+- 語彙は [`areas.json`](areas.json) の `name` だけを使う（各語に含めるものは `includes`）。`render_weekly.py check` が語彙外の語を落とす。当てはまる語が無いときは、`areas.json` に 1 行足してから使う（「Other」のような逃げ道の語は作らない）
 - 表記は英語。構成要素（数えられるもの）は複数形で語頭を大文字（Skills、Hooks、Plugins）。機能名・製品名は公式の表記に寄せた単数形（Code Mode、Remote Control）
-
-| 領域 | 含めるもの |
-|---|---|
-| Models | 新モデル、既定のモデル、effort、fast モード |
-| Skills | skill・カスタムのスラッシュコマンドの定義と読み込み |
-| Hooks | hook のイベント・入出力 |
-| Plugins | plugin、marketplace、`plugin.json`、`claude plugin` |
-| MCP | MCP サーバー、コネクタ、`.mcp.json`、`/mcp` |
-| Subagents | サブエージェント、agent の定義、agent teams |
-| Mods | mod |
-| Code Mode | Code Mode |
-| Workflows | Workflow ツール、`ultracode` |
-| Permissions | 権限モード、allow / deny のルール、権限の確認 |
-| Auto mode | auto モード |
-| Sandbox | サンドボックス |
-| Settings | `settings.json` の一般のキー、環境変数、`/config` |
-| Enterprise | managed settings、組織のポリシー |
-| Sessions | 再開、バックグラウンドのセッション、エージェントビュー、セッション間メッセージ |
-| Context | コンパクション、コンテキストウィンドウ、CLAUDE.md、メモリ |
-| Terminal UI | プロンプト入力、フルスクリーン表示、status line、キー操作 |
-| CLI | `claude` のサブコマンド・フラグ、`claude -p` |
-| Scheduled tasks | `/loop`、`/schedule` |
-| Code review | `/code-review`、`/ultrareview` |
-| Artifacts | アーティファクト |
-| Computer use | computer use、Claude in Chrome |
-| Remote Control | Remote Control |
-| IDE | VS Code 拡張などの IDE 連携 |
-| SDK | Agent SDK |
-| Web | Claude Code on the web、cloud sessions |
-| Providers | Amazon Bedrock・Google Cloud's Agent Platform・Microsoft Foundry・Claude Platform on AWS との接続そのもの |
-| Gateway | Claude apps gateway |
-| Telemetry | OpenTelemetry |
-| Platforms | Windows・Linux・macOS 固有の挙動 |
 
 ## 6. 該当が少ない週
 
-- リリースが 0 件: 区分の節を置かず「この週は Claude Code のリリースなし」の 1 行だけにする
-- 不具合修正だけの週（`Added` が 0 件、`Changed` も挙動の変更が無い）: `## 主要な変更` の下に「この週のリリースは bug fix が中心」と書き、2.2 の最後の条件に当たる修正があれば 1〜2 件だけ `### bug fix` の節に置く
+- リリースが 0 件: どの区分にも項目を書かず、`## 主要な変更` の直下に「この週は Claude Code のリリースなし」の 1 行だけを書く（区分の見出しは `prune` がすべて消す）
+- 不具合修正だけの週（`Added` が 0 件、`Changed` も挙動の変更が無い）: `## 主要な変更` の直下に「この週のリリースは bug fix が中心」と書き、2.2 の最後の条件に当たる修正があれば 1〜2 件だけ `### bug fix` の節に置く
 
 ## 7. 裏付けの記録
 
-各週のファイルのフッタ（HTML コメント）に、取り上げた各項目の根拠の版を `evidence:` として 1 行ずつ残す（例: `evidence: 2.1.269 | claude plugin eval`）。レビューはこの対応をたどって行う。
+下書きの末尾の `<!-- evidence: … -->` の記入欄に、取り上げた各項目（新モデルを含む）の根拠のバージョンを `<バージョン> | <短い名前>` で 1 行ずつ書く（例: `2.1.269 | claude plugin eval`）。`render` がフッタ（HTML コメント）の `evidence:` 行へ移す。レビューはこの対応をたどって行う。
 
 ## 8. 書き終えたときのセルフチェック
 
@@ -210,9 +167,9 @@ changelog の各項目は先頭の語（`Added` など）で区分が分かる�
 
 - [ ] 各項目を置いた区分の節が、根拠の changelog の行の先頭語（4.）と一致している。`Fixed` の項目を bug fix の節に置いたものは、不具合の修正であることを本文で確かめた
 - [ ] **各項目が changelog の変更区分のいずれに当たる内容かが、明確な記載になっている**（3.3。新しく加わったものか、既存の機能の手直しか、提供の拡大かが項目名から読み取れる）
-- [ ] 機能領域が行頭の `[]` にあり、5. の語彙の語で、提供先ではなく変わった機能を指している
-- [ ] 区分の見出しが `## 主要な変更` の下の h3 で、4. の表の順に並び、0 件の区分の見出しが無い。全項目がフラットに並んでいる（新モデルだけが例外）
-- [ ] frontmatter が 作成日・対象週・対象リリース・出典 の順で、対象リリースの始点と終点に changelog へのリンクがある（0.）
+- [ ] 機能領域が行頭の `[]` にあり、`areas.json` の語彙の語で、提供先ではなく変わった機能を指している
+- [ ] テンプレートの見出し・frontmatter・注意事項を書き換えていない。全項目がフラットに並んでいる（新モデルだけが例外）
+- [ ] `prune` と `check` を実行し、`check` が `"ok": true` を返した
 - [ ] 文体が体言止めまたは常体で、句点の規則（3.1。体言止めの文には付けない）を守っている。複数の対象は箇条書きにした（3.2）
 - [ ] リリースレベルに「版」を付けた（β版など）。ソフトウェアのバージョンを「版」と書いていない（「従来のバージョン」。3.5）
 - [ ] 構成要素の名前が英語（skill / hook / plugin）、α・β がギリシャ文字

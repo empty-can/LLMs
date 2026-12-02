@@ -196,7 +196,7 @@ try {
         Write-Log ("対象週: Week {0} ({1} 〜 {2}) 版 {3} 件 base={4} head={5}" -f $win.week, $win.week_start, $win.week_end, @($win.versions).Count, $win.base_commit.Substring(0,7), $win.head_commit.Substring(0,7))
 
         # 4. 前回の作業ファイルを消す（残っていると前週の draft を読んでしまう）
-        foreach ($f in @("window.json", "draft.json", "extract.md", "candidates.md", "review-verdict.txt")) {
+        foreach ($f in @("window.json", "draft.md", "draft.json", "extract.md", "candidates.md", "review-verdict.txt")) {
             Remove-Item (Join-Path $WORK_DIR $f) -ErrorAction SilentlyContinue
         }
 
