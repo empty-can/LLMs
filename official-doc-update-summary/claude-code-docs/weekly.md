@@ -1,18 +1,35 @@
 ---
-対象週: Week 48（2026年11月22日〜28日）
+対象週: Week 48（2026年11月22日〜2026年11月28日）
 作成日: 2026-11-30
-出典: Claude Code changelog からの独自作成
+出典: '[Claude Code changelog](https://code.claude.com/docs/en/changelog)'
 ---
 
-# Claude Code 週次サマリ: Week 48（2026年11月22日〜28日）
+# Claude Code 週次サマリ: Week 48（2026年11月22日〜2026年11月28日）
 
-> 本リポジトリが Claude Code の changelog から独自にまとめたものです（公式「What's new」は Week 37 で更新が止まっています）。2026年11月22日（日）15:00 〜 11月28日（土）15:00（JST）の取り込みで新たに載った版が対象です。Desktop アプリ単独の更新は changelog に載らないため含みません。
+> [!NOTE]
+> 本サマリは、[Claude Code changelog](https://code.claude.com/docs/en/changelog) から独自にまとめたものです。
+> また、[Desktop アプリ（Claude Code デスクトップ版）](https://code.claude.com/docs/ja/desktop-quickstart)単独の更新は Claude Code changelog に記載されないため含みません。
 
-**MCP サーバーのスキル**: MCP サーバーが提供するスキルを使えるようになりました（ベータ）。`/` のメニューには `server:skill` の形で表示され、ほかのスキルの名前は変わりません。
+対象リリース: v2.1.331 〜 v2.1.332（2 リリース、[changelog（English）](https://code.claude.com/docs/en/changelog#2-1-332)）
 
-今週はほかに、Amazon Bedrock・Google Cloud の Agent Platform・Microsoft Foundry・Claude Platform on AWS のターミナルのセッションでも **Code Mode** を使えるようになりました。フックのイベント **`PreSkillShellCommand`** は、スキルやコマンドが読み込み時に実行するインラインのシェルコマンドを拒否できます。プラグインのマニフェストの **`optionalDependencies`** には、一緒にインストールされ、単独で無効化やアンインストールもできるプラグインを書けます。
+## 追加
 
-- 対象リリース: v2.1.331 〜 v2.1.332（2 リリース、[changelog（English）](https://code.claude.com/docs/en/changelog#2-1-332)）
+- [Skills, MCP] MCP サーバーの skill（β）
+  - MCP サーバーが提供する skill が使用可能に。
+    - `/` の候補リスト上の表示形式は `<server名>:<skill名>`
+    - MCP サーバーが提供しないほかの skill の名前は変更なし
+- [Code Mode] ターミナルのセッションでの提供の拡大
+  - 次のプロバイダーのターミナルのセッションでも使用可能に。
+    - Amazon Bedrock
+    - Google Cloud's Agent Platform
+    - Microsoft Foundry
+    - Claude Platform on AWS
+- [Hooks] 新しい hook イベント `PreSkillShellCommand`
+  - skill やコマンドが読み込み時に実行するインラインのシェルコマンドを拒否できる。
+  - 対応前の版では、このイベントを書いた設定ファイルがあると起動時にダイアログが開く。
+- [Plugins] plugin マニフェストの新しいフィールド `optionalDependencies`
+  - ここに書いた plugin は、書いた側の plugin と一緒にインストールされる。
+    - 一緒に入った plugin は、単独で無効化・アンインストール可能
 
 ## 過去の週
 
