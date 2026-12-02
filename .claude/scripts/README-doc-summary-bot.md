@@ -159,7 +159,7 @@ pwsh -NoProfile -File .claude\scripts\register-doc-summary-task.ps1 -At 15:00
           ※ weekly.md の次の週から締め済みの直近週まで、古い順に最大 4 週を作る（見送り・停止の週も拾う）
           ※ 公式 What's new（en/whats-new.md）が Week 38 以降を載せていたら WARN を残す
        週ごとに:
-       4. 前回の作業ファイル（draft.json 等）を消す
+       4. 前回の作業ファイル（draft.md 等）を消す
        5. claude -p（Opus）で /update-weekly-doc-summary --week-start <日曜> --automated
             └─ 下書き → 機械検査 → weekly-summary-reviewer（Sonnet）のレビュー（最大 3 回）→ PASS なら整形
        6. review-verdict.txt が PASS で、対象週のファイルが書かれているか検証。

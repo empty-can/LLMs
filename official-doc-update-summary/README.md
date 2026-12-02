@@ -11,7 +11,7 @@ Claude Code 公式ドキュメントと Model Context Protocol（MCP）公式ド
 - [ライト版 `latest.md`](./claude-code-docs/latest.md) — 今回の更新ハイライトと概要
 - [詳細版 `latest-detail.md`](./claude-code-docs/latest-detail.md) — 新規追加／大幅更新／軽微更新／新着情報をページ単位で詳述
 - 過去サマリ: [ライト版 `archives/latest/`](./claude-code-docs/archives/latest/) ／ [詳細版 `archives/latest-detail/`](./claude-code-docs/archives/latest-detail/)（作成日名のファイル）
-- [週次サマリ `weekly.md`](./claude-code-docs/weekly.md) — その週の Claude Code の注目の更新を、目玉 1 件＋その他 3 件に絞ったダイジェスト（毎週月曜に前の週の分を作成）
+- [週次サマリ `weekly.md`](./claude-code-docs/weekly.md) — その週の Claude Code の主要な変更を 4 件ほど選び、変更区分（追加・仕様変更・改善など）ごとにまとめたダイジェスト（毎週月曜に前の週の分を作成）
 - 過去の週: [`archives/weekly/`](./claude-code-docs/archives/weekly/)（`Week<週番号>-<その週の日曜>.md`）
 
 ### MCP 公式ドキュメント（mcp）
