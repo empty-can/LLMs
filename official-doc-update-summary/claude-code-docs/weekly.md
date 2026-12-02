@@ -1,6 +1,7 @@
 ---
-対象週: Week 48（2026年11月22日〜2026年11月28日）
 作成日: 2026-11-30
+対象週: Week 48（2026年11月22日〜2026年11月28日）
+対象リリース: '[v2.1.331](https://code.claude.com/docs/en/changelog#2-1-331) 〜 [v2.1.332](https://code.claude.com/docs/en/changelog#2-1-332)'
 出典: '[Claude Code changelog](https://code.claude.com/docs/en/changelog)'
 ---
 
@@ -10,11 +11,11 @@
 > 本サマリは、[Claude Code changelog](https://code.claude.com/docs/en/changelog) から独自にまとめたものです。
 > また、[Desktop アプリ（Claude Code デスクトップ版）](https://code.claude.com/docs/ja/desktop-quickstart)単独の更新は Claude Code changelog に記載されないため含みません。
 
-対象リリース: v2.1.331 〜 v2.1.332（2 リリース、[changelog（English）](https://code.claude.com/docs/en/changelog#2-1-332)）
+## 主要な変更
 
-## 追加
+### 追加
 
-- [Skills, MCP] MCP サーバーの skill（β）
+- [Skills, MCP] MCP サーバーの skill（β版）
   - MCP サーバーが提供する skill が使用可能に。
     - `/` の候補リスト上の表示形式は `<server名>:<skill名>`
     - MCP サーバーが提供しないほかの skill の名前は変更なし
@@ -26,7 +27,7 @@
     - Claude Platform on AWS
 - [Hooks] 新しい hook イベント `PreSkillShellCommand`
   - skill やコマンドが読み込み時に実行するインラインのシェルコマンドを拒否できる。
-  - 対応前の版では、このイベントを書いた設定ファイルがあると起動時にダイアログが開く。
+  - 従来のバージョンでは、このイベントを書いた設定ファイルがあると起動時にダイアログが開く。
 - [Plugins] plugin マニフェストの新しいフィールド `optionalDependencies`
   - ここに書いた plugin は、書いた側の plugin と一緒にインストールされる。
     - 一緒に入った plugin は、単独で無効化・アンインストール可能
