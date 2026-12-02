@@ -6886,6 +6886,9 @@
     <loc>https://claude.com/marketplace/connectors/adspirer-social-ads</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/advisorworld-reference-data</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/adwhispr-ads</loc>
   </url>
   <url>
@@ -7199,6 +7202,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/bitrise-mcp</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/bitsight</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/black-diamond</loc>
@@ -7552,6 +7558,9 @@
     <loc>https://claude.com/marketplace/connectors/community-funding-nz</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/concentriq-ls</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/conductor</loc>
   </url>
   <url>
@@ -7874,6 +7883,12 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/enterpret-wisdom</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/epiq-access</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/epiq-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/epiq-discover</loc>
@@ -8297,6 +8312,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/icp</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/idc-quanta</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/idealista</loc>
@@ -8764,6 +8782,9 @@
     <loc>https://claude.com/marketplace/connectors/mcp-trainual-com</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/mcpjam</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/mdn</loc>
   </url>
   <url>
@@ -8792,6 +8813,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/mem0</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/mend-appsec-mcp</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/menti</loc>
@@ -8945,6 +8969,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/my-subtotal</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/mybiils-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/mychatbot</loc>
@@ -9110,6 +9137,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/optilogic</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/opus-growth</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/opusclip</loc>
@@ -9337,6 +9367,9 @@
     <loc>https://claude.com/marketplace/connectors/polly</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/polywhaler</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/popcorn-mcp</loc>
   </url>
   <url>
@@ -9446,6 +9479,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/quo</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/railcore</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/railway</loc>
@@ -9922,6 +9958,9 @@
     <loc>https://claude.com/marketplace/connectors/stytch</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/subbly</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/subframe</loc>
   </url>
   <url>
@@ -9938,6 +9977,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/summ</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/sumo-logic</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/sumsub</loc>
@@ -10450,6 +10492,9 @@
     <loc>https://claude.com/marketplace/connectors/zapier</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/zendesk-mcp-bridge</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/zillow</loc>
   </url>
   <url>
@@ -10657,7 +10702,7 @@
     <loc>https://claude.com/marketplace/plugins/appfollow-ai-toolkit</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/apptweak-api</loc>
+    <loc>https://claude.com/marketplace/plugins/apptweak-api-apptweak</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/appwrite</loc>
@@ -11137,6 +11182,9 @@
     <loc>https://claude.com/marketplace/plugins/eon</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/equibles</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/equity-research</loc>
   </url>
   <url>
@@ -11569,6 +11617,9 @@
     <loc>https://claude.com/marketplace/plugins/morningstar</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/motley</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/neon</loc>
   </url>
   <url>
@@ -11663,6 +11714,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/pandadoc</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/papers-with-code</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/parallel</loc>
@@ -11765,6 +11819,45 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/pyright-lsp</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-alm</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-arch-api-gateway</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-arch-compute</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-arch-data-ingestion</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-arch-observability</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-arch-storage</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-credit-risk</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-derivatives</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-liquidity-risk</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-market-risk</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-operational-risk</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-portfolio-analytics</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/pyvar-regulatory</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/qdrant-skills</loc>
@@ -11948,6 +12041,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/small-business</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/smartbear</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/snowflake-cortex-code</loc>
@@ -13907,6 +14003,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/from-claude-code-to-an-ai-native-sdlc</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/future-of-ai-at-work-introducing-cowork</loc>
