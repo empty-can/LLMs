@@ -1066,9 +1066,6 @@
     <loc>https://claude.com/customers/notion-qa</loc>
   </url>
   <url>
-    <loc>https://claude.com/customers/novo-nordisk</loc>
-  </url>
-  <url>
     <loc>https://claude.com/customers/nri</loc>
   </url>
   <url>
@@ -1618,6 +1615,9 @@
     <loc>https://claude.com/de/customers/figma</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/customers/firecrawl</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/customers/fountain</loc>
   </url>
   <url>
@@ -1702,6 +1702,9 @@
     <loc>https://claude.com/de/customers/intuit</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/customers/jane-street-capital</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/customers/jetbrains</loc>
   </url>
   <url>
@@ -1781,9 +1784,6 @@
   </url>
   <url>
     <loc>https://claude.com/de/customers/notion-qa</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/de/customers/novo-nordisk</loc>
   </url>
   <url>
     <loc>https://claude.com/de/customers/nri</loc>
@@ -1940,6 +1940,9 @@
   </url>
   <url>
     <loc>https://claude.com/de/customers/trellix</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/customers/tribe-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/de/customers/triple-whale</loc>
@@ -2134,6 +2137,9 @@
     <loc>https://claude.com/de/resources/articles/claude-duet-safety-privacy-and-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/resources/articles/claude-enterprise-security-updates</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/resources/articles/claude-excel-powerpoint-updates</loc>
   </url>
   <url>
@@ -2144,6 +2150,9 @@
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/claude-for-government-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/claude-for-manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/claude-for-the-legal-industry</loc>
@@ -2281,10 +2290,16 @@
     <loc>https://claude.com/de/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/resources/articles/integrate-apis-seamlessly</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/resources/articles/interactive-connectors-full-tool</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/introducing-artifacts-for-legal-work</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/introducing-personal-finance-in-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/introducing-routines-in-claude-code</loc>
@@ -2302,10 +2317,19 @@
     <loc>https://claude.com/de/resources/articles/key-benefits-transitioning-agentic-coding</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/resources/articles/linked-billing-on-claude-platform</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/resources/articles/making-claude-a-better-electrical-engineer</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/observability-for-developers-building-connectors</loc>
@@ -2321,6 +2345,12 @@
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/projects-redesigned</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/salesforce-in-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/self-hosted-claude-managed-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/self-serve-enterprise</loc>
@@ -2353,7 +2383,13 @@
     <loc>https://claude.com/de/resources/articles/using-claude-md-files</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/de/resources/articles/what-is-model-context-protocol</loc>
   </url>
   <url>
     <loc>https://claude.com/de/resources/articles/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work</loc>
@@ -2476,6 +2512,9 @@
     <loc>https://claude.com/es/customers/figma</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/customers/firecrawl</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/customers/hubspot</loc>
   </url>
   <url>
@@ -2486,6 +2525,9 @@
   </url>
   <url>
     <loc>https://claude.com/es/customers/ig-group</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/customers/jane-street-capital</loc>
   </url>
   <url>
     <loc>https://claude.com/es/customers/jetbrains</loc>
@@ -2513,9 +2555,6 @@
   </url>
   <url>
     <loc>https://claude.com/es/customers/notion-qa</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/es/customers/novo-nordisk</loc>
   </url>
   <url>
     <loc>https://claude.com/es/customers/palo-alto-networks</loc>
@@ -2549,6 +2588,9 @@
   </url>
   <url>
     <loc>https://claude.com/es/customers/stripe</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/customers/tribe-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/es/download</loc>
@@ -2671,6 +2713,9 @@
     <loc>https://claude.com/es/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/resources/articles/building-companies-with-claude-code</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/resources/articles/building-multi-agent-systems-when-and-how-to-use-them</loc>
   </url>
   <url>
@@ -2695,6 +2740,9 @@
     <loc>https://claude.com/es/resources/articles/claude-duet-safety-privacy-and-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/resources/articles/claude-enterprise-security-updates</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/resources/articles/claude-excel-powerpoint-updates</loc>
   </url>
   <url>
@@ -2705,6 +2753,9 @@
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/claude-for-government-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/claude-for-manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/claude-for-the-legal-industry</loc>
@@ -2806,6 +2857,9 @@
     <loc>https://claude.com/es/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/resources/articles/how-enterprises-are-building-ai-agents-in-2026</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/resources/articles/how-healthcare-organizations-use-claude-tag</loc>
   </url>
   <url>
@@ -2830,13 +2884,22 @@
     <loc>https://claude.com/es/resources/articles/improved-web-search-with-dynamic-filtering</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/resources/articles/improving-frontend-design-through-skills</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/integrate-apis-seamlessly</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/interactive-connectors-full-tool</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/introducing-artifacts-for-legal-work</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/introducing-personal-finance-in-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/introducing-routines-in-claude-code</loc>
@@ -2848,10 +2911,19 @@
     <loc>https://claude.com/es/resources/articles/jpmorganchase-expands-claude-code</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/resources/articles/linked-billing-on-claude-platform</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/resources/articles/making-claude-a-better-electrical-engineer</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/opus-4-6-finance</loc>
@@ -2864,6 +2936,12 @@
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/projects-redesigned</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/salesforce-in-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/self-hosted-claude-managed-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/self-serve-enterprise</loc>
@@ -2887,7 +2965,16 @@
     <loc>https://claude.com/es/resources/articles/unified-claude-enterprise</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/resources/articles/using-claude-md-files</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/resources/articles/what-is-model-context-protocol</loc>
   </url>
   <url>
     <loc>https://claude.com/es/resources/articles/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work</loc>
@@ -3181,6 +3268,9 @@
     <loc>https://claude.com/fr/customers/figma</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/customers/firecrawl</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/customers/fountain</loc>
   </url>
   <url>
@@ -3257,6 +3347,9 @@
   </url>
   <url>
     <loc>https://claude.com/fr/customers/intuit</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/customers/jane-street-capital</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/customers/jetbrains</loc>
@@ -3338,9 +3431,6 @@
   </url>
   <url>
     <loc>https://claude.com/fr/customers/notion-qa</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/fr/customers/novo-nordisk</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/customers/nri</loc>
@@ -3491,6 +3581,9 @@
   </url>
   <url>
     <loc>https://claude.com/fr/customers/trellix</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/customers/tribe-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/customers/triple-whale</loc>
@@ -3685,6 +3778,9 @@
     <loc>https://claude.com/fr/resources/articles/claude-duet-safety-privacy-and-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/resources/articles/claude-enterprise-security-updates</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/resources/articles/claude-excel-powerpoint-updates</loc>
   </url>
   <url>
@@ -3695,6 +3791,9 @@
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/claude-for-government-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/claude-for-manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/claude-for-the-legal-industry</loc>
@@ -3832,10 +3931,16 @@
     <loc>https://claude.com/fr/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/resources/articles/integrate-apis-seamlessly</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/resources/articles/interactive-connectors-full-tool</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/introducing-artifacts-for-legal-work</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/introducing-personal-finance-in-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/introducing-routines-in-claude-code</loc>
@@ -3853,10 +3958,19 @@
     <loc>https://claude.com/fr/resources/articles/key-benefits-transitioning-agentic-coding</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/resources/articles/linked-billing-on-claude-platform</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/resources/articles/making-claude-a-better-electrical-engineer</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/observability-for-developers-building-connectors</loc>
@@ -3872,6 +3986,12 @@
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/projects-redesigned</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/salesforce-in-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/self-hosted-claude-managed-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/self-serve-enterprise</loc>
@@ -3907,7 +4027,13 @@
     <loc>https://claude.com/fr/resources/articles/using-claude-md-files</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/fr/resources/articles/what-is-model-context-protocol</loc>
   </url>
   <url>
     <loc>https://claude.com/fr/resources/articles/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work</loc>
@@ -4045,6 +4171,9 @@
     <loc>https://claude.com/it/customers/figma</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/customers/firecrawl</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/customers/hubspot</loc>
   </url>
   <url>
@@ -4052,6 +4181,9 @@
   </url>
   <url>
     <loc>https://claude.com/it/customers/ig-group</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/customers/jane-street-capital</loc>
   </url>
   <url>
     <loc>https://claude.com/it/customers/jetbrains-2</loc>
@@ -4076,9 +4208,6 @@
   </url>
   <url>
     <loc>https://claude.com/it/customers/notion-qa</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/it/customers/novo-nordisk</loc>
   </url>
   <url>
     <loc>https://claude.com/it/customers/palo-alto-networks</loc>
@@ -4112,6 +4241,9 @@
   </url>
   <url>
     <loc>https://claude.com/it/customers/stripe</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/customers/tribe-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/it/download</loc>
@@ -4222,6 +4354,9 @@
     <loc>https://claude.com/it/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/resources/articles/building-companies-with-claude-code</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/resources/articles/building-multi-agent-systems-when-and-how-to-use-them</loc>
   </url>
   <url>
@@ -4249,6 +4384,9 @@
     <loc>https://claude.com/it/resources/articles/claude-duet-safety-privacy-and-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/resources/articles/claude-enterprise-security-updates</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/resources/articles/claude-excel-powerpoint-updates</loc>
   </url>
   <url>
@@ -4259,6 +4397,9 @@
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/claude-for-government-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/claude-for-manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/claude-for-the-legal-industry</loc>
@@ -4360,6 +4501,9 @@
     <loc>https://claude.com/it/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/resources/articles/how-enterprises-are-building-ai-agents-in-2026</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/resources/articles/how-healthcare-organizations-use-claude-tag</loc>
   </url>
   <url>
@@ -4384,13 +4528,22 @@
     <loc>https://claude.com/it/resources/articles/improved-web-search-with-dynamic-filtering</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/resources/articles/improving-frontend-design-through-skills</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/integrate-apis-seamlessly</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/interactive-connectors-full-tool</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/introducing-artifacts-for-legal-work</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/introducing-personal-finance-in-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/introducing-routines-in-claude-code</loc>
@@ -4402,10 +4555,19 @@
     <loc>https://claude.com/it/resources/articles/jpmorganchase-expands-claude-code</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/resources/articles/linked-billing-on-claude-platform</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/resources/articles/making-claude-a-better-electrical-engineer</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/opus-4-6-finance</loc>
@@ -4418,6 +4580,12 @@
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/projects-redesigned</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/salesforce-in-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/self-hosted-claude-managed-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/self-serve-enterprise</loc>
@@ -4441,7 +4609,16 @@
     <loc>https://claude.com/it/resources/articles/unified-claude-enterprise</loc>
   </url>
   <url>
+    <loc>https://claude.com/it/resources/articles/using-claude-md-files</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</loc>
+  </url>
+  <url>
     <loc>https://claude.com/it/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/resources/articles/what-is-model-context-protocol</loc>
   </url>
   <url>
     <loc>https://claude.com/it/resources/articles/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work</loc>
@@ -4732,6 +4909,9 @@
     <loc>https://claude.com/ja/customers/figma</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/customers/firecrawl</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/customers/fountain</loc>
   </url>
   <url>
@@ -4816,6 +4996,9 @@
     <loc>https://claude.com/ja/customers/intuit</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/customers/jane-street-capital</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/customers/jetbrains</loc>
   </url>
   <url>
@@ -4895,9 +5078,6 @@
   </url>
   <url>
     <loc>https://claude.com/ja/customers/notion-qa</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/ja/customers/novo-nordisk</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/customers/nri</loc>
@@ -5057,6 +5237,9 @@
   </url>
   <url>
     <loc>https://claude.com/ja/customers/trellix</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/customers/tribe-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/customers/triple-whale</loc>
@@ -5257,6 +5440,9 @@
     <loc>https://claude.com/ja/resources/articles/claude-duet-safety-privacy-and-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/resources/articles/claude-enterprise-security-updates</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/resources/articles/claude-excel-powerpoint-updates</loc>
   </url>
   <url>
@@ -5267,6 +5453,9 @@
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/claude-for-government-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/resources/articles/claude-for-manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/claude-for-the-legal-industry</loc>
@@ -5413,6 +5602,9 @@
     <loc>https://claude.com/ja/resources/articles/introducing-artifacts-for-legal-work</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/resources/articles/introducing-personal-finance-in-claude</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/resources/articles/introducing-routines-in-claude-code</loc>
   </url>
   <url>
@@ -5428,10 +5620,19 @@
     <loc>https://claude.com/ja/resources/articles/key-benefits-transitioning-agentic-coding</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/resources/articles/linked-billing-on-claude-platform</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/resources/articles/making-claude-a-better-electrical-engineer</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/opus-4-6-finance</loc>
@@ -5444,6 +5645,12 @@
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/projects-redesigned</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/resources/articles/salesforce-in-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/resources/articles/self-hosted-claude-managed-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/self-serve-enterprise</loc>
@@ -5476,7 +5683,13 @@
     <loc>https://claude.com/ja/resources/articles/using-claude-md-files</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/resources/articles/what-is-model-context-protocol</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/resources/articles/working-at-the-frontier-how-thomson-reuters-builds-ai-for-high--stakes-professional-work</loc>
@@ -5788,6 +6001,9 @@
     <loc>https://claude.com/ko/customers/figma</loc>
   </url>
   <url>
+    <loc>https://claude.com/ko/customers/firecrawl</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ko/customers/fountain</loc>
   </url>
   <url>
@@ -5867,6 +6083,9 @@
   </url>
   <url>
     <loc>https://claude.com/ko/customers/intuit</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/customers/jane-street-capital</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/customers/jetbrains</loc>
@@ -5951,9 +6170,6 @@
   </url>
   <url>
     <loc>https://claude.com/ko/customers/notion-qa</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/ko/customers/novo-nordisk</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/customers/nri</loc>
@@ -6137,6 +6353,9 @@
   </url>
   <url>
     <loc>https://claude.com/ko/customers/trellix</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/customers/tribe-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/customers/triple-whale</loc>
@@ -6349,6 +6568,9 @@
     <loc>https://claude.com/ko/resources/articles/claude-duet-safety-privacy-and-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/ko/resources/articles/claude-enterprise-security-updates</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ko/resources/articles/claude-excel-powerpoint-updates</loc>
   </url>
   <url>
@@ -6359,6 +6581,9 @@
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/claude-for-government-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/resources/articles/claude-for-manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/claude-for-the-legal-industry</loc>
@@ -6508,6 +6733,9 @@
     <loc>https://claude.com/ko/resources/articles/introducing-artifacts-for-legal-work</loc>
   </url>
   <url>
+    <loc>https://claude.com/ko/resources/articles/introducing-personal-finance-in-claude</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ko/resources/articles/introducing-routines-in-claude-code</loc>
   </url>
   <url>
@@ -6523,10 +6751,19 @@
     <loc>https://claude.com/ko/resources/articles/key-benefits-transitioning-agentic-coding</loc>
   </url>
   <url>
+    <loc>https://claude.com/ko/resources/articles/linked-billing-on-claude-platform</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ko/resources/articles/making-claude-a-better-electrical-engineer</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/optimize-code-performance-quickly</loc>
@@ -6542,6 +6779,12 @@
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/projects-redesigned</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/resources/articles/salesforce-in-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/resources/articles/self-hosted-claude-managed-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/self-serve-enterprise</loc>
@@ -6572,6 +6815,9 @@
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/using-claude-md-files</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build</loc>
@@ -7247,6 +7493,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/boardwise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/boldtrail</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/bolna</loc>
@@ -8773,6 +9022,9 @@
     <loc>https://claude.com/marketplace/connectors/mcp-browserstack-com</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/mcp-convex-dev</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/mcp-instana-server</loc>
   </url>
   <url>
@@ -9020,6 +9272,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/newrelic</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/ngrok-mcp</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/nimble</loc>
@@ -9448,6 +9703,9 @@
     <loc>https://claude.com/marketplace/connectors/qase-test-management</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/qlane</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/qlik</loc>
   </url>
   <url>
@@ -9500,6 +9758,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/ramp-data</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/rampify</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/rapid7-bulk-export</loc>
@@ -9796,6 +10057,9 @@
     <loc>https://claude.com/marketplace/connectors/shopify</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/shortcut</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/shutterstock</loc>
   </url>
   <url>
@@ -9932,6 +10196,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/stats-compass</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/statsig</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/steadybit</loc>
@@ -10285,6 +10552,9 @@
     <loc>https://claude.com/marketplace/connectors/vanta</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/vapi-mcp</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/vasara</loc>
   </url>
   <url>
@@ -10616,6 +10886,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/adspirer-advertising-agent</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/adspirer-marketing-analytics</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/agent-sdk-dev</loc>
@@ -11335,6 +11608,9 @@
     <loc>https://claude.com/marketplace/plugins/growthbook</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/guide-for-sales-navigator</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/handsontable-skills</loc>
   </url>
   <url>
@@ -11383,6 +11659,9 @@
     <loc>https://claude.com/marketplace/plugins/informatica-for-claude-platform</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/instagram</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/intercom</loc>
   </url>
   <url>
@@ -11417,6 +11696,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/knowledge-catalog</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/koalafix</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/kotlin-lsp</loc>
@@ -11474,6 +11756,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/linear</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/linkly</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/liquid-lsp</loc>
@@ -11543,6 +11828,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/medidata</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/meeting-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/meeting-memory-by-grain</loc>
@@ -12136,6 +12424,9 @@
     <loc>https://claude.com/marketplace/plugins/tableau</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/taskaid</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/tavily</loc>
   </url>
   <url>
@@ -12232,10 +12523,16 @@
     <loc>https://claude.com/marketplace/plugins/vercel</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/veriacta</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/versori-skills</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/vibe-prospecting</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/videodb</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/vidiq</loc>
@@ -12656,6 +12953,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/articles/claude-managed-agents</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/articles/claude-managed-agents-memory</loc>
@@ -13093,6 +13393,9 @@
     <loc>https://claude.com/resources/articles/new-in-claude-managed-agents</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/articles/observability-for-developers-building-connectors</loc>
   </url>
   <url>
@@ -13139,6 +13442,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/articles/run-claude-code-sessions-on-your-own-compute</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/articles/running-an-ai-native-engineering-org</loc>
@@ -13301,6 +13607,30 @@
   </url>
   <url>
     <loc>https://claude.com/resources/best-practices</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-agents-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-code-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-cost-and-performance-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-enterprise-ai-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-enterprise-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-finance-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-sales-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-startup-articles</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/enterprise-announcements</loc>
@@ -14039,6 +14369,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/how-finance-teams-use-claude-cowork</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/how-legal-teams-can-get-started-with-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/how-legal-teams-put-claude-to-work</loc>
