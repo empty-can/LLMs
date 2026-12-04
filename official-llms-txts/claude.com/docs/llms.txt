@@ -203,6 +203,7 @@
 - [Core concepts in Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/core-concepts.md): Understand how plugins, files, code, and permissions work together in Claude Science in Claude.
 - [Connectors and skills in Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md): See what each plugin in Claude Science in Claude covers, and how its skills and connectors work in a chat.
 - [Tools and environments in Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md): See which languages and packages Claude Science in Claude has, and what happens to data Claude has loaded.
+- [Your own compute in Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/your-own-compute.md): Run Claude Science code on your own computer, or on a server, lab machine, or cluster that you connect.
 - [Artifacts in Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/artifacts.md): See what Claude makes in Claude Science in Claude, and how to ask how a result was made.
 - [Troubleshoot Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/troubleshooting.md): Fix problems with finding, adding, or using Claude Science in Claude, and see how to contact support.
 - [Overview](https://claude.com/docs/third-party/claude-desktop/overview.md): Run Claude Desktop against your own cloud inference provider

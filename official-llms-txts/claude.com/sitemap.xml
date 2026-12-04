@@ -4,6 +4,828 @@
     <loc>https://claude.com/</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/1password-for-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/access-transparency</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/admin-api-enterprise-user-management</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/admin-api-in-cli-and-sdks</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/agent-skills-agentic-ai-foundation</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/analytics-api-cost-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/analytics-api-session-counting</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/analytics-chat</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/ant-apply</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/api-key-expiration</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/api-rate-limits-raised</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/api-version-2026-10-21</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/artifacts-for-claude-code-zero-data-retention</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/artifacts-for-legal</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/auto-mode-setup-on-cloud-providers</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/background-mcp-tasks-come-to-claude-code-on-the-web</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/block-files-and-email-by-sensitivity-label</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/browser-use-tool</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cache-diagnostics-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cache-diagnostics-out-of-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cards-come-to-iphone-and-android</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/centralized-management</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/chrome-side-panel-is-cowork</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-academy</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-api-adds-ramp-limits</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-apps-gateway</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-auto-connect-is-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-certifications</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-agent-view</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-artifacts-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-auto-mode-default</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-block-outside-edits</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-cloud-sessions-custom-roles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-cloud-sessions-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-code-mode</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-denied-models</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-deny-instead-of-prompting</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-desktop-themes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-diff-panel</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-dynamic-workflows</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-fast-mode-google-cloud</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-goal-command</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-idle-compaction</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-managed-mcp-servers</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-max-effort-level</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-mcp-tasks</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-model-picker-setting</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-mods</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-mods-read-only-check</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-monitor-on-cloud-providers</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-projects-redesigned-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-reads-agents-md</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-sandbox-user-namespaces</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-screen-reader-mode</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-self-hosted-environments</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-settings-by-group</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-skill-doctor</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-smaller-install</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-subagent-forking</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-syncs-skills-and-plugins</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-ultrathink</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-comes-to-apple-watch</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-dashboards-and-motion-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-data-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-design-design-systems</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-design-has-moved-into-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-desktop-linux-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-desktop-on-your-cloud</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-directory-submission-portal</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-duet-research-preview</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-fable-5-2-and-mythos-5-2</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-fable-5-and-mythos-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-excel-powerpoint-word-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-financial-advisors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-google-workspace-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-government-desktop-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-ios-design-refresh</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-manufacturing</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-outlook-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-small-business</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-small-business-27-integrations</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-teachers</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-for-teachers-schools-and-districts</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-haiku-5-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-in-chrome-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-in-microsoft-foundry-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-managed-agents-on-amazon-bedrock</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-marketplace</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-meetings-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-models-on-google-cloud</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-mythos-5-in-claude-security</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-opus-4-1-retired</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-opus-4-5-is-deprecated</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-opus-4-8</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-opus-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-opus-5-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-platform-on-aws</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-plugin-eval</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-projects-beta-team-enterprise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-reads-gmail-attachments</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-science-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-science-moving-into-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-security-continuous-scanning</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-security-plugin-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-security-plugin-triages-findings</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-security-public-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sheets-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-ship-unblocks-pull-requests</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sonnet-4-5-deprecated</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sonnet-4-5-retired</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sonnet-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sonnet-5-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-sonnet-5-standard-pricing</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-startups-expanded</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-add-public-channels</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-api</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-personal-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-reads-the-channel</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-slack-connect</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-whiteboards-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/code-review-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/code-review-levels</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/commerce-agents-blueprint</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compaction-on-demand</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-100-integrations</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-claude-in-chrome</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-claude-tag</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-cowork-cloud-sessions</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-local-sessions-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-microsoft-365-out-of-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-partner-integrations</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-self-serve</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/compliance-api-sessions-out-of-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/computer-use-background-mode</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/computer-use-beta-team-enterprise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/computer-use-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/connector-observability-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/console-new-navigation</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/console-personal-and-service-account-keys</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/control-claude-mobile-access</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cowork-and-chat-are-one-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cowork-artifacts-replace-live-artifacts</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cowork-built-in-browser</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cowork-edr-sensors-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cowork-on-web-and-mobile</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/creative-tool-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/custom-roles-admin-permissions</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/custom-roles-connector-permissions</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/custom-roles-owner-access</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/customer-managed-keys-claude-enterprise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/customer-managed-keys-claude-platform</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cyber-verification-program-tiers</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/design-and-slides-in-claude-desktop-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/designs-decks-docs-in-any-conversation</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/desktop-admin-controls</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/desktop-enterprise-admin-console-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/desktop-local-network</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/docs-slides-design-out-of-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/earlier-claude-security-version-retires</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/economic-index-connector</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/edit-drafts-in-place</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-activation-credits</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-admin-console-adds-products</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-frontier-safeguards-announced</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-managed-authorization-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-managed-authorization-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-security-center</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/enterprise-spend-analytics-and-alerts</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/everyday-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fallbacks-default-mode</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fast-mode-fable-5-2</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fast-mode-opus-4-7</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fast-mode-opus-4-8</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fast-mode-opus-4-8-removal</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fast-mode-opus-5</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/fast-mode-opus-5-5-leaves-research-preview</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/files-and-skills-apis-out-of-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/financial-advisors-11-connectors</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/financial-services-agent-templates</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/gsa-government-discount</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/haiku-4-5-selector</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/hipaa-claude-code-cowork-local</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/hipaa-self-serve</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/idle-compaction-vs-code-and-desktop</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/in-app-surveys</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/inference-hooks-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/inference-hooks-out-of-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/install-claude-artifacts-as-apps</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/interactive-connectors-full-tool</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/ip-allowlist-self-serve</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/latest-release-channel-in-claude-desktop</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/legal-connectors-and-plugins</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/life-sciences-verification-program</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/linked-billing-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-auto-permission-policy</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-dreaming-preview</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-dynamic-workflows-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-memory-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-multiagent-outcomes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-nvidia-openshell</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-scheduled-deployments</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-security-check-in-claude-code</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-self-hosted-sandboxes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-session-spend-limits</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/managed-agents-web-domains</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/marketplace-new-partners</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mcp-2026-07-28</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mcp-elicitation</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mcp-servers-now-deliver-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mcp-tunnels-research-preview</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/memory-across-chat-and-cowork</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/memory-as-entries</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/message-threads</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/messages-128mb</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/microsoft-365-connector-write-tools</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/microsoft-365-personal-accounts</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mid-conversation-effort-and-system-context</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mid-conversation-system-messages</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/mid-conversation-tool-changes-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/model-entitlements-and-defaults</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/model-hardware-standard-preview</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/monthly-api-credits-max-team</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/monthly-recap-and-break-reminders</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/monthly-recap-comes-to-phones</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/network-secrets-for-claude-code</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/nonprofits-plugin</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/opentelemetry-export-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/oss-scanner</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/personal-finance-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/plugins-auto-connect-at-login</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/plugins-in-chat</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/plugins-page</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/plugins-page-reaches-team-enterprise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/pooled-budgets</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/project-tags</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/publish-to-organization-library</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/python-sdk-1-0</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/record-a-skill</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/refusal-stop-details</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/salesforce-in-claude-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/sdk-browser-computer-use-classes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/sensitivity-label-blocking-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/share-plugins</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/share-projects-and-skills-with-groups</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/share-threads-by-link</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/sign-out-everywhere</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/skill-and-plugin-security-scanning-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/smart-reports-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/smart-reports-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/sonnet-4-and-opus-4-retired</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/sonnet-5-5-cache-read-price-cut</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/spend-limits-api</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/tag-skills-analytics</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/team-plan-for-scientists</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/team-plan-two-seats</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/thinking-tokens-in-usage</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/tools-in-mid-conversation-system-messages</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/trusted-devices-remote-control</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/ultra-plan</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/unified-claude-desktop-on-by-default</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/unified-claude-enterprise-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/unified-claude-enterprise-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/unified-claude-on-by-default-enterprise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/unified-claude-team-plans</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/us-only-inference-enterprise</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/usage-cost-analytics-api</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/voice-mode-models-tools-languages</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/workbench-is-now-playground</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/workload-identity-federation</loc>
+  </url>
+  <url>
     <loc>https://claude.com/check-files</loc>
   </url>
   <url>
@@ -673,6 +1495,9 @@
     <loc>https://claude.com/customers/canva</loc>
   </url>
   <url>
+    <loc>https://claude.com/customers/capitec</loc>
+  </url>
+  <url>
     <loc>https://claude.com/customers/carta-healthcare</loc>
   </url>
   <url>
@@ -809,6 +1634,9 @@
   </url>
   <url>
     <loc>https://claude.com/customers/esentire</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/customers/etoro</loc>
   </url>
   <url>
     <loc>https://claude.com/customers/eve-legal</loc>
@@ -1036,6 +1864,9 @@
     <loc>https://claude.com/customers/mutiny</loc>
   </url>
   <url>
+    <loc>https://claude.com/customers/mvb-bank</loc>
+  </url>
+  <url>
     <loc>https://claude.com/customers/n26</loc>
   </url>
   <url>
@@ -1244,6 +2075,9 @@
   </url>
   <url>
     <loc>https://claude.com/customers/snowflake</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/customers/solve-intelligence</loc>
   </url>
   <url>
     <loc>https://claude.com/customers/solvely</loc>
@@ -7015,6 +7849,9 @@
     <loc>https://claude.com/marketplace/agents-products/ramp-router</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/agents-products/rillet</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/agents-products/rogo</loc>
   </url>
   <url>
@@ -7025,6 +7862,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/agents-products/runway</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/agents-products/serval</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/agents-products/snowflake</loc>
@@ -7271,6 +8111,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/archera</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/areta</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/articulate</loc>
@@ -7567,6 +8410,9 @@
     <loc>https://claude.com/marketplace/connectors/busycal</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/bwg-global-research</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/cafeteria</loc>
   </url>
   <url>
@@ -7615,6 +8461,9 @@
     <loc>https://claude.com/marketplace/connectors/carta</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/carto</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/cash-app</loc>
   </url>
   <url>
@@ -7634,6 +8483,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/celigo</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/ceviche</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/chamelio</loc>
@@ -7981,6 +8833,9 @@
     <loc>https://claude.com/marketplace/connectors/dbt</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/dealpuffin</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/deel</loc>
   </url>
   <url>
@@ -8123,6 +8978,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/energy-aspects</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/enrichley</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/enrichr-mcp-server</loc>
@@ -8659,6 +9517,9 @@
     <loc>https://claude.com/marketplace/connectors/invesco-for-advisors</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/invezgo</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/ip-author</loc>
   </url>
   <url>
@@ -8842,6 +9703,9 @@
     <loc>https://claude.com/marketplace/connectors/legalzoom</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/legistry</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/legora</loc>
   </url>
   <url>
@@ -8855,6 +9719,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/levels</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/lifesight</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/light</loc>
@@ -8876,6 +9743,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/linkedin-hiring-pro</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/linkly</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/linksquares</loc>
@@ -8975,6 +9845,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/magicschool-ai</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/magma-teachers</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/maia</loc>
@@ -9391,6 +10264,9 @@
     <loc>https://claude.com/marketplace/connectors/openstaad-mcp-server</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/opentext-sdp</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/optilogic</loc>
   </url>
   <url>
@@ -9446,6 +10322,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/pagesjaunes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/pan-secure-ai-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/pandadoc</loc>
@@ -9872,6 +10751,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/rhizome-ai</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/ria-sign</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/richpanel-ai</loc>
@@ -10318,6 +11200,9 @@
     <loc>https://claude.com/marketplace/connectors/tango</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/taokeh</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/taplio</loc>
   </url>
   <url>
@@ -10337,6 +11222,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/terminal49</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/testchimp-mcp</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/texttoquant</loc>
@@ -10595,6 +11483,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/viberate</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/videodb</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/vidiq</loc>
@@ -10891,6 +11782,15 @@
     <loc>https://claude.com/marketplace/plugins/adspirer-marketing-analytics</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/adspirer-retail-ads</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/adspirer-search-ads</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/adspirer-social-ads</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/agent-sdk-dev</loc>
   </url>
   <url>
@@ -11066,6 +11966,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/base44</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/beehiiv</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/better-stack</loc>
@@ -11434,6 +12337,9 @@
     <loc>https://claude.com/marketplace/plugins/earnings-reviewer</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/eksplane</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/elastic</loc>
   </url>
   <url>
@@ -11459,6 +12365,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/equity-research</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/etl-integrator</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/euler-for-partner-managers</loc>
@@ -12046,6 +12955,9 @@
     <loc>https://claude.com/marketplace/plugins/plugin-dev</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/pmitz</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/posthog</loc>
   </url>
   <url>
@@ -12229,6 +13141,9 @@
     <loc>https://claude.com/marketplace/plugins/rootly</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/rootly-rootlyhq</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/ruby-lsp</loc>
   </url>
   <url>
@@ -12299,6 +13214,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/serena</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/server4agent</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/servicenow-sdk</loc>
@@ -13531,6 +14449,9 @@
     <loc>https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/articles/understanding-the-business-value-of-claude-code</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/articles/unified-claude-enterprise</loc>
   </url>
   <url>
@@ -14132,6 +15053,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/building-claude-commerce-agents</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/building-long-running-agents-for-finance-with-rogo-and-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/building-on-the-claude-platform-claude-fable-5-and-model-orchestration-patterns</loc>
