@@ -262,6 +262,9 @@
     <loc>https://claude.com/changelog/claude-haiku-5-5</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/claude-in-apple-foundation-models</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/claude-in-chrome-generally-available</loc>
   </url>
   <url>
@@ -577,6 +580,9 @@
     <loc>https://claude.com/changelog/inference-hooks-beta</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/inference-hooks-check-uploaded-files</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/inference-hooks-out-of-beta</loc>
   </url>
   <url>
@@ -599,6 +605,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/linked-billing-beta</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/manage-claude-platform-with-terraform</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/managed-agents-auto-permission-policy</loc>
@@ -8341,6 +8350,9 @@
     <loc>https://claude.com/marketplace/connectors/boldtrail</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/boldtrail-backoffice</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/bolna</loc>
   </url>
   <url>
@@ -9610,6 +9622,9 @@
     <loc>https://claude.com/marketplace/connectors/karp-inspector-lite</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/katana-cloud-inventory</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/keel</loc>
   </url>
   <url>
@@ -9799,9 +9814,6 @@
     <loc>https://claude.com/marketplace/connectors/lovable</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/connectors/lseg-ai</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/connectors/lucid</loc>
   </url>
   <url>
@@ -9845,9 +9857,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/magicschool-ai</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/connectors/magma-teachers</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/maia</loc>
@@ -9917,6 +9926,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/meetgeek</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/meeting-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/meistertask</loc>
@@ -10939,6 +10951,9 @@
     <loc>https://claude.com/marketplace/connectors/shopify</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/shopping</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/shortcut</loc>
   </url>
   <url>
@@ -11758,6 +11773,9 @@
     <loc>https://claude.com/marketplace/plugins/1password</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/3d-cad-converter</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/42crunch-api-security-testing</loc>
   </url>
   <url>
@@ -11791,6 +11809,9 @@
     <loc>https://claude.com/marketplace/plugins/adspirer-social-ads</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/adwhispr-ads-marketing-agent</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/agent-sdk-dev</loc>
   </url>
   <url>
@@ -11813,6 +11834,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/ai-producer-by-opusclip</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/ai-video-enhancer-studio</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/aikido</loc>
@@ -11963,6 +11987,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/b12</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/background-remover</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/base44</loc>
@@ -12166,6 +12193,9 @@
     <loc>https://claude.com/marketplace/plugins/cognee-memory</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/colorize-photos</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/commercial-legal</loc>
   </url>
   <url>
@@ -12185,6 +12215,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/content-studio</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/contenta-converter</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/context7</loc>
@@ -12556,6 +12589,12 @@
     <loc>https://claude.com/marketplace/plugins/idmp-plugin</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/image-enhancer</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/image-upscaler</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/imessage</loc>
   </url>
   <url>
@@ -12589,6 +12628,9 @@
     <loc>https://claude.com/marketplace/plugins/ip-legal</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/itinovo-crm</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/jdtls-lsp</loc>
   </url>
   <url>
@@ -12608,6 +12650,12 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/koalafix</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/kolena</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/kombai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/kotlin-lsp</loc>
@@ -12928,6 +12976,9 @@
     <loc>https://claude.com/marketplace/plugins/phished</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/photo-restoration</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/php-lsp</loc>
   </url>
   <url>
@@ -13061,6 +13112,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/qdrant-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/qlane</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/qodo</loc>
@@ -13303,6 +13357,9 @@
     <loc>https://claude.com/marketplace/plugins/stripe</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/subbly-ecommerce-toolkit</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/subtext</loc>
   </url>
   <url>
@@ -13444,6 +13501,9 @@
     <loc>https://claude.com/marketplace/plugins/veriacta</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/verity-by-codacy</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/versori-skills</loc>
   </url>
   <url>
@@ -13453,7 +13513,13 @@
     <loc>https://claude.com/marketplace/plugins/videodb</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/videorecompress-studio</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/vidiq</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/vocal-remover</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/voila-api</loc>
@@ -13463,6 +13529,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/vsql-extension-builder</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/waybill-ge</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/wealthbox</loc>
@@ -13514,6 +13583,12 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/zapier</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/zapier-for-home-services</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/zapier-for-sales</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/zilliz</loc>
