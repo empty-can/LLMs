@@ -32258,14 +32258,14 @@ arrangement already shares the browser profile, saved sessions, and local files
 between them, so the guidance is the same as for any browser-based tool: give
 each person their own operating system account.
 
-Apart from the edits a user asks Claude to make, Claude for M365 writes two
-values into the Office document itself, as add-in settings, when its task pane
-opens in Excel, PowerPoint, or Word. The first, `claude.fileId`, is a random
-identifier that lets the add-in recognize the file after a rename or a Save As,
-and reopen the user's most recent conversation in that file when the pane next
-opens in it. A copy made with Save As keeps the same identifier, so in a copy,
-or in the same file under another name or folder, the pane offers the earlier
-conversation rather than reopening it. The second,
+Apart from the edits a user asks Claude to make, Claude for M365 writes up to
+two values into the Office document itself, as add-in settings, when it is used
+in Excel, PowerPoint, or Word. The first, `claude.fileId`, written when the
+task pane opens, is a random identifier that lets the add-in recognize the file
+after a rename or a Save As, and reopen the user's most recent conversation in
+that file when the pane next opens in it. A copy made with Save As keeps the
+same identifier, so in a copy, or in the same file under another name or folder,
+the pane offers the earlier conversation rather than reopening it. The second,
 `Office.AutoShowTaskpaneWithDocument`, asks Office to open the Claude task pane
 when the document opens. [Microsoft supports automatic opening](https://learn.microsoft.com/office/dev/add-ins/develop/automatically-open-a-task-pane-with-a-document)
 only for add-ins that are centrally deployed or sideloaded, and only for people
@@ -32290,6 +32290,43 @@ None of these values holds user information or conversation content. Office
 stores them in the file together with a reference to the add-in, so they travel
 with the document if it is shared, and the file shows that the add-in was used
 with it.
+
+Once the user has signed in or connected and the chat has opened, the
+**Auto-open Claude** checkbox at the top of the task pane shows the value of
+`Office.AutoShowTaskpaneWithDocument` in the open file. Clearing the checkbox
+stores `false` in the file, which is Microsoft's documented way to turn
+automatic opening off, and it stays off until someone selects the checkbox
+again, which stores `true`. Any change to this setting takes effect once the
+file is saved. The setting applies to anyone who opens the file with an add-in
+that has the same add-in ID; add-ins with different IDs each keep their own
+value. The add-in writes the value and shows the checkbox on every install,
+including those where Office does not support automatic opening. In a file that
+is open read-only, the add-in shows no checkbox and leaves this setting
+unchanged.
+
+In a file where `Office.AutoShowTaskpaneWithDocument` has no value yet, the
+user's **Auto-open Claude in files you use** setting decides what the add-in
+does when the chat first opens in that file. While that setting is on, the
+add-in stores `true` and the checkbox starts selected. While it is off, the
+add-in leaves this value unset and the checkbox starts cleared; the add-in still
+writes `claude.fileId`. A file that already holds a value keeps it whatever this
+setting says.
+
+The add-in saves the **Auto-open Claude in files you use** setting in local
+storage with its other settings, so it applies only in the storage the add-in is
+using. It does not follow the user to another device or browser, and it can
+differ between Office apps on one device: on macOS each Office app has its own
+storage, and on Windows two Office apps can have separate storage, as
+[Sign-in and credentials](#sign-in-and-credentials) describes.
+
+That setting is on until the user changes it. It starts off instead in two cases:
+when an administrator has turned the default off with the
+`auto_open.default_on` feature control described under
+[Admin feature controls](/docs/office-agents/third-party-platforms#admin-feature-controls),
+and when the add-in cannot confirm the administrator's settings for the
+connection in use, such as a connection the user chose to keep when the
+deployment named another. In both cases the user can still turn it on. A choice
+the user has made stays in force if an administrator changes the default later.
 
 Session logging is a setting in Claude for Excel that writes conversation
 summaries into the workbook. It is off by default. A user turns it on in the
@@ -32645,9 +32682,10 @@ review to the paths that carry content off the endpoint.
 | Memory figures on a usage event | The event sent when the browser cannot copy a conversation into storage carries the device's RAM as the browser rounds it, such as 8 GB, and the most memory the browser lets the add-in's scripts use, in 1 GB bands from under 1 GB to 4 GB or more. Only browsers built on Chromium report these two figures, including the WebView2 runtime that Office on Windows uses. In other browsers, including the one Office uses on Mac, the event gives them as unknown |
 | Error reports sent to Sentry, with a Claude account sign-in | The user's account ID, the type of error, where in the add-in's code it happened, the name of the tool that failed, and other details about what failed, such as IDs and counts. A report also lists the hosts the add-in contacted, which can include a connector's host, and the add-in pages visited before the error. It also carries the browser's user agent string whole, which names the operating system and usually the browser and its version. Before sending a report, the add-in removes the error text, a failed tool's input, and the names of files, skills, and connectors from the fields known to carry them. The filter matches field names, so it does not remove such text from a field it does not name. Until November 2026, error reports also included the text of the error and those names, which could include conversation and document content |
 | Error reports sent to Sentry, in third-party platform deployments | Once the add-in has loaded the user's sign-in, each report holds only the type of error, where in the code it happened, the add-in's version, the Office app with its platform and version, the sign-in type, and the name of the built-in tool that failed. Reports sent before that point, such as those from the sign-in page, also include other details about what failed, the hosts the add-in contacted, the add-in pages visited, and the browser's user agent string |
-| Diagnostic traces, logs, and metrics sent to Anthropic | Counts, durations, error types, the Office API call that failed, the model, request IDs, the names of built-in tools, the Office app and its platform, and a session ID. Metrics also say whether the open file is the sample file that opens when the add-in is installed and whether it is read-only. In Word, they also give the file's Track Changes setting and the kind of list edit Claude attempted: a new bulleted list, a new numbered list, or an item added to a list. For a new list, they also say whether Word accepted the list's style and whether the new paragraphs came out as one list, each from a fixed set of values. Traces also carry the Office version and, with a Claude account sign-in, the organization ID. Before sending traces and logs, the add-in removes every field that is not on an allowlist, so they exclude conversation text, document contents, file names, and the names of your connectors and their tools. Before sending metrics, the add-in removes a list of fields that includes file names and connector names |
+| Diagnostic traces, logs, and metrics sent to Anthropic | Counts, durations, error types, the Office API call that failed, the model, request IDs, the names of built-in tools, the Office app and its platform, and a session ID. Metrics also say whether the open file is the sample file that opens when the add-in is installed and whether it is read-only. For that sample file in Word on Windows or Mac, they also give the view that Word shows it in, whether its address has changed since the add-in opened and, if so, whether the new address still looks like the sample file's, and the newest set of Word desktop APIs that this version of Word supports. In Word, they also give the file's Track Changes setting and the kind of list edit Claude attempted: a new bulleted list, a new numbered list, or an item added to a list. For a new list, they also say whether Word accepted the list's style and whether the new paragraphs came out as one list, each from a fixed set of values. Traces also carry the Office version and, with a Claude account sign-in, the organization ID. Before sending traces and logs, the add-in removes every field that is not on an allowlist, so they exclude conversation text, document contents, file names, and the names of your connectors and their tools. Before sending metrics, the add-in removes a list of fields that includes file names and connector names |
 | Telemetry sent to a custom OpenTelemetry collector you configure | A collector set in the claude.ai admin console, in the manifest, in Entra ID claims, or by your bootstrap endpoint receives the full audit trail, including prompt content and tool inputs and outputs. That path skips the allowlist filter by design. A collector named in an administrator-managed settings document, such as the one the Enterprise Admin Console delivers, receives only the kinds of content that document selects, and no conversation or tool content if it selects none. While a custom collector is set, traces and logs go only to that collector, and metrics still go to Anthropic. Once the add-in has loaded a collector address that it refuses, as [Address format](/docs/office-agents/opentelemetry#address-format) describes, it sends no traces or logs, to that collector or to Anthropic. Metrics are not affected. See [Audit and observability](/docs/office-agents/enterprise-readiness#audit-and-observability) |
-| Office's language on a metric | Sent to Anthropic with the add-in's other metrics. In Word, the metric that counts Claude's edits says, for an edit to a list, which language Office's menus are in: a two-letter code with no region for the languages the add-in lists, and otherwise only `other` or `unknown`. No other metric carries it, and neither do usage events or the traces and logs sent to Anthropic |
+| Office's language on a metric | Sent to Anthropic with the add-in's other metrics. In Word, the metric that counts Claude's edits says, for an edit to a list, which language Office's menus are in: a two-letter code with no region for the languages the add-in lists, and otherwise only `other` or `unknown`. No other metric carries it, and neither do usage events or the traces and logs sent to Anthropic. The metric value that says what Word's error message matches can show that Word's messages are in English |
+| What Word's error message matches, on a metric | Sent to Anthropic with the add-in's other metrics. When Word refuses an edit that Claude makes with its text or list editing tools, or a suggestion from Claude, the metric that counts it says, from a fixed set of values, which sentence or error code on a fixed list Word's error message matches. Word translates its messages, so a match also shows that they're in English. For any other message, it says only that the message isn't on the list, or that it's an error code that isn't on the list. The metric doesn't include the message itself. Edits that Claude makes by running a script aren't counted this way. No other metric includes this, and neither do usage events or the traces and logs sent to Anthropic |
 | Details of Claude's scripts and failed tool calls, on diagnostic traces | For Office.js scripts that Claude asks to run in the Excel add-in's chat, including some that the user then declines, whether the script's text contains `.charts`. For a failed tool call in any add-in, where the error reports them, the Office API's error code, from a fixed list or `other`, and whether the error came from a chart object. These fields hold only those fixed values, never the script or the error's text. They go wherever the add-in sends its other traces. A collector named in an administrator-managed settings document also gets them on log records, even with traces off. The `agent.tool_execution` table in [Configure a custom OpenTelemetry collector](/docs/office-agents/opentelemetry) lists them |
 | Browser, memory, and storage details on metrics | Sent to Anthropic with the add-in's other metrics. Metrics for a database that is created, opens slowly, opens without its tables, or refuses to open, for a page that stops using one until the page reloads, and for a failed operation on saved chat history, carry the browser's family. For a database that refuses to open, and for a page that stops using one, they also carry the browser's major version. The metric for a conversation that the browser could not copy into storage carries the device's RAM as the browser rounds it, and the memory limit for the add-in's scripts in 1 GB bands. When the browser refuses to save a chat for lack of room, a metric carries how much the add-in has stored in the browser, in broad ranges, not exact figures. No metric carries the storage byte counts |
 
@@ -33897,8 +33935,9 @@ to attribute activity to a user.
 Each user turn produces up to five span types. `agent.query` is the
 root, and `agent.stream` and `agent.compaction` are its children.
 `agent.tool_execution` is a child of `agent.stream`, or of `agent.query`
-when the tool starts after its model call has ended. `file.upload`
-arrives as a separate root span.
+when the tool starts after its model call has ended. A PowerPoint slide
+worker's tool call is a child of the `agent.tool_execution` span of its
+`delegate_slides` call. `file.upload` arrives as a separate root span.
 
 The four `agent.*` spans each carry `agent.surface`, `agent.vendor`, and
 `session.id`, so each can be filtered on its own. With a Claude account
@@ -33969,6 +34008,7 @@ Root span, one per user turn. SpanKind `INTERNAL`.
 | `file.upload.total_bytes` | Total uploaded bytes |
 | `error.name` | Exception class name, on failure |
 | `agent.query_phase` | Phase at failure, on failure |
+| `sandbox.function_freeze` | As on `agent.tool_execution` below |
 
 `mcp.fetch_status` takes one of five values:
 
@@ -34008,8 +34048,32 @@ not return them.
 
 At most one span per tool call. Its parent is the `agent.stream` span of
 the model call that requested the tool, or `agent.query` when the tool
-starts after that model call has ended. SpanKind `INTERNAL`. This is the
+starts after that model call has ended. A PowerPoint slide worker's call
+has another parent, described below. SpanKind `INTERNAL`. This is the
 primary record of what the model did to the document.
+
+In Claude for PowerPoint, with a Claude account sign-in, Claude can build
+several slides at once with `delegate_slides`. Each tool call that the
+add-in runs or refuses for a slide worker has a span of this type too.
+Its parent is the span of the `delegate_slides` call. It carries no
+`tool.accept_decision`: a worker's call never asks for approval, and the
+one decision that covers the workers' edits is recorded on the
+`delegate_slides` span. When the call succeeds, its `tool.output` holds
+the text that the worker received, without pictures. Its duration
+includes any wait behind the worker's earlier edits and checks of the
+same slide, and it has no `tool_run` event.
+
+A call that the add-in refuses because it names another slide carries
+`tool.error_type` `blocked`, and one that names a tool outside the
+worker's set carries `unknown_tool`. A call that the add-in drops without
+running has no span: one in a reply that is cut off at its length limit,
+that arrives after the worker's last look at its slide, after Stop, or
+after the worker's time limit, or that also holds a tool that the model
+provider runs.
+
+A slide worker that starts a web search, a web fetch, a tool search, or
+code execution is stopped when the reply that holds that call arrives.
+That call has no span.
 
 | Attribute | Description |
 | - | - |
@@ -34018,14 +34082,15 @@ primary record of what the model did to the document.
 | `tool.caller` | `direct` for tools the add-in runs, or `server_tool` for tools the model provider runs |
 | `tool.owner` | `first_party` for built-in tools, or `third_party` for MCP connector tools |
 | `tool.read_write` | `read` or `write`. For `execute_office_js` and the other tools listed under `deferred` below, the value follows the permission mode and not what the tool does: `write` in "Ask before edits" and "Accept all edits" mode, `read` in "Skip all permissions" mode |
-| `tool.accept_decision` | Whether the add-in required the user's approval before it started the tool: `manual`, `auto_accept`, or `deferred`. Not set when `tool.caller` is `server_tool` |
+| `tool.accept_decision` | Whether the add-in required the user's approval before it started the tool: `manual`, `auto_accept`, or `deferred`. Not set when `tool.caller` is `server_tool`, or on a PowerPoint slide worker's call |
 | `tool.input` *content* | Serialized tool input, truncated per the attribute cap |
 | `tool.success` | Boolean |
 | `tool.output` *content* | Serialized tool output, truncated per the attribute cap |
 | `tool.output_chars` | Full output length in characters |
 | `tool.error_type` | Error classification, on failure |
-| `tool.office_error_code` | Error code from Microsoft's Office.js API, set mainly on failed `execute_office_js` calls, for example `PropertyNotLoaded` or `InvalidArgument`. The add-in records a code it does not recognize as `other`. Absent when the error has no such code, such as a JavaScript error in the script |
+| `tool.office_error_code` | Error code from Microsoft's Office.js API, set mainly on failed `execute_office_js` calls, for example `PropertyNotLoaded` or `InvalidArgument`. The add-in records a code it does not recognize as `other`. Absent when the error has no such code, such as a JavaScript error in the script. `blob_not_found` is the add-in's own code, for a script that tried to attach an image but had none |
 | `tool.office_error_location` | `chart` if Office.js reports that a failed call's error came from a chart object, otherwise `other`. Absent when Office.js reports no location |
+| `sandbox.function_freeze` | `on` or `off`: whether an extra protection for the scripts Claude runs was active in this task pane. `off` needs no action. Not set until the task pane has run its first script. Temporary: the add-in stops sending it when the rollout ends |
 | `tool.script_mentions_charts` | Boolean. Whether the script of an `execute_office_js` call contains `.charts`, the Office.js property that holds a worksheet's charts. Set when the span starts, so some calls that the user declines carry it too. Sheet surface only |
 
 The add-in sets `tool.accept_decision` when the tool starts. The value
@@ -34303,6 +34368,41 @@ also need a one-time approval to read your mailbox, which in some
 organizations only an administrator can give. See
 [Troubleshoot installation and setup](#troubleshoot-installation-and-setup).
 
+### Keep Claude open when you switch emails
+
+Pin the Claude pane before you send a request: select the pin icon at the top
+of the pane. Pinning keeps the pane open as you move between emails, so Claude
+can keep working. If the pane is not pinned, Outlook can close or reload it
+when you select another email, and Claude stops.
+
+The Pin command under More apps is different: it only keeps the Claude button
+on the ribbon and the action bar.
+
+[Microsoft states](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/pinnable-taskpane)
+that pinning is available in Outlook on the web, new and classic Outlook on
+Windows, and Outlook on Mac, but not in Outlook.com or for appointments and
+meetings. If there is no pin, stay on the same email or event until Claude
+finishes.
+
+Even when the pane is pinned, Claude may act on the email you switch to while
+it works. If your request is about one email, stay on that email until Claude
+finishes, or check that the result is about the email you meant.
+
+Some actions can still stop Claude:
+
+* Pinning the pane while Claude is working.
+* Opening a draft, such as a reply, forward, or new email. If Claude is not
+  open beside the draft, select the Claude button there and pin the pane again.
+* Switching folders.
+* Selecting an email whose sensitivity label is
+  [blocked or cannot be checked](/docs/office-agents/sensitivity-labels#outlook),
+  if your organization blocks labels.
+
+If Claude stops, it does not continue by itself. Your most recent chat usually
+comes back when the pane opens again, but its last part may be missing. Check
+what Claude already did, such as moving or flagging emails, then send your
+request again.
+
 ### Remove the add-in
 
 Where you remove Claude for Outlook depends on your Outlook client.
@@ -34365,8 +34465,9 @@ step below so users are not prompted individually.
 After installation, team members open Outlook, open any email, select the
 Claude button, and sign in with their Claude credentials. See
 [Install for yourself](#install-for-yourself) for where each Outlook client
-puts the button. Pinning the task pane keeps it open as you move between
-messages.
+puts the button, and
+[Keep Claude open when you switch emails](#keep-claude-open-when-you-switch-emails)
+for how to pin the pane.
 
 You do not need to turn on the setting that lets users access the Office
 Store, which Microsoft now calls Microsoft Marketplace, to deploy Claude for
@@ -34551,6 +34652,11 @@ If the pane stays blank, check that your Outlook is one of the
 or volume-licensed editions can run add-ins in an older browser engine, and
 the Claude pane may stay blank there. Update to a current Microsoft 365
 subscription version of Outlook, or use Outlook on the web.
+
+#### Claude stops when you select another email
+
+Pin the Claude pane before you send a request. See
+[Keep Claude open when you switch emails](#keep-claude-open-when-you-switch-emails).
 
 #### Claude cannot search, read attachments, or change an open draft
 
@@ -36265,6 +36371,7 @@ array to vary it per user.
 | `code_execution` | Removes server-side code execution, where Claude runs Python in a sandbox outside the user's device. Attached files stay in the add-in, which reads them there. Web search, and the code Claude runs in the add-in to read and edit the open document, are unaffected. |
 | `permission_mode.accept_all_edits` | Keeps users in "Ask before edits": "Accept all edits" and "Skip all permissions" can't be turned on, and users already in either mode go back to "Ask before edits". Connector "Always allow" choices and Outlook's "Always allow mailbox search" are unaffected. |
 | `permission_mode.dangerously_always_allow` | Removes the "Dangerously always allow" button from approval cards. It switches users to the mode shown as "Skip all permissions"; users already in that mode are moved to "Accept all edits". |
+| `auto_open.default_on` | Changes a default and removes no feature. When a user opens Claude in a file, Claude for Excel, PowerPoint, and Word no longer mark that file to reopen Claude automatically. The mark is the `Office.AutoShowTaskpaneWithDocument` setting described under [data storage](/docs/office-agents/data-storage#what-claude-for-m365-stores). A user can turn this back on for their own files with **Auto-open Claude in files you use** in the add-in's settings, or for one file with the **Auto-open Claude** checkbox at the top of the pane, and a choice a user has already made in that setting stays in force on their device. Files already marked keep reopening Claude until someone clears that checkbox in the file and saves it. If a bootstrap endpoint or your own Entra claims also return `disabled_features`, list the slug in every source that does, since each such list replaces the manifest's. You can't set this slug in the [Enterprise Admin Console](/docs/office-agents/admin-console). If you turn off any other feature there, the console's list of turned-off features replaces the manifest's `disabled_features` for members who sign in to your organization, so this slug no longer applies to them. |
 
 Unknown slugs are ignored, so setting a slug from a newer add-in version
 on an older deployment is safe.

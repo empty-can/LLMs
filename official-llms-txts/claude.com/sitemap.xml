@@ -9286,6 +9286,9 @@
     <loc>https://claude.com/marketplace/connectors/google-drive</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/goony</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/goplus-agentguard</loc>
   </url>
   <url>
@@ -11221,6 +11224,9 @@
     <loc>https://claude.com/marketplace/connectors/taplio</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/taskaid</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/taskrabbit</loc>
   </url>
   <url>
@@ -12088,6 +12094,9 @@
     <loc>https://claude.com/marketplace/plugins/chattermill</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/chatway-customer-support</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/chdb</loc>
   </url>
   <url>
@@ -12427,6 +12436,9 @@
     <loc>https://claude.com/marketplace/plugins/featurebase</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/fibtec-docugen</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/fiftyone</loc>
   </url>
   <url>
@@ -12500,6 +12512,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/getsearchablepdf</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/gift-finder-by-supraise</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/gitbook</loc>
@@ -12976,6 +12991,9 @@
     <loc>https://claude.com/marketplace/plugins/phished</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/photo-album-builder</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/photo-restoration</loc>
   </url>
   <url>
@@ -13007,6 +13025,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/pmitz</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/poptin</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/posthog</loc>
@@ -13160,6 +13181,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/regulatory-legal</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/relayorb</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/remember</loc>
@@ -13604,6 +13628,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/zscaler</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/zsky</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/zyte-web-data</loc>
