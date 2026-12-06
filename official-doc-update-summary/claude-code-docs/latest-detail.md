@@ -78,7 +78,7 @@
 changelog の v2.1.337 には「Self-hosted runner: 走らせるもののないまま開き直したセッションを、`--release-idle-session-min` のほうが早ければその時点で手放す。そうしたセッションを `ready_idle_sessions` のメトリクスが数える」という項目が載っていました。
 
 - [セルフホスト環境リファレンス - Claude Code Docs (日本語)](https://code.claude.com/docs/ja/self-hosted-environments-reference#runner-cli-flags)
-- [Self-hosted environments reference - Claude Code Docs (English)](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)
+- [日本語](https://code.claude.com/docs/ja/self-hosted-environments-reference#runner-cli-flags) / [Self-hosted environments reference - Claude Code Docs (English)](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)
 - [セルフホストされた環境でセッションをカスタマイズする - Claude Code Docs (日本語)](https://code.claude.com/docs/ja/self-hosted-environments-configuration#wrapper-scripts)
 - [Customize sessions in self-hosted environments - Claude Code Docs (English)](https://code.claude.com/docs/en/self-hosted-environments-configuration#wrapper-scripts)
 
