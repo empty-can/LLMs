@@ -11779,6 +11779,9 @@
     <loc>https://claude.com/marketplace/plugins/1password</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/3d-animation-by-megascenes</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/3d-cad-converter</loc>
   </url>
   <url>
@@ -11860,6 +11863,9 @@
     <loc>https://claude.com/marketplace/plugins/aiven</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/album-cover-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/allium</loc>
   </url>
   <url>
@@ -11891,6 +11897,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/ando</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/anniversary-card-maker-by-megascenes</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/apify</loc>
@@ -11935,10 +11944,16 @@
     <loc>https://claude.com/marketplace/plugins/atomic-agents</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/audio-translator</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/auth0</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/autofix-bot</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/avatar-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/aws-agents</loc>
@@ -11996,6 +12011,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/background-remover</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/banner-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/base44</loc>
@@ -12158,6 +12176,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/clinical-trials</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/clip-builder</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/cloud-sql-mysql</loc>
@@ -12355,6 +12376,9 @@
     <loc>https://claude.com/marketplace/plugins/discord</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/docsworth</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/document-skills</loc>
   </url>
   <url>
@@ -12386,6 +12410,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/elixir-ls-lsp</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/emoji-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/employment-legal</loc>
@@ -12604,7 +12631,13 @@
     <loc>https://claude.com/marketplace/plugins/idmp-plugin</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/image</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/image-enhancer</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/image-to-video</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/image-upscaler</loc>
@@ -12733,6 +12766,9 @@
     <loc>https://claude.com/marketplace/plugins/linkly</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/lip-sync</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/liquid-lsp</loc>
   </url>
   <url>
@@ -12743,6 +12779,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/logfire</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/logo-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/logrocket</loc>
@@ -12809,6 +12848,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/meeting-prep-agent</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/meme</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/mercadopago</loc>
@@ -12970,6 +13012,9 @@
     <loc>https://claude.com/marketplace/plugins/owkin</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/page2ai</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/pagerduty</loc>
   </url>
   <url>
@@ -12980,6 +13025,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/parallel</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/parcel</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/paypal</loc>
@@ -13009,6 +13057,9 @@
     <loc>https://claude.com/marketplace/plugins/pitch-agent</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/pixel-art-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/pixeltable</loc>
   </url>
   <url>
@@ -13028,6 +13079,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/poptin</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/poster</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/posthog</loc>
@@ -13157,6 +13211,12 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/quickbooks-labs</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/quran-ai</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/railcore</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/rails-query</loc>
@@ -13333,6 +13393,9 @@
     <loc>https://claude.com/marketplace/plugins/snowflake-cortex-code</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/social-media-posts</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/socialinsider</loc>
   </url>
   <url>
@@ -13373,6 +13436,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/steadybit</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/sticker-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/streaming-skills-plugin</loc>
@@ -13423,7 +13489,13 @@
     <loc>https://claude.com/marketplace/plugins/tableau</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/talking-pet-videos</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/taskaid</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/tattoo-generator</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/tavily</loc>
@@ -13445,6 +13517,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/thoughtspot-spottercode</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/thumbnail-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/tinyfish</loc>
@@ -13534,6 +13609,15 @@
     <loc>https://claude.com/marketplace/plugins/vibe-prospecting</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/video</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/video-editor</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/video-merger</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/videodb</loc>
   </url>
   <url>
@@ -13544,6 +13628,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/vocal-remover</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/voice-changer</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/voila-api</loc>
