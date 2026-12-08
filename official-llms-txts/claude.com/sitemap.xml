@@ -370,6 +370,9 @@
     <loc>https://claude.com/changelog/claude-tag-personal-connectors</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/claude-tag-read-only-github-access</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/claude-tag-reads-the-channel</loc>
   </url>
   <url>
@@ -8044,6 +8047,9 @@
     <loc>https://claude.com/marketplace/connectors/aiwyn-tax</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/akil-nyc</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/aleph</loc>
   </url>
   <url>
@@ -8330,9 +8336,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/blockchainquery</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/connectors/blockscout</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/bloomberg-law</loc>
@@ -11497,6 +11500,9 @@
     <loc>https://claude.com/marketplace/connectors/vibe-ai</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/vibe-co</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/vibe-prospecting</loc>
   </url>
   <url>
@@ -11839,6 +11845,9 @@
     <loc>https://claude.com/marketplace/plugins/ai-governance-legal</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ai-operations-consultant</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/ai-plugins</loc>
   </url>
   <url>
@@ -11900,6 +11909,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/anniversary-card-maker-by-megascenes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/anniversary-song-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/apify</loc>
@@ -11980,9 +11992,6 @@
     <loc>https://claude.com/marketplace/plugins/aws-serverless</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/aws-startup-advisor</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/aws-startup-advisor-aws</loc>
   </url>
   <url>
@@ -12019,6 +12028,9 @@
     <loc>https://claude.com/marketplace/plugins/base44</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/beat</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/beehiiv</loc>
   </url>
   <url>
@@ -12043,6 +12055,9 @@
     <loc>https://claude.com/marketplace/plugins/biorxiv</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/birthday-song-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/bitmovin</loc>
   </url>
   <url>
@@ -12056,6 +12071,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/bonusly</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/book-cover-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/botify</loc>
@@ -12080,6 +12098,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/buildkite</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/business-card-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/canva</loc>
@@ -12109,6 +12130,12 @@
     <loc>https://claude.com/marketplace/plugins/cerebrium-skills</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/channel-banners</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/character-creator</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/chattermill</loc>
   </url>
   <url>
@@ -12122,6 +12149,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/chembl</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/christmas-song</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/chrome-devtools-mcp</loc>
@@ -12196,6 +12226,9 @@
     <loc>https://claude.com/marketplace/plugins/cloudinary</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/cobrief</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/cockroachdb</loc>
   </url>
   <url>
@@ -12221,6 +12254,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/cognee-memory</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/coloring-page-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/colorize-photos</loc>
@@ -12454,7 +12490,16 @@
     <loc>https://claude.com/marketplace/plugins/fakechat</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/family-crests</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/fantasy-maps</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/fastly-agent-toolkit</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/father-s-day-song-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/feature-dev</loc>
@@ -12503,6 +12548,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/flint</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/flyer-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/followrabbit</loc>
@@ -12571,10 +12619,16 @@
     <loc>https://claude.com/marketplace/plugins/gopls-lsp</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/graduation-song-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/grafana-cloud-mcp</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/grafana-mcp</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/graffiti-generator</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/grasp</loc>
@@ -12661,6 +12715,9 @@
     <loc>https://claude.com/marketplace/plugins/intercom</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/intuit-accountant-suite</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/intuit-developer</loc>
   </url>
   <url>
@@ -12736,6 +12793,9 @@
     <loc>https://claude.com/marketplace/plugins/law-student</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/layerz</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/leadfeeder</loc>
   </url>
   <url>
@@ -12758,6 +12818,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/letmewatch</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/line-art</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/linear</loc>
@@ -12800,6 +12863,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/lucid</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/lullaby-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/lumen</loc>
@@ -12910,6 +12976,9 @@
     <loc>https://claude.com/marketplace/plugins/mongodb-self-managed-mcp</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/monogram-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/monta</loc>
   </url>
   <url>
@@ -12917,6 +12986,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/morningstar</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/mother-s-day-song-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/motley</loc>
@@ -13001,6 +13073,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/orbit-by-postman-api-and-mcp-server</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/orla-finance-ai-recipes</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/ory-agent-plugin</loc>
@@ -13267,6 +13342,9 @@
     <loc>https://claude.com/marketplace/plugins/ringcentral</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ringtone-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/riskified-beacon-integration</loc>
   </url>
   <url>
@@ -13408,6 +13486,15 @@
     <loc>https://claude.com/marketplace/plugins/sonatype-guide</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/song</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/song-for-your-child</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/sound-effects</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/sourcegraph</loc>
   </url>
   <url>
@@ -13513,6 +13600,9 @@
     <loc>https://claude.com/marketplace/plugins/testing</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/text-to-speech</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/theme-examples</loc>
   </url>
   <url>
@@ -13579,7 +13669,13 @@
     <loc>https://claude.com/marketplace/plugins/upbound</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/vaadin</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/vaadin-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/valentine-song-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/vals</loc>
@@ -13648,6 +13744,9 @@
     <loc>https://claude.com/marketplace/plugins/wealthbox</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/wedding-song-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/weinc</loc>
   </url>
   <url>
@@ -13658,6 +13757,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/windsor-ai</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-social-media</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/wingspan</loc>
@@ -14309,6 +14411,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/articles/how-anthropics-business-development-team-uses-claude-to-run-inbound-and-outbound-at-scale</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/articles/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers</loc>
