@@ -367,6 +367,12 @@
     <loc>https://claude.com/changelog/claude-tag-beta</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/claude-tag-group-dms</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-tag-in-slack-is-generally-available</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/claude-tag-personal-connectors</loc>
   </url>
   <url>
@@ -377,6 +383,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/claude-tag-slack-connect</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-via-aws-ai-factories</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/claude-whiteboards-beta</loc>
@@ -473,6 +482,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/customer-managed-keys-claude-platform</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/cyber-safeguards-cryptanalysis</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/cyber-verification-program-tiers</loc>
@@ -593,6 +605,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/interactive-connectors-full-tool</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/intuit-quickbooks-in-claude</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/ip-allowlist-self-serve</loc>
@@ -725,6 +740,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/plugins-page</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/plugins-page-on-enterprise-plans</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/plugins-page-reaches-team-enterprise</loc>
@@ -2899,6 +2917,9 @@
     <loc>https://claude.com/de/product/claude-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/product/claude-ship</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/product/code-review</loc>
   </url>
   <url>
@@ -3301,6 +3322,9 @@
     <loc>https://claude.com/de/solutions/life-sciences</loc>
   </url>
   <url>
+    <loc>https://claude.com/de/solutions/manufacturing</loc>
+  </url>
+  <url>
     <loc>https://claude.com/de/solutions/nonprofits</loc>
   </url>
   <url>
@@ -3509,6 +3533,9 @@
   </url>
   <url>
     <loc>https://claude.com/es/product/claude-security</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/es/product/claude-ship</loc>
   </url>
   <url>
     <loc>https://claude.com/es/product/code-review</loc>
@@ -3889,6 +3916,9 @@
     <loc>https://claude.com/es/solutions/life-sciences/ai-adoption-index</loc>
   </url>
   <url>
+    <loc>https://claude.com/es/solutions/manufacturing</loc>
+  </url>
+  <url>
     <loc>https://claude.com/es/solutions/nonprofits</loc>
   </url>
   <url>
@@ -3907,6 +3937,9 @@
     <loc>https://claude.com/features/artifacts</loc>
   </url>
   <url>
+    <loc>https://claude.com/form/anthropic-eu-code-of-practice</loc>
+  </url>
+  <url>
     <loc>https://claude.com/form/claude-tag-teams-waitlist</loc>
   </url>
   <url>
@@ -3917,6 +3950,9 @@
   </url>
   <url>
     <loc>https://claude.com/form/enterprise-frontier-safeguards</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/form/workload-authorization-grants</loc>
   </url>
   <url>
     <loc>https://claude.com/fr</loc>
@@ -4540,6 +4576,9 @@
     <loc>https://claude.com/fr/product/claude-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/product/claude-ship</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/product/code-review</loc>
   </url>
   <url>
@@ -4945,6 +4984,9 @@
     <loc>https://claude.com/fr/solutions/life-sciences</loc>
   </url>
   <url>
+    <loc>https://claude.com/fr/solutions/manufacturing</loc>
+  </url>
+  <url>
     <loc>https://claude.com/fr/solutions/nonprofits</loc>
   </url>
   <url>
@@ -5150,6 +5192,9 @@
   </url>
   <url>
     <loc>https://claude.com/it/product/claude-security</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/product/claude-ship</loc>
   </url>
   <url>
     <loc>https://claude.com/it/product/code-review</loc>
@@ -5522,6 +5567,9 @@
   </url>
   <url>
     <loc>https://claude.com/it/solutions/life-sciences</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/it/solutions/manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/it/solutions/nonprofits</loc>
@@ -6199,6 +6247,9 @@
     <loc>https://claude.com/ja/product/claude-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/product/claude-ship</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/product/code-review</loc>
   </url>
   <url>
@@ -6599,6 +6650,9 @@
   </url>
   <url>
     <loc>https://claude.com/ja/solutions/life-sciences</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ja/solutions/manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/ja/solutions/nonprofits</loc>
@@ -7321,6 +7375,9 @@
     <loc>https://claude.com/ko/product/claude-security</loc>
   </url>
   <url>
+    <loc>https://claude.com/ko/product/claude-ship</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ko/product/code-review</loc>
   </url>
   <url>
@@ -7733,6 +7790,9 @@
   </url>
   <url>
     <loc>https://claude.com/ko/solutions/life-sciences</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/ko/solutions/manufacturing</loc>
   </url>
   <url>
     <loc>https://claude.com/ko/solutions/nonprofits</loc>
@@ -8716,6 +8776,9 @@
     <loc>https://claude.com/marketplace/connectors/conviso-mcp-server</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/copilot-money</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/cora</loc>
   </url>
   <url>
@@ -9394,6 +9457,9 @@
     <loc>https://claude.com/marketplace/connectors/hertz-car-rental</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/hevy</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/hex</loc>
   </url>
   <url>
@@ -9515,6 +9581,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/introhive</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/intuit-accountant-suite</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/intuit-credit-karma</loc>
@@ -11905,10 +11974,16 @@
     <loc>https://claude.com/marketplace/plugins/amplitude-experimental</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ancestralfire</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/ando</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/anniversary-card-maker-by-megascenes</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/anniversary-party-invitations</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/anniversary-song-maker</loc>
@@ -12019,6 +12094,9 @@
     <loc>https://claude.com/marketplace/plugins/b12</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/baby-shower-invitations</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/background-remover</loc>
   </url>
   <url>
@@ -12029,6 +12107,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/beat</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/beautiful-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/beehiiv</loc>
@@ -12055,7 +12136,19 @@
     <loc>https://claude.com/marketplace/plugins/biorxiv</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/birthday-card-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/birthday-greeting-images</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/birthday-invitations</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/birthday-song-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/birthday-video-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/bitmovin</loc>
@@ -12077,6 +12170,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/botify</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/botreeve</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/box</loc>
@@ -12151,7 +12247,16 @@
     <loc>https://claude.com/marketplace/plugins/chembl</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/christmas-card-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/christmas-greeting-images</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/christmas-song</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/christmas-video-from-santa</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/chrome-devtools-mcp</loc>
@@ -12409,6 +12514,9 @@
     <loc>https://claude.com/marketplace/plugins/devexpress-office-pdf-file-api</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/diffchecker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/discord</loc>
   </url>
   <url>
@@ -12437,6 +12545,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/earnings-reviewer</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/easter-card-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/eksplane</loc>
@@ -12497,6 +12608,12 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/fastly-agent-toolkit</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/father-s-day-card-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/father-s-day-greeting-images</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/father-s-day-song-maker</loc>
@@ -12580,6 +12697,9 @@
     <loc>https://claude.com/marketplace/plugins/fund-admin</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/fysigo</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/gc-ai</loc>
   </url>
   <url>
@@ -12619,6 +12739,15 @@
     <loc>https://claude.com/marketplace/plugins/gopls-lsp</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/graduation-announcements</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/graduation-card-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/graduation-invitations</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/graduation-song-maker</loc>
   </url>
   <url>
@@ -12650,6 +12779,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/handsontable-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/hanukkah-card-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/helius</loc>
@@ -12727,6 +12859,9 @@
     <loc>https://claude.com/marketplace/plugins/investment-banking</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/invitation-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/ionoscloud-mcp</loc>
   </url>
   <url>
@@ -12773,6 +12908,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/kyc-screener</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/landbot</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/langfuse</loc>
@@ -12854,6 +12992,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/lovable</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/love-song-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/lseg</loc>
@@ -12988,10 +13129,22 @@
     <loc>https://claude.com/marketplace/plugins/morningstar</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/mother-s-day-card-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/mother-s-day-greeting-images</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/mother-s-day-song-maker</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/mother-s-day-video-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/motley</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/music-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/neon</loc>
@@ -13012,6 +13165,12 @@
     <loc>https://claude.com/marketplace/plugins/netsuite-suiteskills</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/new-year-card-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/new-year-video-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/newrelic</loc>
   </url>
   <url>
@@ -13027,13 +13186,22 @@
     <loc>https://claude.com/marketplace/plugins/nimbus-land</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/no-cows</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/noibu</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/notion</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/novu</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/numbersgame</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/nvidia-doca</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/nvidia-skills</loc>
@@ -13333,6 +13501,9 @@
     <loc>https://claude.com/marketplace/plugins/resend</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/retirement-card-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/revenuecat</loc>
   </url>
   <url>
@@ -13420,6 +13591,9 @@
     <loc>https://claude.com/marketplace/plugins/semgrep</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/semgrep-guardian</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/sent</loc>
   </url>
   <url>
@@ -13439,6 +13613,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/session-report</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/ship</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/shippo</loc>
@@ -13508,6 +13685,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/spotify-ads-api</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/stack-overflow-for-agents</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/stackhawk-api</loc>
@@ -13591,6 +13771,9 @@
     <loc>https://claude.com/marketplace/plugins/teamcity-cli</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/techpool</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/telegram</loc>
   </url>
   <url>
@@ -13601,6 +13784,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/text-to-speech</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/thanksgiving-card-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/theme-examples</loc>
@@ -13619,6 +13805,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/tooluniverse</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/trading-cards</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/treblle</loc>
@@ -13675,7 +13864,13 @@
     <loc>https://claude.com/marketplace/plugins/vaadin-skills</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/valentine-card-maker</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/valentine-song-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/valentine-video-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/vals</loc>
@@ -13744,7 +13939,13 @@
     <loc>https://claude.com/marketplace/plugins/wealthbox</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/wedding-invitations</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/wedding-song-maker</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/wedding-video-maker</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/weinc</loc>
@@ -14221,6 +14422,9 @@
     <loc>https://claude.com/resources/articles/claude-security-public-beta</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/articles/claude-tag-generally-available-in-slack</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/articles/claude-tag-guide-for-startups</loc>
   </url>
   <url>
@@ -14548,6 +14752,9 @@
     <loc>https://claude.com/resources/articles/introduction-to-agentic-coding</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/articles/intuit-quickbooks-in-claude</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/articles/j-crew-style-advisor-with-claude</loc>
   </url>
   <url>
@@ -14806,6 +15013,9 @@
     <loc>https://claude.com/resources/articles/working-with-claude-fable-5-in-claude-cowork</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/articles/workload-authorization-grant</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/articles/workload-identity-federation</loc>
   </url>
   <url>
@@ -14824,6 +15034,12 @@
     <loc>https://claude.com/resources/best-practices</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/collections/how-startups-build-with-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/notes-from-the-field</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/collections/top-claude-agents-articles</loc>
   </url>
   <url>
@@ -14831,6 +15047,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/collections/top-claude-cost-and-performance-articles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/collections/top-claude-cybersecurity-articles</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/collections/top-claude-enterprise-ai-articles</loc>
