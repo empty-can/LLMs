@@ -88,30 +88,41 @@ Usage figures for a directory listing are in the developer portal, and figures f
 # Artifacts in Claude Science in Claude
 Source: https://claude.com/docs/claude-science-in-claude/artifacts
 
-See what Claude makes in Claude Science in Claude, and how to ask how a result was made.
+Open, comment on, and share your Claude Science results in Claude, and see how each result was made.
 
-In Claude Science in Claude, the results of an analysis are files, such as figures and tables, that Claude sends you in the chat.
+Artifacts are the figures, tables, and other files that Claude makes from your analysis and sends you in the chat. If you need a file in another format, ask for it.
 
 > [!NOTE]
 >
 > These cases are covered on other pages:
 >
 > * **Artifacts in the Claude Science desktop app**: see [Artifacts](/docs/claude-science/artifacts)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](/docs/claude-science/migration-faq) for dates and how to add your app work to Claude
 > * **Artifacts in Claude in general**: see [What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)
 
-## Get your results
+## Comment on a result
 
-Claude saves each figure as one file, usually a PNG, and each table as a CSV file. If you need a figure as SVG or PDF, ask for it. Claude sends you each finished file in the chat.
+Open a figure or table, click the part you want to ask about or change, and write a comment. Select **Send** to send it to Claude now, or **Queue** to collect several comments and send them together.
 
-On a computer, select a file to open it beside your conversation. If a file type has no preview, you can download it.
+## Get a report or export an analysis
+
+Ask Claude for a report of your analysis, with numbers footnoted to their sources. You can ask for it as a Word file. To hand an analysis to a colleague, ask Claude to export it. The export has a summary, the notebook, the package list, and the results, but not your input data files.
+
+## Edit a LaTeX document
+
+Open a `.tex` file that Claude sent you to see its **Source**, and its **PDF** if Claude compiled one. To change it, select **Edit**, make your changes, then select **Done**. Claude saves the file and compiles a new PDF. If Claude made the file on [your own compute](/docs/claude-science-in-claude/your-own-compute), **Done** saves your changes without compiling them, so ask Claude for a new PDF.
 
 ## See how a result was made
 
-Open a figure, table, or other scientific result and select **Details** to see how it was made. You can see its version, when it was made, the code behind it, and the packages that code used, so you can check the work or reproduce it.
+Open a figure, table, or other scientific result and select **Details** to see its version, when it was made, the code behind it, and the packages that code used.
 
-After Claude has run code with Claude Science, select **Notebook** (the book icon) at the top of the chat to see that code step by step, with its results and figures. You can't edit or run code there, but you can download it as a Jupyter notebook. In a long chat, the earliest steps may be missing.
+After Claude has run code with Claude Science, select **Notebook** (the book icon) at the top of the chat to see that code step by step, with its results and figures. You can't edit or run code there, but you can download it as a Jupyter notebook.
 
-Ask Claude how it made a number or a figure, and check any result you rely on. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.
+To see how a number or figure was made, ask Claude. To have Claude check its work after it has run code with Claude Science, run the Reviewer from the chat's activity panel. Claude can make mistakes. Check any result yourself before you rely on it.
+
+## Share results with teammates
+
+When you [share a chat](https://support.claude.com/en/articles/16762496), teammates get a view-only copy of the conversation so far. As your work continues, update the shared chat to include new messages. On Team and Enterprise plans, people in your organization can explore figures, tables, protein structures, and other results in interactive viewers. They don't need to add the **Claude Science** plugin, as long as your organization makes it available to them.
 
 
 # Connectors and skills in Claude Science in Claude
@@ -123,7 +134,10 @@ Claude Science in Claude is a set of plugins. A plugin can bring [skills](/docs/
 
 > [!NOTE]
 >
-> For the Claude Science desktop app, see its [connectors and skills](/docs/claude-science/connectors-and-skills).
+> These cases are covered on other pages:
+>
+> * **You use the Claude Science desktop app**: see its [connectors and skills](/docs/claude-science/connectors-and-skills)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](/docs/claude-science/migration-faq) for dates and how to add your app work to Claude
 
 ## What each plugin covers
 
@@ -145,21 +159,23 @@ The **Claude Science** plugin is in the **Claude Science: Research and analysis*
 | Omics datasets | ArrayExpress, GEO, MetaboLights, MGnify, and PRIDE |
 | Drug research | ChEMBL, ClinicalTrials.gov, Drugs\@FDA, Open Targets, openFDA drug labels, and PubMed. Builds a dossier on a disease or condition |
 
-When you [connect your own compute](/docs/claude-science-in-claude/your-own-compute) with an NVIDIA GPU, Claude can also run models such as AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, and scGPT.
+When you [connect your own compute](/docs/claude-science-in-claude/your-own-compute) with an NVIDIA GPU, Claude can run AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, scGPT, and other models.
 
-Some plugins look things up on public websites. On a Pro, Max, or Ultra plan, these lookups usually need both **Allow plugin-listed web requests** and **Use the internet while making files** (in some accounts, **Allow network egress**) to be on in **Settings > Capabilities**. On Team and Enterprise plans, an Owner controls these settings.
+Some plugins look things up on public websites. To reach them on a Pro, Max, or Ultra plan, Claude usually needs both **Allow plugin-listed web requests** and **Use the internet while making files** (in some accounts, **Allow network egress**) to be on in **Settings > Capabilities**. On Team and Enterprise plans, an Owner controls these settings.
+
+To see the websites a plugin uses and the terms for its databases and software, open the plugin in **Plugins** or **Customize**, whichever your sidebar shows.
 
 ## Use a skill
 
-When your task matches a skill, Claude can load it. You can pick a life sciences plugin's skill yourself: type `/` in the message box and select it. The **Claude Science** plugin's skills aren't listed there, so ask for what you want in your message, such as "Use Claude Science to review the literature on this topic."
+Claude can load a skill when your task calls for it. To choose a skill yourself, type `/` in the message box and select it. To use one of the **Claude Science** plugin's skills, ask for what you want: "Use Claude Science to review the literature on this topic."
 
 ## Connectors that come with plugins
 
-Some of these plugins list connectors: PubMed, bioRxiv, Clinical Trials (for ClinicalTrials.gov), and ChEMBL. On a Pro, Max, or Ultra plan, Claude connects them when you add **Claude Science: Life sciences**, if **Create and edit files** and **Use the internet while making files** are on. On Team plans, when an Owner turns on **Claude Science: Life sciences**, it can also connect these.
+Some of these plugins list connectors: PubMed, bioRxiv, Clinical Trials (for ClinicalTrials.gov), and ChEMBL. On a Pro, Max, or Ultra plan, Claude connects them when you add **Claude Science: Life sciences**, if **Create and edit files** and **Use the internet while making files** are on. On Team and Enterprise plans, Claude can connect them for members when an Owner turns on **Claude Science: Life sciences**.
 
 When you look for papers, Claude may offer you connectors that search papers in your field.
 
-When you remove a plugin, you can also remove its connectors. A connector you keep stays connected until you disconnect it.
+When you remove a plugin, choose which of its connectors to remove too. Claude can still use the ones you keep.
 
 [Connectors](/docs/connectors/getting-started) explains how connectors work in Claude.
 
@@ -169,53 +185,62 @@ Source: https://claude.com/docs/claude-science-in-claude/core-concepts
 
 Understand how plugins, files, code, and permissions work together in Claude Science in Claude.
 
-Claude Science in Claude is a set of plugins that Claude uses in a chat, where it runs code on your files and sends you the results. Read these ideas before you rely on the results.
+Claude Science in Claude adds plugins and interactive viewers to Claude. In a chat, Claude writes and runs code to analyze your data, and you explore the results in the viewers.
 
 > [!NOTE]
 >
-> For the Claude Science desktop app, see its [core concepts](/docs/claude-science/core-concepts).
+> These cases are covered on other pages:
+>
+> * **You use the Claude Science desktop app**: see its [core concepts](/docs/claude-science/core-concepts)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](/docs/claude-science/migration-faq) for dates and how to add your app work to Claude
 
 ## How plugins work
 
 A [plugin](/docs/plugins/overview) packages skills, connectors, and commands so that you add them to Claude as one unit. On a Pro, Max, or Ultra plan, you choose which sets of Claude Science plugins to add. On Team and Enterprise plans, an Owner turns on Claude Science in Claude.
 
-[Connectors and skills](/docs/claude-science-in-claude/connectors-and-skills) lists them, and [Get started](/docs/claude-science-in-claude/get-started) shows how to add them.
+[Connectors and skills](/docs/claude-science-in-claude/connectors-and-skills) lists each Claude Science plugin and what it covers, and [Get started](/docs/claude-science-in-claude/get-started) shows how to add them.
 
 ## Files you attach and get back
 
-Attach the files you want Claude to use. Claude sends you the files it makes, such as figures and tables.
+Attach the files you want Claude to use, and Claude sends you the figures, tables, and other files it makes.
 
 ## How Claude runs code
 
-Claude runs code in the cloud by default, or on [your own compute](/docs/claude-science-in-claude/your-own-compute), such as an HPC cluster or your computer. Ask Claude how it made a number or a figure. Check any result you rely on. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.
+Claude runs code in the cloud by default, or on [your own compute](/docs/claude-science-in-claude/your-own-compute): your computer, or a server, lab machine, or cluster that you connect. To see how a number or figure was made, ask Claude. To have Claude check its work after it has run code with Claude Science, run the Reviewer from the chat's activity panel. Claude can make mistakes. Check any result yourself before you rely on it.
 
-[Tools and environments](/docs/claude-science-in-claude/tools-and-environments) covers languages, packages, and what the code keeps between steps.
+For the languages and packages Claude can use, and how long your data stays loaded between steps, see [Tools and environments](/docs/claude-science-in-claude/tools-and-environments).
 
 ## When Claude shows a plan
 
-Before long work, or when a choice is yours to make, Claude may show you a plan. You can ask for a plan first, or to skip it.
+Before long work, or when a choice is yours to make, Claude may show you a plan. You can ask for a plan first, or to skip it. Approve the plan to let Claude start, tell Claude what to change, or edit the plan yourself.
 
 ## Permission settings
 
-A permission setting in the message box controls how independently Claude works. With **Auto**, Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. With **Manual**, it asks before using new tools or opening new sites. The setting applies to the whole conversation, and you can change it at any time. For more, see [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823).
+A permission setting in the message box controls how independently Claude works:
+
+* **Auto**: Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions.
+* **Manual**: Claude asks before using new tools or opening new sites.
+
+The setting applies to the whole conversation, and you can change it at any time. For more, see [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823).
 
 
 # Find which Claude Science you have
 Source: https://claude.com/docs/claude-science-in-claude/find-your-claude-science
 
-Tell the Claude Science desktop app and Claude Science in Claude apart by how you got it and where you open it, then go to the right docs.
+Find which Claude Science you have, the desktop app or Claude Science in Claude, by how you got it and where you open it.
 
-The Claude Science desktop app is a separate app that runs on your computer or on a Linux server. Claude Science in Claude is a set of plugins that you use in a chat in Claude, on claude.ai or in the Claude desktop app. Each has its own documentation.
+The Claude Science desktop app is a separate app that runs on your computer or on a Linux server. Claude Science in Claude adds tools for scientific research to your chats in Claude on web, desktop, and mobile. The Claude Science desktop app works until December 16, 2026 (January 8, 2027 for Enterprise plans). Each has its own documentation.
 
 On screen, both are called **Claude Science**, so check how you got it and where you open it.
 
-This table compares what you see with each one.
+This table compares the two and links to each one's docs.
 
 | What to check | The Claude Science desktop app | Claude Science in Claude |
 | - | - | - |
 | How you got it | You downloaded a separate app called Claude Science, or ran its install command on Linux | You or your organization added it to Claude, which you use on claude.ai or in the Claude desktop app |
-| Where you open it | The separate Claude Science app, or the `claude-science` command | A chat on claude.ai or in the Claude desktop app |
-| The address, if it opens in a browser | An address on your own computer, such as `http://localhost:8000` | claude.ai |
+| Where you open it | The separate Claude Science app, or the `claude-science` command | A chat in Claude on web, desktop, or mobile |
+| The address, if it opens in a browser | An address on your own computer that starts with `http://localhost` | claude.ai |
+| Docs to read | [Claude Science desktop app overview](/docs/claude-science/overview) | [Claude Science in Claude overview](/docs/claude-science-in-claude/overview), or [Get started](/docs/claude-science-in-claude/get-started) if you haven't added it |
 
 The Claude Science desktop app includes the version you run on a Linux server with the `claude-science` command.
 
@@ -223,19 +248,15 @@ The Claude Science desktop app includes the version you run on a Linux server wi
 
 Go to [claude.ai/science](https://claude.ai/science) to see whether Claude Science in Claude is on. On Team and Enterprise plans, ask an Owner if you can't add it.
 
-## The Claude Science desktop app and the Claude desktop app
+## Claude Science desktop app versus Claude desktop app
 
 The Claude Science desktop app is separate from the Claude desktop app. The Claude desktop app is the app for using Claude on your computer. If you opened Claude Science in a chat inside the Claude desktop app, you're using Claude Science in Claude.
 
-## Docs for each Claude Science
-
-Read the docs for the one you have:
-
-* **Claude Science desktop app**: [overview](/docs/claude-science/overview)
-* **Claude Science in Claude**: [overview](/docs/claude-science-in-claude/overview), or [get started](/docs/claude-science-in-claude/get-started) if you haven't added it
-* **Both**: [how Claude Science in Claude compares](/docs/claude-science-in-claude/whats-different-in-claude)
+## Move from the Claude Science desktop app to Claude
 
 If you used the Claude Science desktop app before, go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add a copy of your app work to Claude or to get answers about moving. On Team and Enterprise plans, an admin may need to allow it first.
+
+To see what changes when you work in Claude, read [how Claude Science in Claude compares](/docs/claude-science-in-claude/whats-different-in-claude).
 
 
 # Get started with Claude Science in Claude
@@ -243,74 +264,71 @@ Source: https://claude.com/docs/claude-science-in-claude/get-started
 
 Add Claude Science in Claude to your account, attach a file, and run your first analysis in a chat.
 
-Claude Science in Claude is a set of plugins that you use in a chat. On a Pro, Max, or Ultra plan, you choose whether to add them to your account. For who can use it, see [the overview](/docs/claude-science-in-claude/overview#who-can-use-claude-science-in-claude).
+Claude Science in Claude is a set of plugins and interactive viewers for analyzing data, searching the literature, and exploring your results in a chat. For who can use it, see [the overview](/docs/claude-science-in-claude/overview#who-can-use-claude-science-in-claude).
 
 > [!NOTE]
 >
-> For the standalone Claude Science desktop app, see its [overview](/docs/claude-science/overview).
+> For the standalone Claude Science desktop app, including when access ends and how to move your work to Claude, see its [overview](/docs/claude-science/overview).
 
 ## Add Claude Science in Claude
 
-On a Pro, Max, or Ultra plan, add the plugins at [claude.ai/science](https://claude.ai/science) on a computer. You can't add them on a phone or tablet.
+On a Pro, Max, or Ultra plan, add the plugins at [claude.ai/science](https://claude.ai/science) on a computer. After you add them, you can use them on your phone or tablet too.
 
-On Team and Enterprise plans, an Owner turns on Claude Science in Claude first, in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), once it's available for your organization. Then you add the plugins at [claude.ai/science](https://claude.ai/science), unless an Owner installed them for you.
+On Team and Enterprise plans, an Owner turns on Claude Science in Claude first, in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). If an Owner hasn't already installed the plugins for you, add them at [claude.ai/science](https://claude.ai/science).
 
 **1. Open setup**
-
-Open setup from claude.ai/science or a chat:
 
 * **From claude.ai/science**: go to [claude.ai/science](https://claude.ai/science) and turn on Claude Science.
 * **From a chat**: Claude may offer to set it up when your question suits it, or when you ask for it. If you selected **Not now** earlier, go to [claude.ai/science](https://claude.ai/science).
 
 **2. Choose what to add**
 
-Choose which sets of plugins to add:
+Add one or both sets of plugins:
 
-* **Claude Science: Research and analysis**: the **Claude Science** plugin, which runs analyses. The other set needs it.
-* **Claude Science: Life sciences**: plugins for fields such as genetics, proteins, and drug research. It also connects Claude to research databases and literature, such as Clinical Trials, PubMed, ChEMBL, and bioRxiv.
+* **Claude Science: Research and analysis**: the **Claude Science** plugin, for any field of research. With its skills, you can analyze data, check papers, and make figures with Claude.
+* **Claude Science: Life sciences**: plugins for genetics, proteins, drug research, and other life sciences fields. It also connects Claude to PubMed, bioRxiv, ChEMBL, Clinical Trials, and other research databases. You need Research and analysis to use it.
 
-To see a set's plugins, go to [Connectors and skills](/docs/claude-science-in-claude/connectors-and-skills).
+To see what each plugin covers, go to [Connectors and skills](/docs/claude-science-in-claude/connectors-and-skills).
 
 **3. Check the settings**
 
-Setup usually turns on the settings that the plugins use, unless you turn them off. They apply to your whole account and can include these:
-
 * **Create and edit files** (in some accounts, **Code execution and file creation**): lets Claude run code. Claude Science can't run analyses or skills in chats without it.
 * **Allow plugin-listed web requests**: lets Claude look things up on the websites that the plugins list. Without it, the plugins are limited.
-* **Use the internet while making files**: lets Claude install packages. Lookups on those websites need this one too.
+* **Use the internet while making files**: lets Claude install packages. Claude also needs it to reach the websites that the plugins list.
 
 **4. Start using the plugins**
 
-Send a message in an open chat, or start a new chat. If lookups don't work yet, wait a few minutes and start a new chat.
+Bring Claude a question from your research, or [run your first analysis](#run-your-first-analysis). If Claude can't reach a website or database yet, wait a few minutes and start a new chat. If it still can't, see [Troubleshooting](/docs/claude-science-in-claude/troubleshooting#when-claude-can%E2%80%99t-reach-a-website-or-database).
 
-To add or manage plugins later, go to [claude.ai/science](https://claude.ai/science).
+After you add the plugins, Claude Science works in chats on your phone, too. To add or manage plugins later, go to [claude.ai/science](https://claude.ai/science) on a computer.
 
 ## Run your first analysis
 
-To run an analysis, you need the **Claude Science** plugin, which is in the **Claude Science: Research and analysis** set.
+To run an analysis, you need the **Claude Science: Research and analysis** set.
 
 **1. Attach a file**
 
-Start a new chat that isn't Incognito, and attach a data file, such as a CSV file. [Upload files to Claude](https://support.claude.com/en/articles/8241126) lists the file types.
+Start a new chat and [attach your data](https://support.claude.com/en/articles/8241126). To use a whole folder on a Mac, open the Claude desktop app, select **+** in the message box, and then select **Add folder**.
 
 **2. Ask your question**
 
-Ask about your file, and name Claude Science in your message. This example asks Claude to compare two groups:
+Select **Science** in the message box's **+** menu or name Claude Science in your message, then ask about your file. This example asks Claude to compare two groups:
 
 ```text theme={null}
-Use Claude Science. This file has measurements from two groups. Compare them,
-make a figure, and tell me which test you used and why.
+Use Claude Science to test whether the treated and control groups in this
+file differ. Tell me which test you'd use and why before you run it, then
+make a figure.
 ```
 
 **3. Approve the code, if asked**
 
-If Claude asks before it runs code, check the code and approve it.
+If Claude asks before it runs code, check the code and approve it. To have Claude ask less often, change the [permission setting](/docs/claude-science-in-claude/core-concepts#permission-settings) in the message box from **Manual** to **Auto**.
 
-**4. Get your files**
+**4. Review your results**
 
-Claude runs the analysis and sends you its files in the chat, such as figures and tables. Open a figure or table, then click the part you want to ask Claude about or change.
+Claude runs the analysis and sends you figures, tables, and other files in the chat. Open a figure or table, click the part you want to question or change, and [write a comment](/docs/claude-science-in-claude/artifacts#comment-on-a-result) for Claude.
 
-Ask a follow-up in the same chat to change the figure or test something else. When a chat is idle, data loaded in memory may be cleared, and Claude can load it again.
+When a chat is idle, data loaded in memory may be cleared. Claude can load it again when you continue.
 
 ## Next steps
 
@@ -322,9 +340,9 @@ Ask a follow-up in the same chat to change the figure or test something else. Wh
 # Claude Science in Claude
 Source: https://claude.com/docs/claude-science-in-claude/overview
 
-Claude Science in Claude adds tools for scientific research to Claude. See what it does, who can use it, and where to start.
+Claude Science in Claude adds tools for scientific research to Claude. Learn what it does, who can use it, and where to start.
 
-[Claude Science in Claude](https://claude.ai/science) adds tools for scientific research to Claude. It comes as one or more plugins that you use in a chat on claude.ai or in the Claude desktop app.
+[Claude Science in Claude](https://claude.ai/science) adds tools for scientific research to Claude. Once it's turned on, you can use it in chat on the web, desktop, and mobile.
 
 > [!NOTE]
 >
@@ -336,18 +354,23 @@ Claude Science in Claude adds tools for scientific research to Claude. See what 
 
 ## Turn on Claude Science
 
-* **Pro, Max, and Ultra:** On a computer, go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps.
-* **Team and Enterprise:** An Owner goes to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), selects **Set up**, and follows the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
+* **Pro, Max, and Ultra:** Go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps to set it up.
+* **Team and Enterprise:** If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), select **Set up**, and follow the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
 
 ## What you can do with Claude Science in Claude
 
-Describe a research question or an analysis in plain language. Claude can help with the hard parts of research: forming hypotheses, designing experiments, and working through complex analyses. It can also review literature and draft manuscripts. When your data needs analyzing, Claude writes and runs the code, including on [your own compute clusters and your own computer](/docs/claude-science-in-claude/your-own-compute). Then it sends you the files it made, such as figures and tables, in the chat.
+Point Claude at your raw data and work through your question together. You guide the analysis while Claude cleans the data, writes and runs the code, and makes the figures for your paper. Together, you can:
 
-To change a figure, tell Claude what you want in plain language, and keep refining it together. You can also explore your results in interactive scientific viewers for proteins, molecules, genome tracks, sequence alignments, and more.
+* **Decide what to test next:** Talk through your results with Claude. It checks papers and scientific databases, proposes hypotheses for you to refine, and designs the experiments with you.
+* **Get figures ready to publish:** Click part of a figure and tell Claude what to change. Explore proteins, molecules, and genome tracks in interactive viewers.
+* **Run large jobs where your data is:** Claude can work [on your lab machine or cluster](/docs/claude-science-in-claude/your-own-compute), and run AlphaFold2, Boltz-2, and other models on your GPUs.
+* **Check how a result was made:** See [the code that produced it](/docs/claude-science-in-claude/artifacts), or download the analysis as a Jupyter notebook to explore in your own tools.
 
-You can use the **Claude Science** plugin in any field of research. The **Claude Science: Life sciences** plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
+Claude can review the literature and draft your manuscript, too.
 
-Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, use it in a chat outside a project. You can also use it in projects you add from the Claude Science desktop app, since those are classic projects.
+You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](/docs/claude-science-in-claude/connectors-and-skills#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
+
+Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. Use it in a chat outside a project, or in a project you added from the Claude Science desktop app.
 
 ## Who can use Claude Science in Claude
 
@@ -355,15 +378,21 @@ You need a Pro, Max, Ultra, Team, or Enterprise plan. On Team and Enterprise pla
 
 Claude Science in Claude is in beta. It isn't available to some Enterprise organizations yet, or to organizations whose data and compliance configuration isn't supported yet.
 
+## HIPAA organizations
+
+Claude Science is not HIPAA eligible and isn't covered under your Business Associate Agreement (BAA), including the files you add and the code Claude runs on Anthropic's servers. You must keep protected health information out of Claude Science.
+
+Where it's available, an Owner can still choose to turn on Claude Science, at your organization's own risk, by accepting this notice during setup.
+
 ## Compliance API coverage
 
-On Enterprise plans, Claude Science in Claude works with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api). With the API enabled, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls sessions from the standalone Claude Science desktop app, also pull chats.
+On Enterprise plans with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) turned on, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls only sessions from the standalone Claude Science desktop app, add the chat endpoints so it also includes Claude Science chats from Claude.
 
 For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
 
 ## Check Claude's work
 
-Claude can make mistakes. Check results before you rely on them in research, publication, or decisions. You can ask Claude to show how a number or figure was made. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.
+Claude can make mistakes. Check results before you rely on them in research, publication, or decisions. To see how a number or figure was made, ask Claude. To have Claude check its work after it has run code with Claude Science, run the Reviewer from the chat's activity panel.
 
 Claude Science in Claude is a research tool and isn't intended for clinical or diagnostic use.
 
@@ -379,23 +408,26 @@ Source: https://claude.com/docs/claude-science-in-claude/tools-and-environments
 
 See which languages and packages Claude Science in Claude has, and what happens to data Claude has loaded.
 
-In Claude Science in Claude, Claude runs code in the cloud by default, or on [your own compute](/docs/claude-science-in-claude/your-own-compute), such as an HPC cluster or your computer. For how this works in any chat, see [Create and edit files with Claude](https://support.claude.com/en/articles/12111783).
+With Claude Science, Claude runs code in Anthropic's cloud by default, or on [your own compute](/docs/claude-science-in-claude/your-own-compute): your computer, or a server, lab machine, or cluster that you connect.
 
 > [!NOTE]
 >
-> For the Claude Science desktop app, see its [tools and environments](/docs/claude-science/tools-and-environments).
+> These cases are covered on other pages:
+>
+> * **You use the Claude Science desktop app**: see its [tools and environments](/docs/claude-science/tools-and-environments)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](/docs/claude-science/migration-faq) for dates and how to add your app work to Claude
 
 ## Languages and packages
 
-Claude writes and runs code, such as Python and shell commands. In the cloud, common scientific packages are ready to use, such as NumPy, pandas, SciPy, and Matplotlib. To check for a package, ask Claude in a chat. Claude can install more Python packages if **Use the internet while making files** (in some accounts, **Allow network egress**) is on. On Team and Enterprise plans, an Owner controls this setting.
+Claude writes and runs Python code, R code, and shell commands. In the cloud, NumPy, pandas, SciPy, Matplotlib, and other common scientific packages are ready to use. To check for a package, ask Claude in a chat. To use R or install more packages, turn on **Use the internet while making files** (in some accounts, **Allow network egress**). On Team and Enterprise plans, an Owner controls this setting.
 
-On your own computer, code can download Python packages and use R with common packages, but can't reach other websites. Some Python packages, like SciPy and scikit-learn, aren't preinstalled there, so ask Claude to install them by name. R downloads the first time you use it. Steps that need conda or other R packages run in the cloud.
+On your own computer, Claude can use Python and R with common packages. R downloads the first time you use it, and Claude installs any other Python package your task needs. Code there can download Python packages but can't reach other websites, and steps that need conda or other R packages run in the cloud.
 
-Code doesn't run in Incognito chats.
+Claude Science doesn't work in Incognito chats.
 
 ## Data between steps
 
-While Claude works, it keeps your data loaded from one step to the next, so you can build on earlier results and try new ideas without waiting for large files to load again. When a chat is idle, data loaded in memory may be cleared, and Claude can load it again. Data stays loaded longer when code runs on your own computer.
+While Claude works, your data stays loaded from one step to the next. Build on earlier results or try new ideas without waiting for large files to load again. When a chat is idle, data loaded in memory may be cleared, and Claude can load it again. Data stays loaded longer when code runs on your own computer.
 
 
 # Troubleshoot Claude Science in Claude
@@ -403,21 +435,24 @@ Source: https://claude.com/docs/claude-science-in-claude/troubleshooting
 
 Fix problems with finding, adding, or using Claude Science in Claude, and see how to contact support.
 
-When Claude Science in Claude doesn't work, find the problem you have and try its fixes.
+When Claude Science doesn't work, find the problem you have and try its fixes.
 
 > [!NOTE]
 >
-> For the Claude Science desktop app, see its [troubleshooting page](/docs/claude-science/troubleshooting).
+> These cases are covered on other pages:
+>
+> * **You use the Claude Science desktop app**: see its [troubleshooting page](/docs/claude-science/troubleshooting)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](/docs/claude-science/migration-faq) for dates and how to add your app work to Claude
 
 ## When you can't find the Claude Science plugin
 
-Try these on a computer:
+Try these in the Claude desktop app or on claude.ai:
 
 * Reload the page. In the Claude desktop app, select **View > Reload**. Do this too after you turn on Claude Science in a browser.
-* On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science). In the Claude desktop app, you can also go to **Settings > Capabilities > Claude Science**.
+* On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science) or, in the Claude desktop app, to **Settings > Capabilities > Claude Science**.
 * Check that you're signed in to the account you want.
 
-Claude Science in Claude is in beta, and isn't available to some Team and Enterprise organizations yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
+Claude Science needs a paid Claude plan. On a Team or Enterprise plan, ask an Owner whether Claude Science and **Artifacts** are on for your organization. Claude Science is in beta, and isn't available to some Team and Enterprise organizations yet.
 
 ## When adding the plugins doesn't work
 
@@ -432,7 +467,7 @@ Find what Claude shows you:
 
 Claude decides when to use the plugins. If it answers without them, try these:
 
-* Name Claude Science in your message, such as "Use Claude Science to compare these two groups."
+* Name Claude Science in your message: "Use Claude Science to compare these two groups."
 * If you added the **Claude Science** plugin, ask for it in a new chat. If you see **Science** when you select **+** in the message box, select it before you send your first message.
 * Start a new chat that isn't Incognito. In an Incognito chat, Claude can't create files or run code. Do the same if Claude says that some of Claude Science isn't available in the chat.
 * Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, start a new chat outside the project.
@@ -455,16 +490,17 @@ Then ask again. If Claude still can't reach the site, wait a few minutes and sta
 
 ## When a service needs an API key
 
-Saved credentials, like API keys and passwords, aren't available in Claude Science in Claude yet. Some services let you sign in through a connector instead.
+Saved credentials, like API keys and passwords, aren't available in Claude yet. Some services let you sign in through a connector instead.
 
 ## When your server, lab machine, or cluster doesn't connect
 
 Try these fixes for [your own compute](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster):
 
-* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again. Check that you signed in there with the same Claude account and organization.
+* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again. Check that you signed in there with the same Claude account and organization. Signing out of Claude Code doesn't change the account, so to switch accounts, add `--switch-account` to the end of the **Add compute** command.
 * **Claude says the chat can't use the machine**: start a new chat on [claude.ai](https://claude.ai) in your browser.
+* **You're connecting Windows Subsystem for Linux (WSL)**: remote control doesn't work there yet, so [connect over SSH](/docs/claude-science-in-claude/your-own-compute#connect-to-wsl-on-windows) instead. For smaller jobs, use the [virtual machine on your PC](/docs/claude-science-in-claude/your-own-compute#on-your-own-computer).
 * **You need `sudo` and don't have it**: ask the machine's admin to run the line shown in the terminal. It installs bubblewrap, which sandboxes Claude's code. Then run the **Add compute** command again.
-* **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`.
+* **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`. If the firewall can't allow these sites, [connect over SSH](/docs/claude-science-in-claude/your-own-compute#connect-over-ssh) instead.
 * **Your cluster doesn't let programs keep running on the login node**: start a job with `srun --pty bash -l`, and run the command there. The compute node needs internet access, and the connection ends when the job does.
 
 ## When a figure or table doesn't open
@@ -473,7 +509,7 @@ If a figure, table, or other preview stays blank or won't open, your network, VP
 
 ## When Claude asks for approval often
 
-Use the permission setting in the message box to change how independently Claude works. With **Auto**, Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. **Manual** asks before Claude uses new tools or opens new sites. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
+To have Claude ask less often, select **Auto** in the permission setting in the message box. Claude then keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
 
 If you have a custom role on an Enterprise plan and a connector's approval prompt doesn't offer **Always allow**, ask an Owner to set that connector to **Always allow** for your role in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles).
 
@@ -495,7 +531,7 @@ Source: https://claude.com/docs/claude-science-in-claude/whats-different-in-clau
 
 Compare Claude Science in Claude with the Claude Science desktop app: how you set up each one and where code runs.
 
-Claude Science in Claude and the separate Claude Science desktop app both give Claude tools for scientific work. If you used the separate Claude Science desktop app, see what changes when you work in Claude.
+Claude Science is moving from its own desktop app into Claude, and the app works until December 16, 2026 (January 8, 2027 on Enterprise plans). If you've used the app, see what changes when you work in Claude.
 
 > [!NOTE]
 >
@@ -507,8 +543,8 @@ This table compares the two in a few areas.
 
 | | The Claude Science desktop app | Claude Science in Claude |
 | - | - | - |
-| How you set it up | You installed it on macOS, Windows, or Linux | You use Claude Science plugins in Claude. On a Pro, Max, or Ultra plan, you add them yourself. On Team and Enterprise plans, an Owner turns on Claude Science in Claude |
-| Where code runs | On your computer or a Linux server, and on remote compute you connected | In the cloud by default, or on [your own compute](/docs/claude-science-in-claude/your-own-compute) |
+| How you set it up | You installed it on macOS, Windows, or Linux | You turn it on in Claude. On Team and Enterprise plans, an Owner turns it on first |
+| Where code runs | On your computer or a Linux server, and on remote compute you connected | In the cloud by default, or on [your own computer, server, lab machine, or cluster](/docs/claude-science-in-claude/your-own-compute) |
 | Scientific databases | Featured connectors, on by default | Skills and connectors in the Claude Science plugins |
 | The Reviewer | Runs by itself after responses, except on Pro | You run it from the chat's activity panel |
 
@@ -516,54 +552,90 @@ This table compares the two in a few areas.
 
 Some Claude Science desktop app features work differently in Claude.
 
-* **Specialists you made**: your Specialists come over as plugins if you use [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your app work to Claude. You can also make a new [plugin](/docs/plugins/create-with-claude) with the same skills and instructions. Claude uses them when they match the task or when you pick a skill.
-* **SSH hosts**: [connect each server or cluster again](/docs/claude-science-in-claude/your-own-compute) by running one command on it. Remote compute connects over HTTPS instead of SSH. Code there runs in a [sandbox](/docs/claude-science-in-claude/your-own-compute#turn-off-the-sandbox) by default.
-* **Modal**: connections don't come over. New plugin coming soon from Modal. Check the [Claude Directory](https://claude.ai/directory) for updates. You keep your Modal account, images, and data.
-* **BioNeMo NIM**: connections don't come over. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the [Claude Directory](https://claude.ai/directory) for updates.
+* **Specialists**: the Specialists you made come over as plugins if you use [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your app work to Claude. To recreate one yourself, make a new [plugin](/docs/plugins/create-with-claude) with the same skills and instructions. Claude uses them when they match the task or when you pick a skill.
+* **SSH hosts**: [connect each server or cluster again](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster) with remote control (recommended) or SSH. With remote control, code runs in a [sandbox](/docs/claude-science-in-claude/your-own-compute#turn-off-the-sandbox) by default. Over SSH, shell commands run without one.
+* **Modal**: connections don't come over. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
+* **BioNeMo NIM**: connections don't come over. NVIDIA is building a plugin for BioNeMo NIM that will appear in the [Claude Directory](https://claude.ai/directory).
 
 ## Add work from the Claude Science desktop app to Claude
 
-If you used the separate Claude Science desktop app before, go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your work to Claude or to get answers about moving. On Team and Enterprise plans, an admin may need to allow it first.
+Go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your work to Claude or to get answers about moving. On Team and Enterprise plans, an admin may need to allow it first.
 
 
 # Your own compute in Claude Science in Claude
 Source: https://claude.com/docs/claude-science-in-claude/your-own-compute
 
-Run Claude Science code on your own computer, or on a server, lab machine, or cluster that you connect.
+Run Claude Science code on your own computer, server, lab machine, or cluster.
 
 Claude can run code in three places:
 
 | | Anthropic's cloud (default) | Your own computer | Server, lab machine, or cluster |
 | - | - | - | - |
-| **Best for** | Most work | Keeping data loaded longer | Large jobs |
+| **Best for** | Quick analyses and small datasets | Keeping data loaded longer | Large or long-running jobs |
 | **What you need** | Nothing to set up | Apple silicon Mac, or Windows PC with an Intel or AMD processor | Linux machine or Apple silicon Mac |
-| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat | Files you attach to the chat, and files in folders you name |
+| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and on a Mac, folders you add | Files you attach to the chat, and files in folders you name |
 | **GPUs** | No | Only on a Mac you connect as a lab machine | NVIDIA and Apple silicon GPUs |
 
 ## On your own computer
 
 In the [Claude desktop app](https://claude.com/download), go to **Settings > Capabilities** and turn on **Let Claude Science run code on this computer**. If you don't see it, update the app. If it still isn't there, ask for an analysis in a Claude Science chat, then pick your computer from the menu at the top that shows **Cloud computer** or your computer's name.
 
-To help protect your computer, code runs in a virtual machine, separate from your other files and software. It can use up to 4 processor cores and 8 GB of memory. If you need more, connect [a server, lab machine, or cluster](#on-a-server-lab-machine-or-cluster), or tell us what you need at [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com).
+To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. It can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB. If you need more, connect [a server, lab machine, or cluster](#on-a-server-lab-machine-or-cluster), or tell us what you need at [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com).
 
-To use your computer's GPU, connect it the same way as a [server or lab machine](#on-a-server-lab-machine-or-cluster). This works on Apple silicon Macs and on Linux computers with NVIDIA GPUs, but not yet on Windows. Code then runs in a sandbox instead of a virtual machine. The sandbox helps keep your computer and data safe by limiting which files and sites the code can reach.
+On a Mac, select **+** in the message box, then **Add folder**, to let code in the virtual machine read a folder. This needs desktop app version 18.57950 or later.
+
+To use your computer's GPU or read large files from your folders, connect your Apple silicon Mac or Linux computer with [remote control](#connect-with-remote-control), and on Linux, answer yes when setup asks about an NVIDIA GPU. Code then runs in a sandbox instead of a virtual machine. The sandbox helps keep your computer and data safe by limiting which files and sites the code can reach.
+
+On Windows, [connect to WSL over SSH](#connect-to-wsl-on-windows) for large files and jobs. For GPUs, connect a separate Linux machine.
 
 ## On a server, lab machine, or cluster
 
-1. Send a message in a [Claude Science chat](https://claude.ai/science), then select the computer icon at the top (**Compute**), then **Add compute**. Copy the command there.
-2. Run the command in a terminal on the machine you're connecting (on a cluster, the login node). Sign in with the same Claude account and organization, and answer yes to the questions.
-3. Back in the **Add compute** window, pick the machine and select **Connect**. When Claude asks in the chat, select **Allow**.
-4. Tell Claude where your data is, such as "Plot the counts in /data/liver-rnaseq."
+Choose how to connect your machine:
 
-On a Slurm cluster, ask Claude to submit a Slurm job for large jobs or GPUs. If you allow it in the chat, Claude can also run your own Slurm scripts as you, outside the [sandbox](#turn-off-the-sandbox).
+* **Remote control (recommended)**: [run one command on the machine](#connect-with-remote-control) to connect it over HTTPS. Code runs in a [sandbox](#turn-off-the-sandbox) that limits which files and sites it can reach.
+* **SSH**: [connect from the Claude desktop app](#connect-over-ssh) if a firewall blocks remote control or you already use SSH. Claude runs shell commands as you, without a sandbox, and your computer needs to stay awake with the app open while Claude works.
 
-If you connect a Mac, leave the terminal open to stay connected. R isn't available on a Mac connected this way yet.
+### Connect with remote control
+
+1. Go to [claude.ai/science](https://claude.ai/science), select **Add compute** under **Remote compute**, and copy the command.
+2. Run the command in a terminal on the machine you're connecting. Sign in with the same Claude account and organization, and answer yes to the questions.
+3. Back in the **Add compute** window, pick the machine and select **Start new chat**.
+4. Name the folder with your data when you ask for an analysis: "Plot the counts in /data/liver-rnaseq." Claude reads your data folders without changing them, and saves results in `~/claude-science-work` on that machine.
+
+On a Slurm cluster, ask Claude to submit a Slurm job for large jobs or GPUs. To use several nodes or your own Slurm scripts, allow Claude to submit the job as you, outside the [sandbox](#turn-off-the-sandbox).
+
+To keep a Linux machine connected after you close the terminal, answer yes when setup asks to keep it running. If you connect a Mac, leave the terminal open to stay connected.
 
 In a new chat, Claude asks to use the machine you used last. Select **Allow**, or connect a different one from **Add compute**. If the machine doesn't connect, see [Troubleshooting](/docs/claude-science-in-claude/troubleshooting#when-your-server-lab-machine-or-cluster-doesn%E2%80%99t-connect). To see your machines, or get the steps to disconnect one from all chats, go to [**Settings > Capabilities**](https://claude.ai/settings/capabilities).
 
+### Connect over SSH
+
+You can connect to Linux machines and Apple silicon Macs over SSH.
+
+> [!WARNING]
+>
+> Over SSH, Claude can run shell commands as you, with no sandbox. It can do anything you can on that machine, including changing and deleting files. In **Auto** mode, Claude doesn't ask before each command, but an automated safety check reviews it first.
+
+1. In the [Claude desktop app](https://claude.com/download), go to **Science** in the sidebar, select **Add compute** under **Remote compute**, then select **Connect over SSH instead**. This needs version 18.57950 or later.
+2. Pick your machine, or select **Add SSH connection** to add it.
+3. Select **Connect** (or **Start new chat**, then send the message). When Claude asks, select **Allow**. Claude can then use the machine in your other chats in the app too.
+4. To run Claude Science code on the machine, also turn on [**Let Claude Science run code on this computer**](#on-your-own-computer). The code still runs on the machine you connected.
+
+Keep your computer awake and the app open while Claude works. For GPU work, ask Claude to run it as a plain SSH command. Exporting an analysis isn't available for work done over SSH.
+
+### Connect to WSL on Windows
+
+To use Ubuntu in Windows Subsystem for Linux (WSL 2) on your own PC, connect to it over SSH. Shell commands run with no sandbox, and can change your Windows files too.
+
+1. In the Ubuntu terminal, run `sudo apt install openssh-server bubblewrap`, then `sudo service ssh start`.
+2. Run `hostname -I` there to get Ubuntu's address.
+3. Follow the steps to [connect over SSH](#connect-over-ssh). For the SSH host, enter your Ubuntu username and that address as `username@address`. Select **Trust and connect**, then enter your Ubuntu password.
+
+Keep the Ubuntu window open or minimized while Claude works. After a restart, open Ubuntu again. If Claude can't connect, run `hostname -I` there to check the address.
+
 ### Turn off the sandbox
 
-On a machine you connect with the **Add compute** command, code runs in a sandbox. This helps keep your machine and data safe by limiting which files and sites the code can reach. You can turn the sandbox off if code needs more access, such as to edit your files directly. On Team and Enterprise plans, [an Owner needs to allow this](#team-and-enterprise-plans) first.
+On a machine you connect with the **Add compute** command, code runs in a sandbox. This helps keep your machine and data safe by limiting which files and sites the code can reach. When code needs to edit your files directly or reach more than the sandbox allows, you can turn the sandbox off. On Team and Enterprise plans, [an Owner needs to allow this](#team-and-enterprise-plans) first.
 
 > [!WARNING]
 >
@@ -583,10 +655,12 @@ To turn the sandbox back on, repeat these steps without `--dangerously-skip-sand
 
 ## Team and Enterprise plans
 
-An Owner turns these on in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science):
+If you're an Owner, turn these on in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science):
 
 * Your own computer: **Members' computers** (on by default for Team)
 * Server, lab machine, or cluster: **Remote compute** (not available to every organization yet)
+
+[Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on. Members can run shell commands over SSH even with both settings above off. To block SSH, turn off **SSH** on the same page. This needs desktop app version 18.57950.2 or later. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop#restrict-which-ssh-hosts-users-can-connect-to).
 
 If your Enterprise organization uses [custom roles](https://claude.ai/admin-settings/roles), also turn on these permissions for the roles that need them:
 
@@ -842,7 +916,7 @@ The status column in each table shows one of four values:
 | Setting in claude.ai | Status for Claude Science | Note |
 | - | - | - |
 | Claude Science > Enable for your organization | Supported in Claude Science | Off by default for Team and Enterprise, and on by default for the Claude Team plan for scientists. An Owner or Primary Owner turns it on or off under **Organization settings** > **Claude Science** (see [Enable Claude Science](/docs/claude-science/enable-claude-science)). Assigning seats doesn't turn it on. |
-| Data and privacy > Rate chats | Supported in Claude Science | When you turn this off, the app hides the **Send feedback** link on the [**Chat paused**](/docs/claude-science/safeguards#when-safeguards-flag-a-message) card. If your organization uses customer-managed encryption keys (CMEK), you can't turn this setting on and the app doesn't show that link. |
+| Data and privacy > Rate chats | Supported in Claude Science | When you turn this off, the app hides the **Send feedback** link on the [**Chat paused**](/docs/claude-science/safeguards#when-safeguards-flag-a-message) card. When you turn it on, members can also rate replies on claude.ai and in Claude Desktop, which [sends the conversation to Anthropic](/docs/claude-science/how-claude-science-works-with-your-data#rated-chats). If your organization uses customer-managed encryption keys (CMEK), you can't turn this setting on and the app doesn't show that link. |
 | Organization and access > Organization instructions | Supported in Claude Science | Anthropic adds your organization instructions to the app's requests to Claude, as it does for claude.ai chat, so members don't need to update the app for a change to apply. |
 | Plugins & skills > skills you add for your organization, and the Policy tab | Supported in Claude Science | The **Skills** switch in the **Policy** tab has to be on for Claude Science to get your organization's plugins and to get skills from claude.ai. Skills from claude.ai include the ones you add for your organization. A member whose role is set to **Custom** also needs one of the capability options listed under [Organization skills](#organization-skills). **User-created skills**, on the same tab, decides whether a member can publish a skill from the app to their own claude.ai account. Publishing one also needs **Cloud code execution and file creation** to be on (see its row under [Capability toggles](#capability-toggles)). The skills that come with the app and the skills members add in it are controlled on the **Claude Science** page: one switch per Featured skill, and **Allow custom skills** for skills members add themselves (see [Featured connectors and skills](#featured-connectors-and-skills) and [Custom skills](#custom-skills)). |
 | Capabilities > Web search | Not applicable in Claude Science | This setting governs claude.ai chat. Claude Science can search the web regardless of it, and the **Claude Science** page has no switch for web search. |
@@ -2410,7 +2484,7 @@ On Pro and Max plans the [Consumer Terms of Service](https://www.anthropic.com/l
 
 ### Rated chats
 
-This section applies if you've used Claude Science with your personal account and that account is on a Free, Pro, Max, or Ultra plan. When you submit feedback by rating a reply in a chat on claude.ai or in Claude Desktop, the entire current conversation is sent to Anthropic for future improvements to its products and safety models. To learn how long Anthropic keeps it, see [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)
+This section applies if you've used Claude Science with your personal account and that account is on a Free, Pro, Max, or Ultra plan, or in a Team or Enterprise organization whose admin has turned on **Rate chats**. When you submit feedback by rating a reply in a chat on claude.ai or in Claude Desktop, the entire current conversation is sent to Anthropic for future improvements to its products and safety models. To learn how long Anthropic keeps it, see [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) For Team and Enterprise plans, see [How long do you store my organization's data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)
 
 ## Where Claude Science data lives
 
@@ -2661,7 +2735,7 @@ Get dates for the Claude Science desktop app, add your app work to Claude, and s
 >
 > Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
 
-Access to Claude Science (beta) is moving from the standalone desktop app into Claude. **Claude Science isn't going away:** you can still analyze data, connect to remote compute, search scientific databases, review the literature, and create reproducible figures. Your work stays on your computer or server, and you can bring it into Claude even after access to the standalone app ends. On Team and Enterprise, your admin may need to allow it first. If it isn't available to you yet, see [What if I can't use Claude Science in Claude, or add my work, yet?](#what-if-i-cant-use-claude-science-in-claude-or-add-my-work-yet)
+Claude Science (beta) isn't going away. In Claude, you can still analyze data, connect to remote compute, search scientific databases, review the literature, and create reproducible figures. Your work stays on your computer or server, and you can bring it into Claude even after access to the standalone app ends. On Team and Enterprise, your admin may need to allow it first. If it isn't available to you yet, see [What if I can't use Claude Science in Claude, or add my work, yet?](#what-if-i-cant-use-claude-science-in-claude-or-add-my-work-yet)
 
 You can use the app where it's already installed until:
 
@@ -2678,11 +2752,11 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 
 > [accordion] Will I lose access to my Claude Science app work?
 >
-> Your app work won't be deleted. After your access to the app ends, your app work stays where it is, but you won't be able to use the app to access it. You can still add it to Claude later (on Team and Enterprise, if your admin allows it and it's available for your organization) by visiting [claude.ai/move-claude-science](https://claude.ai/move-claude-science).
+> Your app work won't be deleted. It stays where it is, but you can't open it in the app after your access ends. You can still add it to Claude later (on Team and Enterprise, if your admin allows it and it's available for your organization) by visiting [claude.ai/move-claude-science](https://claude.ai/move-claude-science). Organizations with HIPAA compliance enabled can't add work after January 8, 2027.
 >
 > The app [clears](/docs/claude-science/troubleshooting#a-file-that-claude-made-is-gone) files that Claude made but didn't save as artifacts or into your folders, like some results of remote jobs, and they don't come over. Have Claude save the ones you need soon after it makes them. Before you quit the app, or your access ends, wait for jobs on [your servers and clusters](/docs/claude-science/remote-compute-clusters#running-jobs) or [Modal](/docs/claude-science/compute-providers#running-cloud-jobs) to finish.
 >
-> To limit interruptions, we recommend adding your work and using Claude Science in Claude before your access to the app ends. Work you do in the app after adding your projects to Claude won't be added automatically.
+> To limit interruptions, we recommend adding your work and switching to Claude before your access to the app ends. Work you do in the app after adding your projects to Claude won't be added automatically.
 
 > [accordion] How do I move my app work to Claude?
 >
@@ -2693,9 +2767,9 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > 3. Follow the steps to choose the **orgs** folder inside your Claude Science folder.
 > 4. Choose the projects to add, and review what comes with them.
 >
-> You can also add work from another account or organization you used if that work is stored on the same computer. Some organizations' work can't be added to another. The copy follows the settings of the account or organization you add it to, so make sure you're allowed to move it. Memories about you, websites you allowed, and skills you published don't come with it. To add your memories, and on Pro, Max, or Ultra the websites you allowed, sign in to the account and organization you used them with.
+> If you used another account or organization on the same computer, you can add its work, too. Some organizations' work can't be added to another. You also may not be able to add work from a Team or Enterprise organization that you've left or that you use with a different login. The copy follows the settings of the account or organization you add it to, so make sure you're allowed to move it. Memories about you, websites you allowed, and skills you published don't come with it. To add your memories, and on Pro, Max, or Ultra the websites you allowed, sign in to the account and organization you used them with.
 >
-> How long it takes depends on how much you add. You can add more at any time, including after your access ends, and you don't need access to the app to do it.
+> How long it takes depends on how much you add. You can add more at any time, including after your access ends, and you don't need access to the app to do it. Organizations with HIPAA compliance enabled can't add work after January 8, 2027.
 >
 > On Team and Enterprise, your admin may need to turn on Claude Science in Claude or allow you to add your app work first, or adding may not be available for your organization yet.
 
@@ -2716,7 +2790,9 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * Project instructions.
 > * Project memory. Claude uses it in new chats in the project, not in chats you moved.
 >
-> **You can also choose to add:**
+> A project with more than about 2,000 files or 10 GB may come over as several projects, with "(older chats)" or "(more files)" after the name.
+>
+> **These come too, if you choose them:**
 >
 > * Memories about you.
 > * Specialists, each as its own plugin you can turn on or off.
@@ -2730,10 +2806,10 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > **Doesn't come over automatically, but you can set it up again in Claude:**
 >
 > * Connector sign-ins, custom connectors, and cloud storage connections, where Claude supports them. On Team and Enterprise, an Owner usually [adds custom connectors](/docs/connectors/custom/add-unlisted#on-a-team-or-enterprise-plan), then you connect with your own account.
-> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and Enterprise where it's available, once your admin turns it on). It now connects over HTTPS instead of SSH.
-> * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. You can also choose it in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
+> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and Enterprise where it's available, once your admin turns it on). It now connects over HTTPS with remote control, which we recommend, or over SSH.
+> * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. The same choice is in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
 > * Websites you allowed (Team and Enterprise). Copy your list, or find it in the full report you can download after adding, and ask your admin to add them.
-> * Modal connections. New plugin coming soon from Modal. Check the Claude Directory for updates. You keep your Modal account, images, and data.
+> * Modal connections. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
 > * BioNeMo NIM connections. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the Claude Directory for updates.
 >
 > **Doesn't come over, and isn't available in Claude yet:**
@@ -2750,25 +2826,25 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * Other tools' results, helper agents' replies, and earlier versions of edited messages. Most code Claude ran comes as separate files in the project, with what it printed, and doesn't show in chats.
 > * Specialists and custom skills, if your admin blocks custom skills (Team and Enterprise). You can download or copy them from the app. See "How do I download my work from the app?"
 >
-> When you finish, you'll see any skipped skills, Specialists, or large files on the last screen, and you can download the full report. To keep older versions of files, see "How do I download my work from the app?"
+> When you finish, you'll see any skipped skills, Specialists, or large files on the last screen, and you can download the full report. On Pro, Max, and Ultra, that screen also has an **Add** button for some of your custom connectors, so you don't have to type them in again. To keep older versions of files, see "How do I download my work from the app?"
 
 > [accordion] What's changing?
 >
-> You'll use Claude Science in a chat in Claude, instead of in a separate app. You can still analyze data, connect to remote compute, search scientific databases, review the literature, and create reproducible figures. On Team and Enterprise, some features, like searching scientific databases and connecting to remote compute, may not be available for your organization.
+> You'll use Claude Science in a chat in Claude instead of in a separate app. On Team and Enterprise, some features, like searching scientific databases and connecting to remote compute, may not be available for your organization.
 >
 > * **Where code runs:** In the cloud by default, where data loaded in memory may be cleared sooner when a chat is idle. This doesn't delete your files, but Claude may need to rerun code to load your data again.
-> * **Your own compute:** You can [connect remote compute](/docs/claude-science-in-claude/your-own-compute), like your HPC cluster, for GPU and other large jobs. For smaller jobs, you can run code on your own computer through the Claude desktop app (on Enterprise, once your admin turns it on), which keeps data loaded longer. To help protect your computer, code runs there in a virtual machine, separate from your other files and software.
+> * **Your own compute:** You can [connect remote compute](/docs/claude-science-in-claude/your-own-compute), like your HPC cluster, for GPU and other large jobs. For smaller jobs, you can run code on your own computer through the Claude desktop app (on Enterprise, once your admin turns it on), which keeps data loaded longer. To help protect your computer, code runs there in a virtual machine, separate from your other software and from files you haven't added.
 > * **Websites:** In the cloud, code can reach the sites your plugins and settings allow. To add one, go to Settings > Capabilities (on Team and Enterprise, ask your admin), wait a few minutes, then start a new chat.
 > * **Side chats, including `/btw`:** Not available yet. We're exploring ways to let you break in without stopping Claude's work.
 > * **Projects:** Projects you add from the app become classic projects, where you can use Claude Science. It doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it.
 
 > [accordion] Can Claude Science run code on my own computer?
 >
-> Yes, [through the Claude desktop app](/docs/claude-science-in-claude/your-own-compute#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other files and software. For large jobs or GPUs, [connect a server or cluster](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster) instead. You can connect your Mac the same way to use its GPU.
+> Yes, [through the Claude desktop app](/docs/claude-science-in-claude/your-own-compute#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. On a Mac, Claude can read folders you add to the chat. For large files, large jobs, or GPUs, [connect a server or cluster](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster) instead. When you connect your own Mac or Linux computer the same way, Claude works with large files where they are and uses the computer's GPU. The connection command doesn't work in Windows Subsystem for Linux (WSL) yet. Instead, [connect to WSL over SSH](/docs/claude-science-in-claude/your-own-compute#connect-to-wsl-on-windows), where shell commands run without a sandbox.
 
 > [accordion] Can I connect my lab's server or cluster?
 >
-> Yes, if it runs Linux or is an Apple silicon Mac. You connect it by [running one command on it](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every Enterprise organization yet. Code on the machine runs in a [sandbox](/docs/claude-science-in-claude/your-own-compute#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach.
+> Yes, if it runs Linux or is an Apple silicon Mac. You connect it by [running one command on it](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every organization yet. Code on the machine runs in a [sandbox](/docs/claude-science-in-claude/your-own-compute#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach. If a firewall blocks the command, [connect over SSH](/docs/claude-science-in-claude/your-own-compute#connect-over-ssh) instead, where shell commands run without a sandbox.
 
 > [accordion] What if I can't use Claude Science in Claude, or add my work, yet?
 >
@@ -2778,7 +2854,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * **Your admin hasn't set it up:** If it's available for your organization, ask your admin to turn on Claude Science in Claude on the [admin settings page](https://claude.ai/admin-settings/claude-science). If you see **Request access** at [claude.ai/science](https://claude.ai/science), select it to ask them.
 > * **Your admin doesn't allow you to add app work to Claude:** Download your files and export your chats. If your admin allows it later, you can still add your original work.
 >   See [What if my organization doesn't allow adding my app work to Claude?](#what-if-my-organization-doesnt-allow-adding-my-app-work-to-claude)
-> * **Your organization is waiting for access:** You may be able to [add your app work to Claude](https://claude.ai/move-claude-science) in the meantime, if your admin allows it. You can also download your files and export any chats you need while you have access to the app.
+> * **Your organization is waiting for access:** You may be able to [add your app work to Claude](https://claude.ai/move-claude-science) in the meantime, if your admin allows it. While you have access to the app, download your files and export any chats you need.
 
 > [accordion] What if my organization doesn't allow adding my app work to Claude?
 >
@@ -2786,7 +2862,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > 1. **Ask your admin if they can allow it.** A small number of organizations don't have this option yet because of their data and compliance configuration.
 > 2. **Download what you need before your access ends.** See [How do I download my work from the app?](#how-do-i-download-my-work-from-the-app)
-> 3. **Keep your [Claude Science folder](#what-if-i-used-another-computer-or-a-server-or-uninstalled-the-app).** If your organization allows you to add your app work to Claude later, you can still add your work, even after your access to the app ends.
+> 3. **Keep your [Claude Science folder](#what-if-i-used-another-computer-or-a-server-or-uninstalled-the-app).** If your organization allows you to add your app work to Claude later, you can still add your work, even after your access to the app ends. Organizations with HIPAA compliance enabled can't add work after January 8, 2027.
 
 > [accordion] How do I download my work from the app?
 >
@@ -2824,8 +2900,11 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > After access to the Claude Science app ends, members can use Claude Science in Claude once it's available for your organization and you turn it on. Their app work stays where it is, but they won't be able to use the app to access it.
 >
+> We're adding support for more organizations, some in the coming days. To check yours, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science).
+>
 > * **If you're waiting for access:** We'll email you when you can turn it on. In the meantime, members may be able to add their app work to Claude if **Allow members to add previous Claude Science app work** is on.
 > * **If your data and compliance configuration isn't supported yet:** As an Owner or Primary Owner, go to **Organization settings > Claude Science**. If **Allow members to add previous Claude Science app work** is available, you can turn it on so members can add their work to Claude. If you use custom roles, also turn on **Add previous Claude Science app work** in **Organization settings > Roles**. If it's unavailable or you leave it off, ask members to download their files and export any chats they need before their access to the app ends. See "How do I download my work from the app?"
+> * **If your organization has HIPAA compliance enabled:** Members can't add work after January 8, 2027.
 
 > [accordion] What changes for members in the app?
 >
@@ -2837,7 +2916,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > Members choose which work to add at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), from the computer where they used the app. "What comes over, and what doesn't?" lists what's included. They can include work they did in another organization or account (like an individual plan they used before your team's plan) if it is stored on their computer. Some organizations' work can't be added to another. Members can send you their list of allowed websites to add for your organization.
 >
-> To prevent members from adding work to your organization, turn off **Allow members to add previous Claude Science app work**. Members' work stays where it is, and they can add it later if you turn the setting on. Ask them to download what they need before their access to the app ends. See "How do I download my work from the app?"
+> To prevent members from adding work to your organization, turn off **Allow members to add previous Claude Science app work**. Members' work stays where it is, and they can add it later if you turn the setting on. Organizations with HIPAA compliance enabled can't add work after January 8, 2027. Ask members to download what they need before their access to the app ends. See "How do I download my work from the app?"
 >
 > This setting doesn't stop members from adding your organization's work to another organization or account they use. That copy follows the other organization's or account's settings.
 >
@@ -6164,7 +6243,7 @@ The `resource` ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)) and `scope` 
 Your server must:
 
 * Verify the token with a standard JWT or OIDC library configured with the issuer, JWKS URL, audience, and expiry from [Copy the values from the console](#copy-the-values-from-the-console).
-* Check the subject. Where your use case allows, accept only the full subjects of your own agents, and update that list when a Slack channel is deleted and recreated. At minimum, reject every token whose `sub` doesn't start with your **Subject prefix**, or equivalently pin `iss` and reject every token whose `tenant` isn't your organization ID. This check is required because every organization's tokens come from the same issuer; see [Authorize on the subject](/docs/claude-tag/admins/federated-access/token-reference#authorize-on-the-subject). The console's connection check doesn't run for token endpoints, so nothing tests this check for you.
+* Check the subject. Where your use case allows, accept only the full subjects of your own agents, and update that list when a Slack channel is deleted and recreated. Before you add an agent to that list, check that its subject starts with your **Subject prefix**. At minimum, reject every token whose `sub` doesn't start with your **Subject prefix**, or equivalently pin `iss` and reject every token whose `tenant` isn't your organization ID. This check is required because every organization's tokens come from the same issuer; see [Authorize on the subject](/docs/claude-tag/admins/federated-access/token-reference#authorize-on-the-subject). The console's connection check doesn't run for token endpoints, so nothing tests this check for you.
 * Decide what the agent may do, for example from the agent ID at the end of `sub`, and issue an access token for it. Tokens may carry additional opaque claims; ignore claims you don't recognize.
 * Return `200` with a JSON body: `access_token`, `token_type` (`Bearer`, compared without regard to case, and may be omitted), and `expires_in` in seconds.
 
@@ -6315,7 +6394,7 @@ Create an IAM role with the trust policy below. Replace the account ID with your
 
 Keep both conditions. Because every organization's tokens come from the same issuer with the same audience, the `sub` condition is the only thing that limits the role to your organization; see [Authorize on the subject](/docs/claude-tag/admins/federated-access/token-reference#authorize-on-the-subject). The wildcard replaces only the agent ID at the end. Never put a wildcard before `/agent/`. `StringEquals` on the prefix never matches, so keep the prefix condition under `StringLike`. Both condition keys start with `identity.anthropic.com/agents:` (the issuer without `https://`).
 
-The prefix condition is the minimum, and it admits every agent in your organization. Where your use case allows, pin the role to specific agents instead, which is the strongest form: use `StringEquals` on `identity.anthropic.com/agents:sub` with one full subject, or a JSON array of full subjects. The console doesn't show agent IDs, so you learn a subject from CloudTrail after a first sign-in under the prefix condition. Agent IDs change when a Slack channel is deleted and recreated, so update the policy when that happens.
+The prefix condition is the minimum, and it admits every agent in your organization. Where your use case allows, pin the role to specific agents instead, which is the strongest form: use `StringEquals` on `identity.anthropic.com/agents:sub` with one full subject, or a JSON array of full subjects. The console doesn't show agent IDs, so you learn a subject from CloudTrail after a first sign-in under the prefix condition. Before you add a subject to the policy, check that it starts with your **Subject prefix**. Agent IDs change when a Slack channel is deleted and recreated, so update the policy when that happens.
 
 **3. Attach permissions**
 
@@ -6453,7 +6532,9 @@ For the connection check, the gateway also needs a route at the address itself, 
 * A token valid in every other way (your audience, Anthropic's issuer and signature, unexpired) whose subject isn't your organization. The gateway must answer 401 or 403. Only the `tenant` or subject check can reject it.
 * A token for the **Control subject**. The gateway must answer 2xx. A gateway that lists exact subjects must include the control subject in its list, and a prefix or `tenant` check accepts it on its own, because it belongs to your organization. Either way, map it to no service.
 
-With the sample gateway, set `audience` in `config.yaml` to your registered address and add a `principals` entry for the **Control subject** with `allowed_services: []` (the example config ships with a placeholder organization ID). By default the sample accepts only the subjects listed under `principals`; an agent that isn't listed gets 403, and the sample logs its full subject so you can add it. To accept every agent in your organization instead, add an `organization_principals` entry keyed by your **Subject prefix**. The control subject still needs its exact `principals` entry either way.
+With the sample gateway, set `audience` in `config.yaml` to your registered address and add a `principals` entry for the **Control subject** with `allowed_services: []` (the example config has a placeholder organization ID).
+
+By default the sample accepts only the subjects listed under `principals`; an agent that isn't listed gets 403, and the sample logs its full subject. Before you add a logged subject to `principals`, check that it starts with your **Subject prefix**. Don't add a subject that fails this check, and remove any listed subject that fails it. To accept every agent in your organization instead, add an `organization_principals` entry keyed by your **Subject prefix**. The control subject still needs its exact `principals` entry either way.
 
 Never forward the Claude Tag token downstream; replace the `Authorization` header with your own credential.
 
@@ -6570,7 +6651,7 @@ Create a workload identity pool and an OpenID Connect (OIDC) provider in it with
 
 Google doesn't require an attribute condition, and nothing checks it for you. Without one, agents of every other Claude Tag organization can authenticate to your pool, because every organization's tokens come from the same issuer; see [Authorize on the subject](/docs/claude-tag/admins/federated-access/token-reference#authorize-on-the-subject). The condition on `assertion.sub` is the subject check every connection type needs. The exact form accepts only the agents you list, and the prefix form accepts every agent in your organization, because every subject carries your organization ID between `/org/` and `/agent/`.
 
-Listing exact subjects is the strongest form. The prefix form is the minimum, and it admits every agent in your organization to the pool. With the prefix form, you can still grant IAM roles only to individual agents' `principal://` members, as shown under [Grant access](#grant-access). Claude's admin settings don't show agent IDs, so you learn a subject from Cloud Audit Logs after a first exchange, and you update the condition or the grants when a Slack channel is deleted and recreated, because the new channel's agent has a new ID.
+Listing exact subjects is the strongest form. The prefix form is the minimum, and it admits every agent in your organization to the pool. With the prefix form, you can still grant IAM roles only to individual agents' `principal://` members, as shown under [Grant access](#grant-access). Claude's admin settings don't show agent IDs, so you learn a subject from Cloud Audit Logs after a first exchange, and you update the condition or the grants when a Slack channel is deleted and recreated, because the new channel's agent has a new ID. Before you add a subject to the condition or the grants, check that it starts with your **Subject prefix**.
 
 Mapping `attribute.org` from `assertion.tenant` is optional. The `tenant` claim carries the same organization ID as the subject, so the condition `attribute.org == "<your organization ID>"` is the prefix check in claim form. The mapping is standard Google attribute mapping.
 
@@ -6962,7 +7043,7 @@ The `wimse://` form follows the IETF WIMSE working group's workload identifier s
 
 A token with a valid signature, issuer, audience, and expiry can still belong to another organization, because one issuer serves every Claude Tag organization and every organization's AWS tokens share one audience. Only the subject, or the `tenant` claim, says which organization a token belongs to, so every verifier, trust policy, and attribute condition must check it. Write the check in one of two forms, strongest first:
 
-* **Pin the exact subjects.** Accept only the full subjects of your own agents. This is the strongest form, so use it whenever your use case allows. You update the rule when a Slack channel is deleted and recreated, because the new channel's agent has a new ID, and a gateway's list must also include the **Control subject**.
+* **Pin the exact subjects.** Accept only the full subjects of your own agents. This is the strongest form, so use it whenever your use case allows. Before you add a subject you learned from a token or a log, check that it starts with your **Subject prefix**. You update the rule when a Slack channel is deleted and recreated, because the new channel's agent has a new ID, and a gateway's list must also include the **Control subject**.
 * **Require your organization.** If keeping a list of exact subjects isn't practical, require that `sub` start with your **Subject prefix**, including the `/agent/`, or pin `iss` together with `tenant`, which carries the same organization ID. This is the minimum, and it accepts every agent in your organization, including agents in channels created later.
 
 ## Audience
@@ -7350,7 +7431,9 @@ Your rule accepts only specific agents. The connection check's **Control subject
 
 **How to resolve**
 
-If you pin exact subjects, keep the list current. Log the verified subject of each rejected request, add each new agent's full subject to your rule (and, for a gateway, the **Control subject** with no access), and update the rule whenever a channel is deleted and recreated. The console doesn't display agent IDs, so your own logs are where you learn them. If keeping the list current isn't practical, accept every subject that starts with your **Subject prefix**, `wimse://identity.anthropic.com/org/<your organization ID>/agent/`, instead, which is the minimum form of the subject check. In the sample gateway, that is an `organization_principals` entry in `config.yaml`.
+If you pin exact subjects, keep the list current. The console doesn't display agent IDs, so your own logs are where you learn them. Log the verified subject of each rejected request. Before you add a new agent's full subject to your rule, check that it starts with your **Subject prefix**, `wimse://identity.anthropic.com/org/<your organization ID>/agent/`. Don't add a subject that fails this check, and remove any listed subject that fails it.
+
+For a gateway, also add the **Control subject** with no access. Update the rule whenever a channel is deleted and recreated. If keeping the list current isn't practical, accept every subject that starts with your **Subject prefix** instead, which is the minimum form of the subject check. In the sample gateway, that is an `organization_principals` entry in `config.yaml`.
 
 ### AWS refuses AssumeRoleWithWebIdentity
 
@@ -7367,7 +7450,7 @@ STS refused to issue credentials for Claude's token. The trust relationship betw
 | CloudTrail error | What to confirm |
 | :- | :- |
 | `InvalidIdentityToken` | The IAM OIDC identity provider's URL is exactly `https://identity.anthropic.com/agents`, with the `/agents` path (AWS displays it without `https://`), and its audience list includes `sts.amazonaws.com`. |
-| `AccessDenied` | The trust policy's condition keys start with `identity.anthropic.com/agents:`; the `aud` condition is `StringEquals` on `sts.amazonaws.com`; the `sub` condition matches the token's subject, either `StringEquals` on this agent's full subject or `StringLike` on `wimse://identity.anthropic.com/org/<your organization ID>/agent/*`. `AccessDenied` also appears when the role was deleted or renamed. |
+| `AccessDenied` | The trust policy's condition keys start with `identity.anthropic.com/agents:`; the `aud` condition is `StringEquals` on `sts.amazonaws.com`; the `sub` condition matches the token's subject, either `StringEquals` on this agent's full subject or `StringLike` on `wimse://identity.anthropic.com/org/<your organization ID>/agent/*`. Before you add a full subject to the condition, check that it starts with your **Subject prefix**. `AccessDenied` also appears when the role was deleted or renamed. |
 | Any other code | AWS's STS documentation describes it. If the two rows above check out, the token itself is fine. |
 
 AWS credentials are reused for up to an hour for the same agent, so several threads' requests can appear under one CloudTrail session, and a trust policy change takes effect only when those credentials expire or AWS answers a request with 403.
@@ -7388,7 +7471,7 @@ Google records the reason in your Cloud Audit Logs. The Security Token Service A
 
 | Check | What to confirm |
 | :- | :- |
-| Attribute condition | The provider's attribute condition accepts this token. A condition that lists full subjects must include this agent's subject. A condition on your **Subject prefix**, `assertion.sub.startsWith("wimse://identity.anthropic.com/org/<your organization ID>/agent/")`, accepts every agent in your organization, as does `attribute.org == "<your organization ID>"` if you mapped `attribute.org` from `assertion.tenant`. Comparing the subject to the prefix with `==`, as in `assertion.sub == "wimse://identity.anthropic.com/org/<your organization ID>/agent/"`, never matches, because every subject continues past the prefix with an agent's ID. Use `startsWith` on the prefix, or `==` on a full subject. |
+| Attribute condition | The provider's attribute condition accepts this token. A condition that lists full subjects must include this agent's subject. Before you add a full subject to the condition, check that it starts with your **Subject prefix**. A condition on your **Subject prefix**, `assertion.sub.startsWith("wimse://identity.anthropic.com/org/<your organization ID>/agent/")`, accepts every agent in your organization, as does `attribute.org == "<your organization ID>"` if you mapped `attribute.org` from `assertion.tenant`. Comparing the subject to the prefix with `==`, as in `assertion.sub == "wimse://identity.anthropic.com/org/<your organization ID>/agent/"`, never matches, because every subject continues past the prefix with an agent's ID. Use `startsWith` on the prefix, or `==` on a full subject. |
 | Issuer, attribute mapping, and audience | The provider's issuer is `https://identity.anthropic.com/agents`, its attribute mapping sets `google.subject` to `assertion.sub` (and `attribute.org` to `assertion.tenant` if your condition or grants use it), and the **Workload identity provider** you entered in the console is the provider's full resource name, which is the token's audience. |
 | Service account grant | If you named a service account, the federated identity holds a role on it that allows `iam.serviceAccounts.getAccessToken`, such as `roles/iam.workloadIdentityUser`. |
 
@@ -15040,6 +15123,7 @@ This example shows the decoded payload of a Claude-issued assertion:
   "email": "alex@example.com",
   "aud": ["https://auth.example.com"],
   "client_id": "your-registered-client-id",
+  "resource": "https://mcp.example.com",
   "scope": "read write",
   "aud_tenant": "your-tenant-id",
   "iat": 1790000000,
@@ -15048,10 +15132,11 @@ This example shows the decoded payload of a Claude-issued assertion:
 }
 ```
 
-An identity provider can leave out `email` and set a different lifetime. Either kind of assertion can leave out `scope` and `aud_tenant`. These claims need extra handling:
+An identity provider can leave out `email` and `resource`, and set a different lifetime. Either kind of assertion can leave out `scope` and `aud_tenant`. These claims need extra handling:
 
 * **`aud_tenant`**: your ID for the customer's workspace, for when `iss` alone doesn't identify one. Administrators enter it in Claude for Claude-issued assertions, and otherwise in their identity provider if it has the field. Claude doesn't check the value, so use it only to choose the workspace.
 * **`client_id`**: for identity provider-issued assertions, the customer's identity provider sets this claim, and it must match the client ID that Claude presents to you. Name that client ID in your [setup documentation](#provide-setup-documentation). Adding or removing `private_key_jwt` can change that client ID and stop these sign-ins until administrators update it, so tell them first.
+* **`resource`**: the MCP server the access token is for. In Claude-issued assertions, it's the `resource` from that server's Protected Resource Metadata. If Claude can't fetch that metadata, or the value has a query or names another server, Claude sends the origin of the server's URL. An origin that you don't publish fails the **Resource** check. An identity provider can send an array or a value that the administrator entered. Name your `resource` in your [setup documentation](#provide-setup-documentation), and tell administrators before you start checking the claim.
 * **`auth_time`, `amr`, and `acr`**: optional in Claude-issued assertions. `auth_time` is when the identity provider authenticated the user, or otherwise when they signed in to Claude. Claude passes on `amr` and `acr` unchanged from the identity provider, and a missing `amr` doesn't mean the user skipped multi-factor authentication.
 
 ### Validate the identity assertion
@@ -15062,7 +15147,7 @@ An identity provider can leave out `email` and set a different lifetime. Either 
 
 First, find the one workspace the assertion is for. If you use tenant IDs and the assertion carries `aud_tenant`, take the workspace it names. Otherwise, take the workspace that registered `iss`, and reject the assertion if no workspace or more than one did.
 
-Then run these checks in order on every token request. Reject a failed **Resource** check with `invalid_target` and any other failure with `invalid_grant`:
+Then run these checks in order on every token request. Reject a failed `resource` parameter with `invalid_target` and any other failure with `invalid_grant`:
 
 1. **Issuer**: `iss` is an exact string match for a trusted issuer of that workspace. **Match the entire issuer URL, including its path, not just the host.** Claude issuer URLs differ only in the path, so a prefix or host match admits other customers' users. Check this before you fetch any keys.
 2. **Keys**: fetch `<iss>/.well-known/openid-configuration`, confirm that its `issuer` equals `iss`, and fetch the key set from its `jwks_uri`. A Claude issuer's document isn't a full OpenID Connect configuration, so read `issuer` and `jwks_uri` from it yourself. Ignore any key or key URL in the assertion's header, and don't pin a key. Cache keys as the response headers allow, and fetch them again when you see an unknown `kid`.
@@ -15073,7 +15158,7 @@ Then run these checks in order on every token request. Reject a failed **Resourc
 7. **Subject**: a `sub` claim is present.
 8. **Time**: `exp` hasn't passed and `iat` isn't in the future. Allow at most 60 seconds of clock skew.
 9. **Replay**: accept each `jti` from an issuer once, and remember it until `exp` plus your clock skew. Reject the request if `jti` is missing or you can't check it.
-10. **Resource**: if the request has a `resource` parameter ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)), the whole value matches the `resource` that one of your MCP servers publishes, staging included, ignoring a trailing slash, host letter case, and a default port. Issue the token for that server only. A request without `resource` passes this check.
+10. **Resource**: each value in the `resource` claim fully matches the `resource` that one of your MCP servers publishes, staging included. The request's `resource` parameter ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)) fully matches a server the claim names, or any of your servers if there's no claim. Ignore a trailing slash, host letter case, and a default port. Issue the token only for the parameter's server, or for a server the claim names if there's no parameter. A request with neither passes this check.
 
 ### Find the user
 
@@ -15219,7 +15304,7 @@ Check that an assertion from a registered issuer signs the right user in, both w
 * An `aud_tenant` that names a workspace that hasn't registered the `iss`
 * An assertion presented a second time
 * An `aud` that isn't your authorization server's issuer
-* A `resource` that isn't one of your servers
+* A `resource` claim or parameter that isn't one of your servers, even when the other one is
 * A Claude-issued assertion for an address your service hasn't verified, on a domain the workspace hasn't verified
 
 For express admin setup, check that an administrator gets a passing connection test with each kind of issuer, and that every redirect back to Claude carries `iss` as your metadata advertises. Check that a run with a different issuer replaces the current ones. Then check that your server refuses:
@@ -22990,7 +23075,25 @@ Release notes for Claude Desktop
 
 2026-12-08
 
-From the next release, people can also turn on the experimental [Code Mode](https://code.claude.com/docs/en/code-mode) where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) before your computers update.
+From the first release after 18.57950, people can also turn on the experimental [Code Mode](https://code.claude.com/docs/en/code-mode) where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) before your computers update.
+
+**v18.57950.2**
+
+2026-12-09
+
+Bundled Claude Code version: 2.1.341.
+
+For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.341. The SSH helper is unchanged. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Otherwise, sessions there might not start.
+* Changed Accept edits mode to ask before running `mv`, unless an allow rule such as `Bash(mv *)` approves it.
+* Changed Bash commands on Windows to keep double backslashes as written. Check saved commands and skills that doubled them.
+
+**3P**
+
+* Changed sandboxed commands in the Code tab: where Claude Code's own settings turn on the sandbox, these commands can no longer read saved SSH and cloud logins. To keep access, set `sandbox.credentials.preset` to `"none"` and `parentSettingsBehavior` to `"merge"` in Claude Code's managed settings.
 
 **v18.57950.1**
 
@@ -29688,7 +29791,7 @@ A **connector** is a link between Claude and an external service. The service, y
 
 <video aria-label="Video walkthrough: Connectors and plugins" />
 
-Video: Connectors and plugins (2 min 8 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors and plugins (1 min 45 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](/docs/government/video-walkthroughs#connectors-and-plugins)
 
@@ -30419,13 +30522,13 @@ Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated
 
 <video aria-label="Video walkthrough: Bringing your chats and projects over from Claude for Government Web" />
 
-Video: Bringing your chats and projects over from Claude for Government Web (2 min 9 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Bringing your chats and projects over from Claude for Government Web (1 min 56 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. You need an account on the web app, and it must use the same work email as your account in Claude Desktop.
+> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. Your work email in Claude Desktop must be the one you used on the web app.
 >
-> In Claude Desktop, open Settings from the account menu at the bottom of the sidebar, then Import and export, and select Import. Run it when you are ready.
+> In Claude Desktop, open Settings, then Import and export, and select Import.
 >
 > Select Sign in to Claude for Government Web, then Sign in. Claude shows a one-time code and opens a tab in your browser.
 >
@@ -30437,11 +30540,11 @@ Video: Bringing your chats and projects over from Claude for Government Web (2 m
 >
 > Your conversations appear in the sidebar, and your projects under Projects. Projects other people shared with you do not come over.
 >
-> Imported chats open in Chat. The first time you continue one, Claude asks whether to resume the imported session. Select Trust and resume to continue the conversation.
+> To continue an imported conversation, send a message. The first time in each one, Claude asks you to confirm. Select Trust and resume.
 >
-> A project that had instructions shows a notice. Claude won't follow imported instructions until you accept them: select Review instructions, check them, and save, or choose Use as is.
+> A project that had instructions shows a notice, and Claude won't follow them until you accept them. Select Review instructions to edit and save them, or select Use as is.
 >
-> The import only copies. You can run it again, and chats already imported are skipped. If the Import and export page says import isn't enabled, update Claude Desktop. If it still says so, ask your administrator.
+> The import only copies. If the import fails, try it again. If it keeps failing or something is missing, ask your administrator.
 
 You start the import yourself from **Settings**, whenever you are ready. If Claude Desktop's home screen shows a **Pick up where you left off in Claude for Government Web** banner, its **Start import** button takes you to the **Import & export** page in **Settings**. If you click **Skip for now** or close the banner, it can come back a few days later, until you run the import or have skipped it a few times. Claude Desktop versions earlier than 2.16120.0 hide the banner permanently after one skip.
 
@@ -30648,7 +30751,7 @@ A plugin is a package that adds capabilities to Claude in a single step, such as
 
 <video aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
-Video: Connectors, plugins, and skills from your agency (1 min 32 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors, plugins, and skills from your agency (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](/docs/government/desktop/video-walkthroughs#connectors-plugins-and-skills-from-your-agency)
 
@@ -30754,13 +30857,13 @@ Copying your conversations and projects from Claude for Government Web into Clau
 
 <video aria-label="Video walkthrough: Bringing your chats and projects over from Claude for Government Web" />
 
-Video: Bringing your chats and projects over from Claude for Government Web (2 min 9 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Bringing your chats and projects over from Claude for Government Web (1 min 56 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. You need an account on the web app, and it must use the same work email as your account in Claude Desktop.
+> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. Your work email in Claude Desktop must be the one you used on the web app.
 >
-> In Claude Desktop, open Settings from the account menu at the bottom of the sidebar, then Import and export, and select Import. Run it when you are ready.
+> In Claude Desktop, open Settings, then Import and export, and select Import.
 >
 > Select Sign in to Claude for Government Web, then Sign in. Claude shows a one-time code and opens a tab in your browser.
 >
@@ -30772,11 +30875,11 @@ Video: Bringing your chats and projects over from Claude for Government Web (2 m
 >
 > Your conversations appear in the sidebar, and your projects under Projects. Projects other people shared with you do not come over.
 >
-> Imported chats open in Chat. The first time you continue one, Claude asks whether to resume the imported session. Select Trust and resume to continue the conversation.
+> To continue an imported conversation, send a message. The first time in each one, Claude asks you to confirm. Select Trust and resume.
 >
-> A project that had instructions shows a notice. Claude won't follow imported instructions until you accept them: select Review instructions, check them, and save, or choose Use as is.
+> A project that had instructions shows a notice, and Claude won't follow them until you accept them. Select Review instructions to edit and save them, or select Use as is.
 >
-> The import only copies. You can run it again, and chats already imported are skipped. If the Import and export page says import isn't enabled, update Claude Desktop. If it still says so, ask your administrator.
+> The import only copies. If the import fails, try it again. If it keeps failing or something is missing, ask your administrator.
 
 ### Chat, Cowork, and Code
 
@@ -30816,15 +30919,15 @@ Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice,
 
 ### Connectors, plugins, and skills from your agency
 
-Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Customize** in the sidebar. Read more: [Plugins in Claude Desktop](/docs/government/desktop/plugins) and [Skills in Claude Desktop](/docs/government/desktop/skills).
+Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Plugins** in the sidebar. Read more: [Plugins in Claude Desktop](/docs/government/desktop/plugins) and [Skills in Claude Desktop](/docs/government/desktop/skills).
 
 <video aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
-Video: Connectors, plugins, and skills from your agency (1 min 32 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors, plugins, and skills from your agency (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Open Customize in the sidebar for your skills, connectors, and plugins. A connector lets Claude reach another service.
+> Open Plugins in the sidebar for your plugins, connectors, and skills. Earlier versions call it Customize. A connector lets Claude reach another service.
 >
 > If your organization has set up Microsoft 365, select Connect and sign in with your Microsoft work account. Claude can then search your mail, calendar, and files, and can read your chats in Teams, reaching only what you can already open.
 >
@@ -32830,27 +32933,27 @@ Setting up the Microsoft 365 connector, adding a connector of your own with a to
 
 <video aria-label="Video walkthrough: Connectors and plugins" />
 
-Video: Connectors and plugins (2 min 8 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors and plugins (1 min 45 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
 > A connector lets Claude reach another service, such as Microsoft 365 or a system of your own. A plugin packages skills and commands for Claude Desktop.
 >
-> Microsoft 365 setup starts in Microsoft Entra. An Entra administrator registers an application, approves its Microsoft Graph permissions, and sends you two values, the tenant ID and the client ID.
+> Microsoft 365 setup starts in Microsoft Entra. An Entra administrator registers an application, approves its permissions, and sends you the tenant ID and the client ID.
 >
-> On Config, under Integrations, expand Microsoft 365. Paste the Tenant ID and the Client ID, keep Azure cloud on Commercial unless your Microsoft tenant is in GCC High or DoD. Check that Access matches what Entra approved, and save.
+> On Config, under Integrations, expand Microsoft 365 and paste the two IDs. Keep Azure cloud on Commercial unless your Microsoft tenant is in GCC High or DoD. Check that Access matches what Entra approved, and save.
 >
 > Members then connect Microsoft 365 in Claude Desktop with their own work account, and Claude reaches only what each member can already open.
 >
-> For a system of your own, open Add connector on the Connectors card. Name it, enter the server's address, and choose how Claude authenticates, for example a shared secret or member sign-in. Select Next.
+> For a system of your own, select Add connector on the Connectors card. Name it, enter the server's address, and choose how Claude authenticates.
 >
 > Discover tools asks the server which tools it offers. If the server cannot be reached from your browser, add tool names by hand on the next step.
 >
 > Under Apply to, choose the products that receive it, here Claude Desktop only. Under Tool policy, switch off any tool you do not want, then save the connector. Members are still asked before Claude uses an allowed tool.
 >
-> On the Plugins card, select Add plugins and drop a zip file. The preview shows its name and version. Choose Auto-install for everyone, or Members choose, then add it.
+> On the Plugins card, select Add plugins and drop the plugin's file. Check the preview, choose how members get the plugin, and add it.
 >
-> You do not need to push anything. Claude Desktop picks up the connector and the plugin when it next checks for changes. Members find plugins under Customize, Plugins.
+> You do not need to push anything. Claude Desktop picks up the connector and the plugin when it next checks for changes.
 
 ### Pilot Claude Desktop on one machine
 
@@ -33885,11 +33988,12 @@ review to the paths that carry content off the endpoint.
 | Memory figures on a usage event | The event sent when the browser cannot copy a conversation into storage carries the device's RAM as the browser rounds it, such as 8 GB, and the most memory the browser lets the add-in's scripts use, in 1 GB bands from under 1 GB to 4 GB or more. Only browsers built on Chromium report these two figures, including the WebView2 runtime that Office on Windows uses. In other browsers, including the one Office uses on Mac, the event gives them as unknown |
 | Error reports sent to Sentry, with a Claude account sign-in | The user's account ID, the type of error, where in the add-in's code it happened, the name of the tool that failed, and other details about what failed, such as IDs and counts. A report also lists the hosts the add-in contacted, which can include a connector's host, and the add-in pages visited before the error. It also carries the browser's user agent string whole, which names the operating system and usually the browser and its version. Before sending a report, the add-in removes the error text, a failed tool's input, and the names of files, skills, and connectors from the fields known to carry them. The filter matches field names, so it does not remove such text from a field it does not name. Until November 2026, error reports also included the text of the error and those names, which could include conversation and document content |
 | Error reports sent to Sentry, in third-party platform deployments | Once the add-in has loaded the user's sign-in, each report holds only the type of error, where in the code it happened, the add-in's version, the Office app with its platform and version, the sign-in type, and the name of the built-in tool that failed. Reports sent before that point, such as those from the sign-in page, also include other details about what failed, the hosts the add-in contacted, the add-in pages visited, and the browser's user agent string |
-| Diagnostic traces, logs, and metrics sent to Anthropic | Counts, durations, error types, the Office API call that failed, the model, request IDs, the names of built-in tools, the Office app and its platform, and a session ID. Metrics also say whether the open file is the sample file that opens when the add-in is installed and whether it is read-only. For that sample file in Word on Windows or Mac, they also give the view that Word shows it in, whether its address has changed since the add-in opened and, if so, whether the new address still looks like the sample file's, and the newest set of Word desktop APIs that this version of Word supports. In Word, they also give the file's Track Changes setting and the kind of list edit Claude attempted: a new bulleted list, a new numbered list, or an item added to a list. For a new list, they also say whether Word accepted the list's style and whether the new paragraphs came out as one list, each from a fixed set of values. In Outlook, when the user presses the button that opens or inserts an email draft that Claude wrote, and the draft isn't already saved in the mailbox, they also give the size of the draft's HTML as one of five ranges, whether it has a table, and whether the add-in changed how its lines are written to fit Outlook's size limit. Traces also carry the Office version and, with a Claude account sign-in, the organization ID. Before sending traces and logs, the add-in removes every field that is not on an allowlist, so they exclude conversation text, document contents, file names, and the names of your connectors and their tools. Before sending metrics, the add-in removes a list of fields that includes file names and connector names |
+| Diagnostic traces, logs, and metrics sent to Anthropic | Counts, durations, error types, the Office API call that failed, the model, request IDs, the names of built-in tools, the Office app and its platform, and a session ID. Metrics also say whether the open file is the sample file that opens when the add-in is installed and whether it is read-only. For that sample file in Word on Windows or Mac, they also give the view that Word shows it in, whether its address has changed since the add-in opened and, if so, whether the new address still looks like the sample file's, and the newest set of Word desktop APIs that this version of Word supports. In Word, they also give the file's Track Changes setting and the kind of list edit Claude attempted: a new bulleted list, a new numbered list, or an item added to a list. For a new list, they also say whether Word accepted the list's style and whether the new paragraphs came out as one list, each from a fixed set of values. In Outlook, when the user presses the button that opens or inserts an email draft that Claude wrote, and the draft isn't already saved in the mailbox, they also give the size of the draft's HTML as one of five ranges, whether it has a table, whether it has a bulleted or numbered list, and whether the add-in changed how its lines are written to fit Outlook's size limit. Traces also carry the Office version and, with a Claude account sign-in, the organization ID. Before sending traces and logs, the add-in removes every field that is not on an allowlist, so they exclude conversation text, document contents, file names, and the names of your connectors and their tools. Before sending metrics, the add-in removes a list of fields that includes file names and connector names |
 | Telemetry sent to a custom OpenTelemetry collector you configure | A collector set in the claude.ai admin console, in the manifest, in Entra ID claims, or by your bootstrap endpoint receives prompt content and tool inputs and outputs, as [What the collector receives](/docs/office-agents/opentelemetry#what-the-collector-receives) describes. That path skips the allowlist filter by design. A collector named in an administrator-managed settings document, such as the one the Enterprise Admin Console delivers, receives only the kinds of content that document selects, and no conversation or tool content if it selects none. While the add-in has a custom collector's settings loaded, traces and logs go only to that collector, and metrics still go to Anthropic. Until a collector set in the claude.ai admin console has loaded, and after a read of it fails until a later read succeeds, traces and logs go to Anthropic through the allowlist filter, as [Claude Enterprise organizations](/docs/office-agents/opentelemetry#claude-enterprise-organizations) describes. Once the add-in has loaded a collector address that it refuses, as [Address format](/docs/office-agents/opentelemetry#address-format) describes, it sends no traces or logs, to that collector or to Anthropic. Metrics are not affected. See [Audit and observability](/docs/office-agents/enterprise-readiness#audit-and-observability) |
 | Office's language on a metric | Sent to Anthropic with the add-in's other metrics. In Word, the metric that counts Claude's edits says, for an edit to a list, which language Office's menus are in: a two-letter code with no region for the languages the add-in lists, and otherwise only `other` or `unknown`. No other metric carries it, and neither do usage events or the traces and logs sent to Anthropic. The metric value that says what Word's error message matches can show that Word's messages are in English |
 | What Word's error message matches, on a metric | Sent to Anthropic with the add-in's other metrics. When Word refuses an edit that Claude makes with its text or list editing tools, or a suggestion from Claude, the metric that counts it says, from a fixed set of values, which sentence or error code on a fixed list Word's error message matches. Word translates its messages, so a matched sentence also shows that they're in English. For any other message, it says only that the message isn't on the list, or that it's an error code that isn't on the list. The metric doesn't include the message itself. Edits that Claude makes by running a script aren't counted this way. No other metric includes this, and neither do usage events or the traces and logs sent to Anthropic |
-| How a draft goes into an open email, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Insert on an email draft that Claude wrote, the metric that counts the press says, from fixed sets of values, whether the email being written is HTML or plain text, or that Outlook didn't say, and which Office call put the draft's text in or was refused. No other metric includes these, and neither do usage events or traces |
+| How a draft goes into an open email, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Insert on an email draft that Claude wrote, the metric that counts the press says, from fixed sets of values, whether the email being written is HTML or plain text, or that Outlook didn't say, and which Office call put the draft's text in or was refused. It also says, in broad ranges, how long before the press Outlook last reported that another item was open, or that it hasn't since the add-in loaded, and, in classic Outlook for Windows, which range of builds Office's build number falls in. Usage events and traces don't include these labels. They do include Office's version |
+| Whether a saved draft that didn't open still exists, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Open on a draft that Claude saved in the mailbox and Outlook refuses to open it, the add-in asks Microsoft Graph whether the draft still exists. If Graph doesn't say that the draft is gone, the metric that counts the press says whether Graph said that it still exists or the add-in couldn't find out. Usage events and traces don't include this label. If Graph says that the draft is gone, the metric and usage events say so |
 | Details of Claude's scripts and failed tool calls, on diagnostic traces | For Office.js scripts that Claude asks to run in the Excel add-in's chat, including some that the user then declines, whether the script's text contains `.charts`. For a failed tool call in any add-in, where the error reports them, the Office API's error code, from a fixed list or `other`, and whether the error came from a chart object. These fields hold only those fixed values, never the script or the error's text. They go wherever the add-in sends its other traces. A collector named in an administrator-managed settings document also gets them on log records, even with traces off. The `agent.tool_execution` table in [Configure a custom OpenTelemetry collector](/docs/office-agents/opentelemetry) lists them |
 | The pane's height on a metric | The add-in sends these values to Anthropic with its other metrics. The metric that counts permission prompts shown in the conversation says how tall the add-in's pane and the conversation in it are, each as one of a few ranges of pixels, and how much of the prompt's heading and buttons is in view. It also says how the prompt's buttons are laid out and whether the prompt is of a more sensitive kind: one that shows a tool's input, carries a security warning, or lists a destructive or security-flagged operation or a search of the mailbox. The metric that counts answered prompts says whether the answer came from a mouse, finger, or pen, from a key pressed on one of the prompt's buttons, or from a key pressed elsewhere in the pane. These are fixed values, never the prompt's text. No other metric carries the heights or how a prompt was answered, and neither do usage events |
 | Browser, memory, and storage details on metrics | Sent to Anthropic with the add-in's other metrics. Metrics for a database that is created, opens slowly, opens without its tables, or refuses to open, for a page that stops using one until the page reloads, and for a failed operation on saved chat history, carry the browser's family. For a database that refuses to open, and for a page that stops using one, they also carry the browser's major version. The metric for a conversation that the browser could not copy into storage carries the device's RAM as the browser rounds it, and the memory limit for the add-in's scripts in 1 GB bands. When the browser refuses to save a chat for lack of room, a metric carries how much the add-in has stored in the browser, in broad ranges, not exact figures. No metric carries the storage byte counts |
@@ -43530,13 +43634,14 @@ Ensure that:
 * You're an Owner or Primary Owner of the organization
 * You saved the **Connection** page under **Organization settings > Desktop 3P**
 * Your developers are members of your organization, like your Claude Desktop users
-* Your developers have Claude Code 2.1.336 or later, and the same version of the VS Code extension. Earlier versions ignore the console or follow only part of it.
+* Your developers have Claude Code 2.1.336 or later, and the same version of the VS Code extension. Earlier versions ignore the console or follow only part of it. If you use [in-app Google sign-in](/docs/third-party/claude-desktop/vertex#in-app-google-sign-in), your developers need 2.1.340 or later.
 * Developers on Claude Code's [`stable` release channel](https://code.claude.com/docs/en/setup#configure-release-channel) switch to `latest`, unless `stable` has reached that version. `stable` is about a week behind `latest`. Homebrew's `claude-code` cask and the apt, dnf, and apk install commands in Claude Code's docs use `stable`.
-* Your developers have access to your provider. The sign-in tells Claude Code where to send requests, but it doesn't give the developer access. With a gateway, or an [Amazon Bedrock proxy that uses **Identity provider sign-in (OIDC)**](/docs/third-party/claude-desktop/bedrock#sign-in-with-your-identity-provider), each developer must be able to sign in to the gateway or proxy. With any other cloud provider connection, each developer needs cloud credentials.
+* Your developers have access to your provider. The sign-in tells Claude Code where to send requests, but it doesn't give the developer access. With a gateway, or an [Amazon Bedrock proxy that uses **Identity provider sign-in (OIDC)**](/docs/third-party/claude-desktop/bedrock#sign-in-with-your-identity-provider), each developer must be able to sign in to the gateway or proxy. With Google Cloud's Agent Platform and [in-app Google sign-in](/docs/third-party/claude-desktop/vertex#in-app-google-sign-in), each developer signs in with a Google account that has access to your project. On versions before 2.1.340, each developer needs their own Google Cloud credentials instead. With any other cloud provider connection, each developer needs cloud credentials.
 * If you use a **Helper script** on the **Connection** page or an **OTLP headers helper script** on the **Telemetry & updates** page, you [installed it for Claude Code in the terminal](/docs/third-party/claude-desktop/credential-helper#install-the-helper-for-claude-code-in-the-terminal). A script that works in Claude Desktop can fail in the terminal.
 * The developer's terminal can reach `api.anthropic.com`, `platform.claude.com`, and your OpenTelemetry collector, if you set one
 * If you use Amazon Bedrock in AWS GovCloud with no **Bedrock base URL**, the developer's terminal can reach the FIPS endpoints, `bedrock-runtime-fips.<region>.amazonaws.com` and `bedrock-fips.<region>.amazonaws.com`. Claude Desktop uses the same endpoints. Versions before 2.1.336 use `bedrock-runtime.<region>.amazonaws.com` and `bedrock.<region>.amazonaws.com`, so allow both sets of hosts while developers update.
 * The developer's browser can reach `claude.com`, `claude.ai`, `assets-proxy.anthropic.com`, `platform.claude.com`, `hcaptcha.com`, `*.hcaptcha.com`, `challenges.cloudflare.com`, and, if your organization uses single sign-on, `api.workos.com` and `sso.claude.com`. The `claude.ai` sign-in and approval pages load their scripts from `assets-proxy.anthropic.com`. Cloudflare can check the browser before a `claude.ai` page loads, and the check loads from `challenges.cloudflare.com`.
+* If you use in-app Google sign-in, the developer's terminal can reach `oauth2.googleapis.com`, and the developer's browser can reach `accounts.google.com`
 
 Then follow these steps in order:
 
@@ -43561,6 +43666,7 @@ These fields can change what developers can do, or what you collect from them:
 * **Allowed plugin MCP servers**, on the **Connectors** page: if you filled this in, Claude Code ignores the MCP servers that developers or their projects set up themselves
 * **Block nonessential telemetry**, on the **Telemetry & updates** page: if this is on, Claude Code turns off its automatic updates
 * **Model list**, on the **Connection** page: developers can pick only the models on your list
+* **Credential kind**, on the **Connection** page: if your provider is **Vertex AI** and this field is **Interactive sign-in**, Claude Code 2.1.340 and later signs developers in with Google, like Claude Desktop's [in-app Google sign-in](/docs/third-party/claude-desktop/vertex#in-app-google-sign-in). Earlier versions use the developer's own Google Cloud credentials. Claude Code refuses each prompt until the developer signs in with `/login`. The developer's own Google Cloud credentials, such as a `gcloud` login or a key file, no longer sign model requests. While this field is **Interactive sign-in**, no other console setting lets those credentials sign model requests. Tell developers before they update. See [What developers see at sign-in](#what-developers-see-at-sign-in). For a computer that must keep its own credentials, such as a CI runner, set the credential in managed settings that also name your organization. Without your organization's ID, the computer ignores your console completely. See [Keep managed settings beside the console](#keep-managed-settings-beside-the-console) and [A Google Cloud credential beside in-app Google sign-in](/docs/third-party/claude-desktop/admin-console-claude-code-reference#managed-settings-that-conflict-with-the-console).
 * **Bedrock base URL**, or the same field for another cloud provider, on the **Connection** page: if you filled this in, Claude Code sends model requests to that address. See [Check the base URL of a cloud provider](#check-the-base-url-of-a-cloud-provider).
 
 For the full list of fields that Claude Code follows, see [Console settings that Claude Code follows](/docs/third-party/claude-desktop/admin-console-claude-code-reference#console-settings-that-claude-code-follows).
@@ -43688,7 +43794,7 @@ Check your managed settings for these before you remove them.
 Developers set these themselves from now on:
 
 * **Proxy and certificate variables**: ask developers to set `HTTPS_PROXY` or `NODE_EXTRA_CA_CERTS` in their shell or in their own settings file
-* **Cloud credentials in `env`**: each developer needs their own, unless they sign in to an Amazon Bedrock proxy through your identity provider. The **Connection** page can name an AWS profile, a credentials file, or a helper script, but these must already be on the computer.
+* **Cloud credentials in `env`**: each developer needs their own, unless they sign in to an Amazon Bedrock proxy through your identity provider, or to Google Cloud with in-app Google sign-in. The **Connection** page can name an AWS profile, a credentials file, or a helper script, but these must already be on the computer.
 * **Added directories, `claudeMdExcludes`, and `autoMemoryEnabled`**: the developer's own settings decide these, even if you keep managed settings
 
 These need managed settings on the computer. If you can't do without one, [keep managed settings beside the console](#keep-managed-settings-beside-the-console):
@@ -43725,7 +43831,7 @@ Remove the `managed-settings.json` file and any drop-in files, the MDM profile, 
 Send each developer a message with these items.
 
 * The name of the organization to select in the browser
-* How to get credentials for your provider, or how to sign in to your gateway or Amazon Bedrock proxy
+* How to get credentials for your provider, or how to sign in to your gateway, Amazon Bedrock proxy, or Google Cloud
 * How to set a proxy or a certificate, if your managed settings used to set one
 * What your OpenTelemetry collector gets from their sessions, if you set one
 * What your administrators can see when Claude Code downloads your settings, if [usage analytics](/docs/third-party/claude-desktop/admin-console#claude-code-settings-downloads) is on
@@ -43736,13 +43842,13 @@ You can start from this text:
 ```text wrap theme={null}
 We now manage Claude Code from our admin console. Please sign in on each computer you use.
 
-1. Install or update the claude command to 2.1.336 or later. If the update stops at an earlier version, switch to the latest release channel (https://code.claude.com/docs/en/setup#configure-release-channel). If you use the VS Code extension, update it too.
+1. Install or update the claude command to 2.1.336 or later. <If we use in-app Google sign-in:> You need 2.1.340 or later. If the update stops at an earlier version, switch to the latest release channel (https://code.claude.com/docs/en/setup#configure-release-channel). If you use the VS Code extension, update it too.
 2. <How to get credentials for our provider. How to set our proxy or certificate, if you need one.>
 3. In your terminal, run: claude auth login
 4. The browser may ask you to sign in with your email. Select <organization name> and click Authorize. If the browser shows a code, paste it into the terminal.
 5. Check that the terminal prints "Signed in to the organization". If it also says that the settings won't apply on this computer, send us that message. If it prints "Login successful." instead, you picked another account, so run the command again.
 6. Close any open Claude Code sessions. Then run: claude <If we use a gateway or set a base URL:> Claude Code asks you to approve our address. Select: Yes, I trust these settings
-7. <If our gateway or Amazon Bedrock proxy has its own sign-in:> In Claude Code, run /login and follow the steps. <If that sign-in goes through our identity provider:> If you use VS Code, run this in a terminal instead: claude auth login --organization-gateway
+7. <If our gateway or Amazon Bedrock proxy has its own sign-in, or we use in-app Google sign-in:> In Claude Code, run /login and follow the steps. <If that sign-in goes through our identity provider or Google:> If you use VS Code, run this in a terminal instead: claude auth login --organization-gateway
 
 While you're signed in, every Claude Code session on this computer uses our provider and settings, in any project, in the terminal and in VS Code. Remote Control, cloud sessions, voice mode, and connectors from your claude.ai account aren't available.
 
@@ -43750,7 +43856,7 @@ While you're signed in, every Claude Code session on this computer uses our prov
 
 <If usage analytics is on:> Claude Code downloads our settings when you sign in, at each start, and every hour while a session is open. Anthropic records these downloads. A record includes your Claude account ID, the time, and your Claude Code version. Our administrators can see these records next to your name and email.
 
-The sign-in lasts up to about a month. When Claude Code says that your organization sign-in has ended, run claude auth login again.
+The sign-in lasts up to about a month. When Claude Code says that your organization sign-in has ended, run claude auth login again. <If step 7 applies to us:> Then do step 7 again.
 ```
 
 ### What developers see at sign-in
@@ -43761,6 +43867,8 @@ Developers may also see these, or ask you about them:
 * **Select login method**: the developer selects **Your organization** if it's listed, and otherwise **Claude account with subscription**. Then they select your organization in the browser again.
 * **`Could not load AWS credentials`, or the same for Google Cloud or Azure**: the developer has no working credentials for your cloud provider
 * **A gateway or Amazon Bedrock proxy that has its own sign-in**: the developer signs in a second time, with `/login` in Claude Code. Until they do, Claude Code refuses each prompt and tells them what to do. If the sign-in goes through your identity provider, developers who use VS Code run `claude auth login --organization-gateway` in a terminal instead. With an Amazon Bedrock proxy, developers who use VS Code then start the conversation again.
+* **`You are not signed in to Google Cloud`**: with in-app Google sign-in, the developer signs in a second time, with `/login` in Claude Code. `/login` opens Google's sign-in page in the browser. Until they sign in, Claude Code refuses each prompt with this message, also in `claude -p`. If the message is `Your sign-in to Google Cloud has ended`, the step is the same. Developers who use VS Code run `claude auth login --organization-gateway` in a terminal instead. Commands, hooks, and MCP servers don't use this sign-in. They use the developer's own Google Cloud credentials, if there are any.
+* **`one of these is missing, too long, or can't be used: clientId, clientSecret, scopes`**: on the **Connection** page, fill in **Vertex OAuth client ID** and **Vertex OAuth client secret**, and check **Vertex OAuth scopes**. Claude Code accepts a client ID of up to 128 characters and scopes of up to 512 characters. Until you correct the fields, Claude Code refuses each prompt.
 * **The VS Code panel stays on its sign-in screen, with a gateway**: the developer updates the VS Code extension to 2.1.336 or later
 * **How to get their own account back**: the developer runs `claude auth login` and selects their own account. To sign out of everything, they run `claude auth logout`. Developers who use VS Code run these commands in a terminal.
 
@@ -43773,6 +43881,7 @@ Ask one developer to start `claude` and run `/status` in Claude Code. Check thes
 * **Bedrock base URL**, or the same row for another cloud provider, if you set a base URL: the row shows your address
 * **Anthropic base URL**, if you use a gateway: the row shows your gateway's address, and no row says that your connection `isn't used`
 * **Gateway sign-in**, if developers sign in through your identity provider: the row shows the developer's sign-in name and your identity provider's host
+* **Google Cloud sign-in**, if you use in-app Google sign-in: the row shows `signed in`, `accounts.google.com`, and the developer's Google account. If you filled in **Vertex OAuth scopes**, the row shows the account if your scopes include `openid` and `email`.
 * **Telemetry**, if you filled in **OTLP endpoint**: the row shows your collector's host with `(set by your organization)` and the content that Claude Code sends
 * **Managed settings (remote)**: this row appears only if Claude Code has something to tell you. It gives the cause of any problem, and it names the settings in your JSON that Claude Code ignored. It also names which [settings that run commands](/docs/third-party/claude-desktop/admin-console-claude-code-reference#settings-that-run-commands) Claude Code took from your JSON. If it says that your connection `isn't used`, it names the cause. See [A gateway or base URL that Claude Code can't use](/docs/third-party/claude-desktop/admin-console-claude-code-reference#credentials-and-gateways), [Managed settings that conflict with the console](/docs/third-party/claude-desktop/admin-console-claude-code-reference#managed-settings-that-conflict-with-the-console), or, if it names `hooks`, [Settings that run commands](/docs/third-party/claude-desktop/admin-console-claude-code-reference#settings-that-run-commands).
 
@@ -43830,7 +43939,7 @@ While a developer is signed in, Claude Code doesn't start if it can't reach Anth
 
 A sign-in lasts up to about a month. After the sign-in ends, Claude Code doesn't start. It prints a message that begins `Claude Code didn't start because your organization sign-in has ended`, and exits. The same thing happens at each later start until the developer takes one of these steps:
 
-* **Sign in to your organization again**: the developer runs `claude auth login` in their terminal and selects your organization. In VS Code, the developer clicks **Sign in again** in the chat tab and selects your organization. If VS Code doesn't show **Sign in again**, the developer uses the terminal.
+* **Sign in to your organization again**: the developer runs `claude auth login` in their terminal and selects your organization. In VS Code, the developer clicks **Sign in again** in the chat tab and selects your organization. If VS Code doesn't show **Sign in again**, the developer uses the terminal. When the sign-in ends, Claude Code also removes the developer's sign-in to your gateway or Amazon Bedrock proxy, or their in-app Google sign-in. To sign in there again, the developer runs `/login` in Claude Code. If that sign-in goes through your identity provider or Google, developers who use VS Code run `claude auth login --organization-gateway` in a terminal instead.
 * **Use their own account**: the developer runs `claude auth login` in their terminal and selects their own account, if the computer's managed settings allow that account
 * **Sign out**: the developer runs `claude auth logout` in their terminal. This command signs the developer out of all accounts and removes the developer's saved MCP server logins and plugin secrets.
 
@@ -43839,7 +43948,7 @@ After the developer uses their own account or signs out, your console settings d
 Plan for these cases:
 
 * **Computers with another provider**: after the sign-in ends, Claude Code doesn't switch to the developer's own cloud provider account, or to a provider or key in managed settings that name your organization. Claude Code doesn't start on these computers either.
-* **Scheduled jobs and CI jobs**: a job that runs under a developer's sign-in can't start Claude Code after the sign-in ends. The job gets the same message and exit code 1. To keep such a job running, run `claude auth login` again in the job's account about every three weeks. Or run `claude auth logout` in that account, and run the job without the sign-in, with a provider and managed settings on its computer.
+* **Scheduled jobs and CI jobs**: a job that runs under a developer's sign-in can't start Claude Code after the sign-in ends. The job gets the same message and exit code 1. To keep such a job running, run `claude auth login` again in the job's account about every three weeks. Or run `claude auth logout` in that account, and run the job without the sign-in, with a provider and managed settings on its computer. With in-app Google sign-in, the job's account also needs that sign-in, so run `/login` in Claude Code in the job's account. If `claude auth login` signs in the same Claude account to your organization again before the sign-in to your organization ends, in-app Google sign-in stays. After the sign-in to your organization has ended, run `/login` again.
 
 Versions before 2.1.336 refuse at most one start, and can then start without your connection. In Claude Code 2.1.336, the message begins `Claude Code did not start because your sign-in to your organization has ended`.
 
@@ -44095,6 +44204,7 @@ Check the computer's managed settings for these:
 * **A cloud credential in the managed settings**: Claude Code doesn't use your connection if your base URL isn't your cloud provider's own service address and the managed settings set a cloud credential, such as `AWS_ACCESS_KEY_ID` or `GOOGLE_APPLICATION_CREDENTIALS`. A VPC endpoint counts as the provider's own service address. On Microsoft Foundry, no base URL counts as the provider's own service address. `/status` in Claude Code names the credential. To fix the problem, do one of these, and then ask developers to start Claude Code again:
   * **Remove the credential from the managed settings**: sessions, background jobs, and programs that already have the credential can keep using it, also at your base URL. If the credential must stop working on developers' computers, also revoke it at your cloud provider.
   * **Set your base URL in the managed settings too**: this option works only if the **Credential kind** isn't **Identity provider sign-in (OIDC)**, and if neither the managed settings nor the **Connection** page sets custom request headers. Enter the same address, for example as `ANTHROPIC_BEDROCK_BASE_URL`. On Microsoft Foundry, set `ANTHROPIC_FOUNDRY_BASE_URL` in place of `ANTHROPIC_FOUNDRY_RESOURCE`.
+* **A Google Cloud credential beside in-app Google sign-in**: if the managed settings set `GOOGLE_APPLICATION_CREDENTIALS`, `GCE_METADATA_HOST`, or `GCE_METADATA_IP`, and **Vertex AI base URL** is empty or Google's own service address, Claude Code doesn't use or offer in-app Google sign-in. Claude Code signs model requests as versions before 2.1.340 do, for example with the file that `GOOGLE_APPLICATION_CREDENTIALS` names. With any other base URL, see **A cloud credential in the managed settings**.
 * **A Microsoft Foundry key**: if the managed settings set `ANTHROPIC_FOUNDRY_API_KEY` or `ANTHROPIC_FOUNDRY_AUTH_TOKEN`, check which of these applies, and make the change in the managed settings. Don't set both `ANTHROPIC_FOUNDRY_RESOURCE` and `ANTHROPIC_FOUNDRY_BASE_URL`, because Foundry requests then fail.
   * **If the managed settings set `ANTHROPIC_FOUNDRY_RESOURCE`, or set neither that variable nor `ANTHROPIC_FOUNDRY_BASE_URL`**: make sure that `ANTHROPIC_FOUNDRY_RESOURCE` is set beside the Foundry key. Otherwise, outside Claude Desktop's sessions, Claude Code refuses each request to a Foundry resource once the computer has `forceLoginOrgUUID` or `allowedAdminConsoleOrgUUIDs`, even before a sign-in. If your provider is Microsoft Foundry, use the resource on your **Connection** page. With any other resource, Claude Code refuses each Foundry request after a sign-in.
   * **If the managed settings set `ANTHROPIC_FOUNDRY_BASE_URL` and your provider is Microsoft Foundry**: a sign-in overrides that base URL, and Claude Code then refuses each Foundry request. Replace it with `ANTHROPIC_FOUNDRY_RESOURCE`, set to the resource on your **Connection** page. To keep the address instead, leave it in the managed settings, and enter the same address in **Azure AI Foundry base URL** on the **Connection** page. Don't set custom request headers in either place.
@@ -44113,6 +44223,8 @@ While a terminal uses your connection, model requests and their content go from 
 * **At each download**: Claude Code sends that token to `api.anthropic.com` and receives the settings for that developer. While [usage analytics](/docs/third-party/claude-desktop/admin-console#claude-code-settings-downloads) is on, Anthropic records these downloads. A record includes the developer's Claude account ID, the time, and the Claude Code version.
 * **To complete, renew, or end the sign-in**: Claude Code sends the sign-in's own tokens to `platform.claude.com`
 
+With in-app Google sign-in, Claude Code also sends the authorization code and tokens of that Google sign-in, and your **Vertex OAuth client secret**, to Google at `oauth2.googleapis.com`.
+
 Claude Code's own telemetry includes the following:
 
 * **Usage metrics**: the sign-in itself sends some [usage metrics](https://code.claude.com/docs/en/data-usage#telemetry-services) to `api.anthropic.com` and to Datadog (`http-intake.logs.us5.datadoghq.com`), even with **Block nonessential telemetry** on, because Claude Code downloads that setting after the sign-in
@@ -44125,7 +44237,7 @@ If you filled in **OTLP endpoint**, Claude Code also sends OpenTelemetry data di
 * **Content**: prompts, responses, tool details, tool content, and raw API bodies go only if you select them under **Content capture**. If you select prompts, responses go too. Raw API bodies hold full requests and responses, so they include prompts, responses, and tool content even if you didn't select those.
 * **The developer's identity**: each record includes the computer's user name as `process.owner`. Unless **End-user attribution** is off, it also includes `enduser.id`. This is the name from the developer's sign-in to your gateway or identity provider, or else their account's email address.
 * **The computer's name**: if your JSON sets `OTEL_RESOURCE_INCLUDE_HOST` to `1` in `env`, each record also includes the computer's name and ID as `host.name` and `host.id`. This requires Claude Code 2.1.336 or later. Your value replaces the value in the developer's settings and in the computer's managed settings. If you set no **OTLP endpoint**, the name goes to the collector that the developer's or the computer's settings name.
-* **A token, if you choose to send one**: if **Collector authentication** is **Reuse the inference credential**, Claude Code sends the collector the bearer token, if there is one, from your **Helper script**, your gateway's sign-in, or your identity provider. That token can also make model requests as the developer, so use this option only for a collector that you operate. After the token expires, Claude Code sends data without a valid token until the next model request. If your collector refuses that data, it's lost.
+* **A token, if you choose to send one**: if **Collector authentication** is **Reuse the inference credential**, Claude Code sends the collector the bearer token, if there is one, from your **Helper script**, your gateway's sign-in, or your identity provider. That token can also make model requests as the developer, so use this option only for a collector that you operate. After the token expires, Claude Code sends data without a valid token until the next model request. If your collector refuses that data, it's lost. With in-app Google sign-in, Claude Code doesn't reuse the Google token, so it sends the collector no token. To send a credential, set an **OTLP headers helper script**, as **Sessions that don't use your connection** describes.
 * **Sessions that don't use your connection**: these sessions have no token to reuse. Some of them still send to your collector, as **Which sessions send** lists. If your collector requires a token, it refuses their data. The **Telemetry** row in `/status` still shows `configured to send to`. Check at your collector that the data arrives. To send a credential with these sessions' data too, set an **OTLP headers helper script**, and [install it on each computer](/docs/third-party/claude-desktop/credential-helper#install-the-helper-for-claude-code-in-the-terminal). The script's headers go with the data from every session. If they include an `Authorization` header, that header replaces the reused token. The script runs only on a computer that [accepts your organization's commands](#settings-that-run-commands).
 * **Which sessions send**: to check whether one session sends to your collector, ask the developer to run `/status` in Claude Code and read the **Telemetry** row. These sessions send nothing to your collector:
   * **On any computer**: a `claude ssh` session
@@ -44135,6 +44247,7 @@ If you filled in **OTLP endpoint**, Claude Code also sends OpenTelemetry data di
 Claude Code keeps these on the developer's computer, among other files:
 
 * **The sign-in, and the sign-in to your gateway or [Amazon Bedrock proxy](/docs/third-party/claude-desktop/admin-console-claude-code#prepare-your-gateway)**: in Claude Code's credential store. This is the Keychain on macOS, and the file `.credentials.json` in Claude Code's configuration directory on Linux, or on macOS if the Keychain refuses the write. On Windows, it's that file or Windows Credential Manager.
+* **In-app Google sign-in**: in the same store. On macOS, the tokens are in an encrypted file in the `.credentials.json.sealed` folder in Claude Code's configuration directory. The store holds only the key for that file. Claude Code deletes that file after 30 days without use. `claude auth logout` deletes in-app Google sign-in and revokes it at Google. Claude Code deletes in-app Google sign-in without revoking it when the sign-in to your organization ends, and when `claude auth login` signs in another Claude account or another organization. If the same Claude account signs in to the same organization again, in-app Google sign-in stays.
 * **The stored copy of your settings**: in Claude Code's configuration directory, `~/.claude` by default. It doesn't hold your connection or your collector's address and headers.
 * **A record of where your connection sent requests**: in `~/.claude.json`. The record holds your organization's ID and no credentials. For a cloud provider, it also holds the provider with its region, project, resource, base URL host, AWS profile, and Amazon Bedrock inference profiles, which can include an AWS account ID. For a gateway, it holds the gateway's host. If developers sign in to your gateway or Amazon Bedrock proxy through your identity provider, it also holds your identity provider's address.
 
@@ -44502,7 +44615,7 @@ Since 1.13576.0
 
 ***
 
-Set `inferenceModels` to a list of Amazon Bedrock inference-profile IDs, for example `us.anthropic.claude-sonnet-5`. With a bearer token or credential helper, Claude Desktop auto-discovers available Claude models from your account if `inferenceModels` is unset. With the other credential types, the list is required. Application-inference-profile ARNs and provisioned-throughput ARNs are also accepted; pair them with a [`labelOverride`](/docs/third-party/claude-desktop/configuration#inferencemodels) so the picker shows a readable name instead of the raw ARN. See the [Configuration reference](/docs/third-party/claude-desktop/configuration#inferencemodels).
+Set `inferenceModels` to a list of Amazon Bedrock inference-profile IDs, for example `us.anthropic.claude-sonnet-5`. With a bearer token or credential helper, Claude Desktop auto-discovers available Claude models from your account if `inferenceModels` is unset. With the other credential types, the list is required. Application-inference-profile ARNs and provisioned-throughput ARNs are also accepted; pair them with a [`labelOverride`](/docs/third-party/claude-desktop/configuration#inferencemodels) so the picker shows a readable name instead of the raw ARN. Also set [`behavesAs`](/docs/third-party/claude-desktop/models#map-an-unrecognized-model-id-to-a-claude-model) to the Claude model behind the ARN, so that `maxEffort` and `defaultModelEffort` apply to the model. Sessions on the ARN then also assume that model's context window. See the [Configuration reference](/docs/third-party/claude-desktop/configuration#inferencemodels).
 
 Without a list, the model picker can offer every Claude inference profile that your account lists, including `global.` profiles, and a new session can start on a `global.` profile. AWS can process a request to a `global.` profile in [any commercial AWS Region](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). A sub-agent that asks for a model by a tier alias, such as `opus`, can also change prefix: when your account lists no profile with the session's prefix for that model, the sub-agent uses another profile for the model. To limit the models that sessions and sub-agents run on to one prefix, such as `eu.`, set `inferenceModels` to IDs with that prefix only. A sub-agent then uses a listed ID or the session's own model.
 
@@ -45412,6 +45525,10 @@ On a Linux device or SSH host that doesn't allow user namespaces, for example wh
 > Even where the sandbox runs, [hooks that run a command](https://code.claude.com/docs/en/hooks#hook-handler-fields), local (stdio) MCP servers, and [Claude Code mods](#claude-code-mods) run outside it, and so do the [other processes that Claude Code starts](https://code.claude.com/docs/en/sandboxing#what-runs-outside-the-sandbox). All of these can reach hosts outside `coworkEgressAllowedHosts`, change files outside `allowedWorkspaceFolders`, and read files that `blockReadsOutsideWorkingDirectories` hides from shell commands. To limit which hooks, local MCP servers, and mods run, follow [Turn off user hooks](/docs/third-party/claude-desktop/extensions#turn-off-user-hooks) and [Stop user-installed mods from loading](#stop-user-installed-mods-from-loading), and set [`isLocalDevMcpEnabled`](/docs/third-party/claude-desktop/configuration#islocaldevmcpenabled) to `false`.
 
 Under `blockReadsOutsideWorkingDirectories`, sandboxed shell commands can still read system locations such as `/usr`, the session's plugin and attachment folders (which become read-only), and the user's git configuration files (`~/.gitconfig` and the `config`, `ignore`, and `attributes` files under `~/.config/git`), which can themselves hold credentials such as tokens in remote URLs. Other files under the home folder outside the working directories are hidden from those commands, including `~/.ssh`, stored git credentials, included git configuration files, signing keys, and the target of a symlinked git configuration file. Git operations that need those files therefore fail in the session until the user re-opens the paths in their own Claude Code settings. In a local session Claude also cannot read a file attached or `@`-mentioned from outside the working directories, so users should move such files into the session's folder or an allowed folder first.
+
+In Claude Desktop 18.57950.2 and later, where Claude Code's own settings turn on the sandbox, sandboxed commands can't read saved SSH and cloud logins, such as `~/.ssh` (apart from `known_hosts`, `allowed_signers`, and public keys), `~/.aws`, and `~/.config/gcloud`. Those settings can be the user's, a repository's, or your Claude Code managed settings. The same holds where your Claude Code managed settings set `sandbox.failIfUnavailable`, `sandbox.network.allowManagedDomainsOnly`, or `sandbox.filesystem.allowManagedReadPathsOnly` to `true`, or `sandbox.allowUnsandboxedCommands` to `false`. A command such as `git push` over SSH then fails with an error that doesn't name the sandbox, such as `Permission denied (publickey)`. Where only Claude Desktop's own policy turns on the sandbox, sandboxed commands can still read these logins, unless `blockReadsOutsideWorkingDirectories` hides them.
+
+To keep access, set `sandbox.credentials.preset` to `"none"` and `parentSettingsBehavior` to `"merge"` in the [Claude Code managed settings](#interaction-with-claude-code%E2%80%99s-own-managed-settings) where the session runs, on the device or on the SSH host. The preset also opens Claude Code's own sign-in file, `~/.claude/.credentials.json`. While `blockReadsOutsideWorkingDirectories` is on, the preset opens nothing. In place of the preset, list the paths, such as `~/.ssh`, in `sandbox.filesystem.allowRead` in the same settings, and keep `parentSettingsBehavior` set to `"merge"`.
 
 In **Manual** and **Accept edits** modes, many sandboxed shell commands ask the user first, because they go through Claude Code's regular permission flow. Claude Code's [`sandbox.autoAllowBashIfSandboxed`](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed) setting is off by default. When it's `true`, most sandboxed commands run without asking. Claude Code managed settings can replace the sandbox and other policy values that Claude Desktop supplies. Before you set `sandbox.autoAllowBashIfSandboxed` in those settings, read [Interaction with Claude Code's own managed settings](#interaction-with-claude-code%E2%80%99s-own-managed-settings).
 
@@ -56155,7 +56272,7 @@ If your gateway forwards requests to Amazon Bedrock, have your gateway send them
 In sessions that ask the provider for the review, users see one of the following when your gateway or provider doesn't meet the requirements.
 
 * **A card or notice, and the built-in safety check takes over**: no result comes back, or the provider answers that it doesn't run the review or has turned the review off. The same happens when the request gets one of these errors and then succeeds when the session sends it again without asking for the review: `400`, `403`, `422`, or a `500` or `502` whose response has no `request-id` header. Code shows a card titled **Auto mode switched to its built-in safety check for this session**, and Cowork shows the same words as a notice. In Code, the turn continues once the user selects **Continue**. Where the built-in safety check has ended, Code then [asks the user to approve actions or refuses them](#what-users-see-after-the-built-in-safety-check-ends), unless the provider itself answered that it doesn't run the review or has turned it off. If nobody answers the card within five minutes, the turn ends, and the action that waited reads `Stopped` and doesn't run.
-* **Nothing, and work continues**: the `tool_use` IDs are rewritten, or the provider answers that it couldn't run the review this time. The built-in safety check reviews actions.
+* **Nothing, and work continues**: the `tool_use` IDs are rewritten, or the provider answers that it couldn't run the review this time. The built-in safety check reviews actions. In Claude Desktop 18.57950.2 and later, where the provider refused to judge a call or found the conversation too long, Claude Code instead refuses an edit or a file command such as `touch` in the working directories, and asks nobody.
 * **Actions don't run**: the `safeguard_results` field arrives in a form the session can't read. Actions that need a review show as `Blocked`. The turn can stop with a card titled `Auto mode’s safety check was unavailable` in Code, and with a notice that begins `Auto mode is unavailable` in Cowork. As a temporary measure, [turn off **Server-side Auto mode checks**](#turn-off-server-side-auto-mode-checks).
 * **Every Auto mode turn fails**: each request that asks for the review gets any other error, such as `401`, `404`, or `413`. The same happens after a `500` or `502` whose response has a `request-id` header, because the session treats it as the provider's own error. The session doesn't send the request again without asking for the review. See [Troubleshoot](#troubleshoot).
 
@@ -57926,7 +58043,7 @@ Declare a larger window only for a model that accepts the larger requests. If th
 
 An effort level sets how much thinking Claude puts into each response. Higher levels give more thorough answers but take longer and use more tokens. Users choose the level with the **Effort** control in the model picker.
 
-Each model starts at Anthropic's recommended level unless you configure otherwise. The **Effort** control marks the recommended level **Default**.
+Each model starts at Anthropic's recommended level unless you configure otherwise. The **Effort** control marks the recommended level **Default**. For a model that Claude Desktop can't identify from its ID, see [Map an unrecognized model ID to a Claude model](#map-an-unrecognized-model-id-to-a-claude-model).
 
 ### Per-model effort cap
 
@@ -57966,7 +58083,10 @@ To check a value, go to **Help > Troubleshooting > Generate Diagnostic Report**,
 * **`model-selection.txt`**: the entry's `behavesAs` line says whether the picker uses the value. `(the picker offers that model's options)` means it does.
 * **`managed-config.txt`**: `behavesAs dropped: not an accepted value` under `Parse errors` means the value isn't a model ID. Enter a full ID such as `claude-sonnet-5`, not a family name such as `sonnet`.
 
-Without `behavesAs`, users can't change an unrecognized model's effort level. Its conversations and sessions never run above the `maxEffort` on its entry. When it's the default model, its new conversations and sessions start at [`defaultModelEffort`](/docs/third-party/claude-desktop/configuration#defaultmodeleffort), up to that cap. With only `maxEffort` set, they run at that cap.
+Without `behavesAs`, users can't change an unrecognized model's effort level. What `maxEffort` and [`defaultModelEffort`](/docs/third-party/claude-desktop/configuration#defaultmodeleffort) do for the model differs by provider:
+
+* **Amazon Bedrock and Google Cloud's Agent Platform**: Claude Desktop might not send an effort level for the model, and then neither setting has any effect. To make both settings apply, set `behavesAs`.
+* **Other providers**: the model's conversations and sessions never run above the `maxEffort` on its entry. When it's the default model, its new conversations and sessions start at `defaultModelEffort`, up to that cap. With only `maxEffort` set, they run at that cap.
 
 ## Start every conversation on the default model
 
@@ -59454,6 +59574,7 @@ The host needs the following.
 * If devices connect with Claude Desktop's built-in SSH client, an SSH server that accepts several sessions on one connection. The built-in client can't connect where the server's `sshd_config` sets `MaxSessions 1`. Raise that limit, for example to OpenSSH's default of 10, or see [Hosts that allow one session per connection](#hosts-that-allow-one-session-per-connection).
 * The server doesn't need to allow TCP, Unix socket, agent, or X11 forwarding. A `ProxyJump` host must allow TCP forwarding to the SSH port of the session's host.
 * A POSIX shell, or PowerShell on Windows.
+* With Claude Desktop 18.57950.2 or later, on a Linux or macOS host, a stack limit of at least 540 KB. On a Linux host, Claude Code may fail to start where `vm.overcommit_memory` is `2`, or at some `ulimit -d` values under 7 GB. Where `vm.overcommit_memory` is `2`, Claude Desktop starts Claude Code with `BUN_JSC_structureHeapSizeInKB=524288`, so that Claude Code reserves less memory. A [launcher](/docs/third-party/claude-desktop/code#start-code-sessions-through-a-corporate-launcher) on such a host must pass that variable on. In a launcher that runs its own copy of Claude Code or locates Claude Code itself, set the variable before you update that copy, because Claude Desktop doesn't always send it there.
 * `git` on the path, for git features.
 * On a Linux host, `bubblewrap` and `socat`, if your policy has a [sandbox](#sandbox-status-on-the-remote-host) or the host's managed settings [turn one on](#sandbox-from-the-host%E2%80%99s-managed-settings). Some Linux images include neither. If either is missing, Claude Code's sandbox can't start, and shell commands run outside it unless a setting [requires the sandbox](#a-required-sandbox-isn%E2%80%99t-available). To install them, see [Set up Linux and WSL2](https://code.claude.com/docs/en/sandboxing#set-up-linux-and-wsl2). On a host that doesn't allow user namespaces, or where your users' logins are mapped to a confined SELinux user, installing both can make every sandboxed shell command fail, so [check the host first](/docs/third-party/claude-desktop/code#user-namespaces).
 * A home directory that the SSH user can write to and run programs from, with about 1 GB of disk space. A home directory mounted `noexec` doesn't work. Where [`sshHostProgramsPreinstalled`](#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) is on, the home directory must still be writable, but Claude Desktop puts neither the remote server nor Claude Code there.
@@ -60910,6 +61031,13 @@ If your users sign in with Microsoft Entra ID, Okta, or another identity provide
 Create a service account in your project, grant it the **Vertex AI User** role, and download its JSON key. Distribute the key file to a fixed path on each device through your device-management tooling and set `inferenceVertexCredentialsFile` to that path.
 
 `inferenceVertexCredentialsFile` accepts any Application Default Credentials JSON format, so if your environment already produces an `authorized_user` file (from `gcloud auth application-default login`) or an `external_account` Workforce Identity Federation configuration, you can set the key to that file's path instead. For `external_account` files, the `credential_source` must be of type `file` or `url` (`executable` sources are not supported), and separate tooling on the device must obtain the IdP token and write it to the configured location; Claude Desktop does not perform that step.
+
+Claude Desktop 18.57950.2 and later check a credentials file before using it. Claude refuses a file whose `token_url` or `service_account_impersonation_url` is outside Google's own services, or whose `universe_domain` isn't `googleapis.com`. Requests then fail, and the error's details include `This Google credential was refused`. Claude accepts the files that Google's own tools write, and the address in `credential_source.url` can be your identity provider's. On macOS and Linux, Claude doesn't check a file that only root can change, in folders that only root can write.
+
+If your file's `token_url` or `service_account_impersonation_url` names your organization's own host, do one of the following:
+
+* **List the host**: add the host to `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`, in the `env` of the [Claude Code managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) on the device. Separate several hosts with commas, and write a port other than 443 as `host:port`. For another `universe_domain`, add `sts.` followed by the domain. If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them.
+* **Use a credential helper**: set [`inferenceCredentialHelper`](/docs/third-party/claude-desktop/configuration#inferencecredentialhelper) in place of the file. Where [`inferenceCredentialKind`](/docs/third-party/claude-desktop/configuration#inferencecredentialkind) is set, change it to `helper-script`.
 
 ### In-app Google sign-in
 
