@@ -430,6 +430,9 @@
     <loc>https://claude.com/changelog/claude-whiteboards-beta</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/code-mode-on-cloud-providers</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/code-review-follows-review-md</loc>
   </url>
   <url>
@@ -544,6 +547,12 @@
     <loc>https://claude.com/changelog/designs-decks-docs-in-any-conversation</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/desktop-3p-built-in-browser</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/desktop-3p-session-retention</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/desktop-admin-controls</loc>
   </url>
   <url>
@@ -551,6 +560,12 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/desktop-local-network</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/dispatch-is-now-retired</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/docs-export-any-access</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/docs-slides-design-out-of-beta</loc>
@@ -820,6 +835,9 @@
     <loc>https://claude.com/changelog/project-tags</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/project-tags-admin-api-beta</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/publish-to-organization-library</loc>
   </url>
   <url>
@@ -830,6 +848,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/refusal-stop-details</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/retention-covers-scheduled-task-runs</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/salesforce-in-claude-beta</loc>
@@ -872,6 +893,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/spend-limits-api</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/status-page-uptime-from-requests</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/tag-skills-analytics</loc>
@@ -9010,6 +9034,9 @@
     <loc>https://claude.com/marketplace/connectors/deel</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/deepip</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/deepl</loc>
   </url>
   <url>
@@ -9272,6 +9299,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/find-your-great</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/fingerprint</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/finny</loc>
@@ -9893,6 +9923,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/legora</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/connectors/lemlist</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/lens-studio</loc>
@@ -11482,6 +11515,9 @@
     <loc>https://claude.com/marketplace/connectors/tinyfish</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/connectors/titan-email</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/connectors/tldraw</loc>
   </url>
   <url>
@@ -11684,9 +11720,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/vibe-prospecting</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/connectors/vibeprospecting</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/connectors/viberate</loc>
@@ -12076,9 +12109,6 @@
     <loc>https://claude.com/marketplace/plugins/amplitude</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/amplitude-experimental</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/ancestralfire</loc>
   </url>
   <url>
@@ -12095,6 +12125,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/appfollow-ai-toolkit</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/apptweak</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/apptweak-api-apptweak</loc>
@@ -12263,6 +12296,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/buildkite</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/business-api-inbox-for-whatsapp</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/canva</loc>
@@ -12601,6 +12637,9 @@
     <loc>https://claude.com/marketplace/plugins/email-marketing-skills-automations-app</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/emem</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/employment-legal</loc>
   </url>
   <url>
@@ -12625,6 +12664,9 @@
     <loc>https://claude.com/marketplace/plugins/etl-integrator</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/eudr-compliance</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/euler-for-partner-managers</loc>
   </url>
   <url>
@@ -12647,6 +12689,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/featurebase</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/fibery</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/fibtec-docugen</loc>
@@ -13225,6 +13270,12 @@
     <loc>https://claude.com/marketplace/plugins/pagerduty</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/paidsync</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/paidsync-ads-skills</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/pandadoc</loc>
   </url>
   <url>
@@ -13720,6 +13771,9 @@
     <loc>https://claude.com/marketplace/plugins/telegram</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/tella</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/terraform</loc>
   </url>
   <url>
@@ -13748,6 +13802,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/tres-finance-plugin</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/truegradient-planning-analysis</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/twelvelabs</loc>
@@ -13822,9 +13879,6 @@
     <loc>https://claude.com/marketplace/plugins/versori-skills</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/vibe-prospecting</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/video-merger</loc>
   </url>
   <url>
@@ -13856,6 +13910,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/weinc</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/what-if-explorer</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/whenever</loc>
@@ -14486,6 +14543,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/articles/giving-companies-more-control-over-their-ai-agents-with-nvidia</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/articles/harnessing-claudes-intelligence</loc>
@@ -15478,7 +15538,13 @@
     <loc>https://claude.com/resources/webinars/best-practices-for-claude-in-excel-and-powerpoint</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/webinars/best-practices-for-government-expanding-claude</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/webinars/best-practices-for-government-it-modernization-with-claude</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/best-practices-government-cyber-defense</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/build-agents-with-claude-platform-on-google-cloud</loc>
@@ -15707,6 +15773,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/getting-started-with-claude-design</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/guest-lecture-back-to-individual-contributor-ic</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/how-anthropic-and-asana-transform-work-at-scale-with-ai-agents</loc>
