@@ -1,11 +1,11 @@
 ---
-作成日: 2026-12-07
-対象週: Week 49（2026年11月29日〜2026年12月5日）
-対象リリース: '[v2.1.333](https://code.claude.com/docs/en/changelog#2-1-333) 〜 [v2.1.337](https://code.claude.com/docs/en/changelog#2-1-337)'
+作成日: 2026-12-14
+対象週: Week 50（2026年12月6日〜2026年12月12日）
+対象リリース: '[v2.1.339](https://code.claude.com/docs/en/changelog#2-1-339) 〜 [v2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)'
 出典: '[Claude Code changelog](https://code.claude.com/docs/en/changelog)'
 ---
 
-# Claude Code 週次サマリ: Week 49（2026年11月29日〜2026年12月5日）
+# Claude Code 週次サマリ: Week 50（2026年12月6日〜2026年12月12日）
 
 > [!NOTE]
 > 本サマリは、[Claude Code changelog](https://code.claude.com/docs/en/changelog) から独自にまとめたものです。
@@ -15,39 +15,42 @@
 
 ### 追加
 
-- [Plugins] `/plugin install <git アドレス>` による plugin のインストール
-  - ターミナルで git アドレスを入力または貼り付けて plugin をインストールし、すぐに使用可能に。
-    - 指定できるアドレスの形
-      - `git@`
-      - `https://`
-      - `owner/repo`
-- [MCP, CLI] 新しいフラグ `claude mcp add --web`
-  - リモートの MCP サーバーを、ターミナルから claude.ai のコネクタとして追加できる。
-    - 対象は有料プラン
-- [Hooks] 新しい hook イベント `Interrupt`
-  - ターンが中断されたときに発火し、次のどれが止めたかを示す。
-    - 人
-    - 別のセッション
-    - システム
-- [Code review] `/code-review` での REVIEW.md への対応
-  - ローカルのレビューが、次の REVIEW.md に従う。
-    - リポジトリの既定のブランチのルートにある REVIEW.md
-    - commit 済みの変更より上のフォルダーにある REVIEW.md
+- [Workflows] 失敗・停止した workflow を `/workflows` から再開する新しい操作
+  - `/workflows` で `p` を押すと、失敗した workflow や止めた workflow を再開できる。
+    - 完了済みの agent は再実行しない。
+- [Code Mode] 既存の機能の Code Mode への提供の拡大
+  - 次の機能が Code Mode でも使用可能に。
+    - Remote Control
+    - `/background`
+    - `/fork`
 
 ### 仕様変更
 
-- [Context, Settings] auto-compact のモデルごとの自動設定値
-  - 現行の 1M モデルの多くで、モデルごとの自動設定が 400K 近くに。
-    - `-p` と SDK の実行も対象
-    - 順次展開中
-      - サードパーティーのプロバイダーを使う場合とテレメトリがオフの場合は適用済み
-  - （追加）`/config` に Auto-compact window の行が加わり、`/autocompact` が設定するサイズを確認・変更できる。
+- [Sandbox] サンドボックス内のコマンドによる保存済みのログイン情報の読み取りの既定
+  - サンドボックス内のコマンドが、次のような保存済みのログイン情報を既定で読まないように変わる。
+    - SSH
+    - クラウド
+  - 読ませる方法
+    - 1 つずつ許可: `sandbox.filesystem.allowRead`
+    - すべて許可: `sandbox.credentials.preset` を `"none"` に設定
+- [Auto mode] auto モードのチェックの対象の拡大
+  - 次の操作も auto モードがチェックするように変わる。
+    - MCP サーバーのブラウザーとシミュレーターの操作（Playwright のクリックなど）
+      - 安全チェックが問題を示したときは、ルールで許可していてもブロックする。
+    - サンドボックス内の Bash のコマンド
+      - ほかのコマンドと同じくチェックし、`sandbox.autoAllowBashIfSandboxed` では承認しない。
+      - `Bash` 全体への ask のルールがあれば、これらのコマンドも確認を求める。
+    - `PreToolUse` と `PermissionRequest` の hook が実行するスクリプトへの、Claude による編集
+- [Computer use] macOS 15 以降での computer use のバックグラウンドでの動作
+  - macOS 15 以降では、computer use がバックグラウンドで動作するように変わる。Mac を使い続けられる。
+  - 元の動作に戻すには、`/config` の「How Claude uses the apps you allow」を変える。
 
 ## 過去の週
 
-- [Week 48（2026年11月22日〜2026年11月28日）](./archives/weekly/Week48-2026-11-22.md)（独自作成） — MCP サーバーのスキル
-- [Week 47（2026年11月15日〜2026年11月21日）](./archives/weekly/Week47-2026-11-15.md)（独自作成） — easel
-- [Week 46（2026年11月8日〜2026年11月14日）](./archives/weekly/Week46-2026-11-08.md)（独自作成） — Claude Fable 5.2
+- [Week 49（2026年11月29日〜2026年12月5日）](./archives/weekly/Week49-2026-11-29.md)（独自作成） — 5 件: Plugins, MCP, CLI, Hooks, Code review ほか
+- [Week 48（2026年11月22日〜2026年11月28日）](./archives/weekly/Week48-2026-11-22.md)（独自作成） — 1 件: Code Mode
+- [Week 47（2026年11月15日〜2026年11月21日）](./archives/weekly/Week47-2026-11-15.md)（独自作成） — 2 件: Scheduled tasks, Code review
+- [Week 46（2026年11月8日〜2026年11月14日）](./archives/weekly/Week46-2026-11-08.md)（独自作成）
 - [Week 45（2026年11月1日〜2026年11月7日）](./archives/weekly/Week45-2026-11-01.md)（独自作成） — ターミナルでの MCP タスク
 - [Week 44（2026年10月25日〜2026年10月31日）](./archives/weekly/Week44-2026-10-25.md)（独自作成） — `ultrathink`
 - [Week 43（2026年10月18日〜2026年10月24日）](./archives/weekly/Week43-2026-10-18.md)（独自作成） — サードパーティーのプロバイダーで `/auto-mode-setup`
@@ -82,20 +85,20 @@
 - [Week 13（2026年3月22日〜2026年3月28日）](./archives/weekly/Week13-2026-03-22.md)（公式の翻訳） — auto モード
 
 <!--
-week: 49
+week: 50
 iso_year: 2026
-week_start: 2026-11-29
-week_end: 2026-12-05
+week_start: 2026-12-06
+week_end: 2026-12-12
 source: changelog
-base_commit: cd88de09f06e974f587aa1cc588ab04c4032c433
-head_commit: 2b4d5eb1114728d989eb7ac32a2a7b1d54636105
-generated_at: 2026-12-07T11:26:07+09:00
-covered_versions: 2.1.333 2.1.334 2.1.335 2.1.336 2.1.337
-evidence: 2.1.337 | /plugin install <git address>
-evidence: 2.1.335 | claude mcp add --web
-evidence: 2.1.335 | Interrupt hook event
-evidence: 2.1.333 | /code-review root REVIEW.md
-evidence: 2.1.334 | /code-review folder-level REVIEW.md
-evidence: 2.1.334 | auto-compact per-model auto setting near 400K
-evidence: 2.1.334 | /config Auto-compact window row
+base_commit: 2b4d5eb1114728d989eb7ac32a2a7b1d54636105
+head_commit: 6225ed6646283667c30e077acf4dd17d9c6bb30f
+generated_at: 2026-12-14T06:05:03+09:00
+covered_versions: 2.1.339 2.1.340 2.1.341 2.1.345 2.1.346
+evidence: 2.1.345 | resume failed or stopped workflows with p in /workflows
+evidence: 2.1.339 | Remote Control, /background and /fork in Code Mode
+evidence: 2.1.341 | sandboxed commands no longer read saved logins by default
+evidence: 2.1.340 | auto mode blocks flagged MCP browser and simulator actions
+evidence: 2.1.345 | auto mode checks sandboxed Bash commands like any other
+evidence: 2.1.346 | auto mode checks edits to scripts run by hooks
+evidence: 2.1.340 | computer use in the background on macOS 15 or later
 -->
