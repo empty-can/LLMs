@@ -6643,6 +6643,9 @@
     <loc>https://claude.com/ja/resources/articles/new-agents-and-products-claude-marketplace</loc>
   </url>
   <url>
+    <loc>https://claude.com/ja/resources/articles/new-ways-to-build-with-claude-on-aws</loc>
+  </url>
+  <url>
     <loc>https://claude.com/ja/resources/articles/opus-4-6-finance</loc>
   </url>
   <url>
@@ -12148,6 +12151,9 @@
     <loc>https://claude.com/marketplace/plugins/asana</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/asospy</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/astronomer-data-agents</loc>
   </url>
   <url>
@@ -12236,6 +12242,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/better-stack</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/bigcommerce-sales-cro-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/bigdata-com</loc>
@@ -13060,6 +13069,9 @@
     <loc>https://claude.com/marketplace/plugins/marketing</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/marketing-brain-saas-ecommerce-sales</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/math-olympiad</loc>
   </url>
   <url>
@@ -13630,6 +13642,9 @@
     <loc>https://claude.com/marketplace/plugins/shopify-ai-toolkit</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/shopify-sales-cro-skills-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/sigma</loc>
   </url>
   <url>
@@ -13931,6 +13946,15 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/wix</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/wix-stores-sales-cro-automations-app</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/woocommerce-sales-cro-automations-app</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/wordpress-lead-generation-cro-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/workday-developer-agent-for-claude</loc>
