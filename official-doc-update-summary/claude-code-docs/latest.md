@@ -1,194 +1,220 @@
 ---
-対象期間: 2026年12月11日 〜 2026年12月14日
-作成日: 2026-12-14
+対象期間: 2026年12月14日 〜 2026年12月15日
+作成日: 2026-12-15
 ---
 
 # Claude Code 公式ドキュメント更新サマリ
 
 ```markdown
-**今回は、HIPAA の設定を使う組織でもクラウドのセッションや Remote Control をオンにできるようになり、PR Steward が Renovate や Dependabot のようなボットのプルリクエストでも動くようになりました。LLM ゲートウェイに会社のアカウントでサインインする設定も加わり、changelog には v2.1.347（109 項目、うち breaking が 5 つ）が載っています**。差分に現れたのは 52 ページ（changelog と、外れた 1 ページを含む）で、50 行以上変わった既存のページは 5 つです。新しいページはありません。ほかに、プラグインの community マーケットプレイスが非推奨になりました。
+**今回は、Claude Desktop の SSH セッションの説明が 3 つの新しいページに分かれ、MCP サーバーのイベントの購読、計画をサイドバーに開く `/plan`、Claude との音声通話が載りました。changelog には v2.1.348（104 項目、うち breaking が 4 つ）が加わっています**。差分に現れたのは 88 ページ（changelog と新しい 3 ページを含む）で、50 行以上変わった既存のページは、changelog を除いて 6 つです。ほかに、self-hosted の runner を v2.1.345 以降に更新する前の確認と、auto モードの準備の手順も加わりました。
 
 主要なものを以下に挙げます。
 
-1. 統合 HIPAA 設定を適用した組織で、Owner がクラウドのセッション・クラウドのスケジュールタスク・Remote Control をオンにできるようになった（Claude Code に Zero Data Retention を使っている組織では、適用するとそれも終わり、元に戻せない）
-2. PR Steward が、リポジトリーの設定に書いたボットのプルリクエストで、チェックの失敗をきっかけに動くようになった
-3. LLM ゲートウェイに会社のアカウントでサインインする `inferenceIdpOidc` の設定ができた（v2.1.347 以降）
-4. changelog に v2.1.347 が加わった（`CLAUDE_CONFIG_DIR` を設定すると `~/.claude` の指示を読まなくなる、`Bash(rm *)` などの許可のルールが `xargs` に効かなくなるなど、breaking な変更が 5 つ）
-5. 2026年12月14日から、ネットワークを絞ったクラウドのセッションで、Console の API キーなどを使う Claude API の呼び出しの一部が失敗する
+1. Claude Desktop の SSH セッションの説明が 3 つのページに分かれ、パソコンを閉じてもタスクが続くよう、リモートマシンに最大 30 日のサインインを渡せるようになったと載った（使えないプランや組織もある）
+2. MCP サーバーのイベント（ビルドの終了など）を Claude が購読し、届いたら作業を始められるようになった（パブリックベータ。Pro・Max・Ultra、v2.1.345 以降）
+3. `/plan` が、plan モードに入る代わりに計画をサイドバーに開くことがあるようになった（v2.1.346 以降のフルスクリーンモード。計画中も今の許可モードのまま）
+4. Claude Desktop と claude.ai/code で、Claude と音声通話できるようになった（パブリックベータ。Pro・Max・Ultra・Team）
+5. changelog に v2.1.348 が加わった（breaking な変更 4 つはどれも self-hosted の runner 向け。v2.1.347 で起きた不具合の修正が 5 つある）
 ```
 
 ## ハイライト
 
-1. [**統合 HIPAA 設定の組織でクラウドの機能をオンにできるようになった**](./latest-detail.md#1-統合-hipaa-設定の組織でクラウドの機能をオンにできるようになった):  
-  これまで、HIPAA の設定を適用した組織では、クラウドのセッションと Remote Control をオンにできませんでした。新しい「統合 HIPAA 設定」を適用すると、Owner がクラウドのセッション・クラウドのスケジュールタスク・Remote Control をオンにできます。適用は元に戻せません
-2. [**PR Steward がボットのプルリクエストでも動くようになった**](./latest-detail.md#2-pr-steward-がボットのプルリクエストでも動くようになった):  
-  `renovate[bot]` や `dependabot[bot]` のプルリクエストでチェックが失敗すると、PR Steward がひとりでに始まって直そうとします。`.claude/skills/steward/SKILL.md` にボットを書いた github.com のリポジトリーが対象で、上限は 1 つのプルリクエストにつき既定で $10 です
-3. [**LLM ゲートウェイに会社のアカウントでサインインできるようになった**](./latest-detail.md#3-llm-ゲートウェイに会社のアカウントでサインインできるようになった):  
-  管理設定の `inferenceIdpOidc` で、ゲートウェイのキーを配る代わりに、Microsoft Entra ID や Okta などの会社のアカウントでサインインさせられます（v2.1.347 以降）
-4. [**changelog に v2.1.347 が加わった**](./latest-detail.md#4-changelog-に-v21347-が加わった):  
-  v2.1.347（2026年12月14日）の 109 項目です。breaking な変更が 5 つあり、`CLAUDE_CONFIG_DIR` を設定したときの指示の読み込み、TLS の証明書の確かめ方、`xargs` 経由の `rm` や `sed` の許可などが変わります
-5. [**クラウドのセッションで Claude API の呼び出しの一部が塞がれるようになった**](./latest-detail.md#5-クラウドのセッションで-claude-api-の呼び出しの一部が塞がれるようになった):  
-  2026年12月14日から、ネットワークアクセスが **None** か **Limited** のセッションでは、自分のコードが Console の API キーなどで呼ぶ Claude API の一部が HTTP 403 で失敗します。キーを使うプログラムは、手元のマシンや CI に移します
+1. [**Claude Desktop の SSH セッションの説明が 3 つのページになった**](./latest-detail.md#1-claude-desktop-の-ssh-セッションの説明が-3-つのページになった):  
+  `desktop` にあった SSH の説明が、使い方・トラブルシューティング・管理者向けの 3 ページに分かれ、書き直されました。リモートマシンの Claude Code に最大 30 日のサインインを渡せること、管理者がそれを切る方法が新しく載っています
+2. [**MCP サーバーのイベントを購読できるようになった**](./latest-detail.md#2-mcp-サーバーのイベントを購読できるようになった):  
+  ビルドの終了のようなイベントを Claude が購読し、届いたら作業を始めます。`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` を付けて起動する、パブリックベータの機能です（v2.1.345 以降）
+3. [**/plan が計画をサイドバーに開くようになった**](./latest-detail.md#3-plan-が計画をサイドバーに開くようになった):  
+  フルスクリーンモードの一部のセッションで、`/plan` が計画をサイドバーに出し、行ごとにコメントできます。plan モードには入らないので、計画中も今の許可モードで許される編集ができます（v2.1.346 以降）
+4. [**Claude と音声通話できるようになった**](./latest-detail.md#4-claude-と音声通話できるようになった):  
+  Claude Desktop のプロンプトの欄にある **Talk to Claude** のボタンで通話を始めます。Claude は声で答え、頼んだことをセッションに渡します。Enterprise プランでは使えません
+5. [**changelog に v2.1.348 が加わった**](./latest-detail.md#5-changelog-に-v21348-が加わった):  
+  v2.1.348（2026年12月15日）の 104 項目です。HTTP の MCP サーバーがツールを失うなど、前の版で起きた不具合の修正と、self-hosted の runner の breaking な変更 4 つが入っています
 
 ## 新規追加されたページ
 
-（今回の対象期間に新規追加されたページはありません。なお `communications-kit` の 1 ページが外れました。軽微な更新の「その他」を参照）
+- [**Claude Desktop での SSH セッション**](./latest-detail.md#1-claude-desktop-での-ssh-セッション) ([日本語](https://code.claude.com/docs/ja/desktop-ssh#connect-to-a-remote-machine-and-start-a-session) / [English](https://code.claude.com/docs/en/desktop-ssh#connect-to-a-remote-machine-and-start-a-session)):  
+  `desktop-ssh`（207 行）。リモートマシンに要るもの、接続してセッションを始める 7 つの手順、プラグインや MCP サーバーの扱い、タスクを走らせたまま離れる方法をまとめています
+- [**Claude Desktop の SSH セッションのトラブルシューティング**](./latest-detail.md#2-claude-desktop-の-ssh-セッションのトラブルシューティング) ([日本語](https://code.claude.com/docs/ja/desktop-ssh-troubleshooting#find-your-message) / [English](https://code.claude.com/docs/en/desktop-ssh-troubleshooting#find-your-message)):  
+  `desktop-ssh-troubleshooting`（415 行）。Desktop に出たメッセージから対処を探すページです。接続の失敗、止まったセッション、ホストキー、プロキシと証明書、MCP サーバーのサインインを扱います
+- [**組織の SSH セッションを管理する**](./latest-detail.md#3-組織の-ssh-セッションを管理する) ([日本語](https://code.claude.com/docs/ja/desktop-ssh-admin#where-the-settings-go) / [English](https://code.claude.com/docs/en/desktop-ssh-admin#where-the-settings-go)):  
+  `desktop-ssh-admin`（541 行）。接続できるホストの絞り方、チームへの接続の配り方、Desktop がリモートマシンに置くもの、退職者のサインインの切り方、フックの守り方をまとめています
 
 ## 大幅に更新されたページ
 
-- [**HIPAA 対応組織向けに Claude Code をセットアップする**](./latest-detail.md#1-hipaa-setup-にクラウドの機能をオンにする手順が載った) ([日本語](https://code.claude.com/docs/ja/hipaa-setup#cloud-sessions-and-remote-control-under-the-hipaa-configuration) / [English](https://code.claude.com/docs/en/hipaa-setup#cloud-sessions-and-remote-control-under-the-hipaa-configuration)):  
-  `hipaa-setup` の 125 行（追加 114・削除 11）。どちらの HIPAA 設定が適用されているかの確かめ方、適用で変わること、クラウドの機能をオンにする 10 の手順、開発者に見える制限の表が加わりました
-- [**PR Steward をセットアップする**](./latest-detail.md#2-pr-steward-setup-にボットのプルリクエストの節ができた) ([日本語](https://code.claude.com/docs/ja/pr-steward-setup#run-pr-steward-on-pull-requests-from-bots) / [English](https://code.claude.com/docs/en/pr-steward-setup#run-pr-steward-on-pull-requests-from-bots)):  
-  `pr-steward-setup` の 119 行（追加 118・削除 1）。ボットの書き方、GitHub Actions のワークフローへの影響、上限、auto-merge がオンのときの扱い、止め方が載りました
-- [**クラウド環境を設定する**](./latest-detail.md#3-cloud-environments-に統合-hipaa-設定でのドメインの許し方が載った) ([日本語](https://code.claude.com/docs/ja/cloud-environments#network-access-with-the-unified-hipaa-configuration) / [English](https://code.claude.com/docs/en/cloud-environments#network-access-with-the-unified-hipaa-configuration)):  
-  `cloud-environments` の 84 行（追加 81・削除 3）。統合 HIPAA 設定の組織でドメインを許す手順と、塞がれる Claude API の呼び出しの節が加わりました
-- [**組織向けの LLM ゲートウェイをロールアウトする**](./latest-detail.md#4-llm-gateway-rollout-に会社のアカウントでのサインインの手順が載った) ([日本語](https://code.claude.com/docs/ja/llm-gateway-rollout#set-up-sign-in-with-company-accounts) / [English](https://code.claude.com/docs/en/llm-gateway-rollout#set-up-sign-in-with-company-accounts)):  
-  `llm-gateway-rollout` の 80 行（追加 77・削除 3）。ID プロバイダーへの登録から開発者への案内まで、7 つの手順が加わりました
-- [**すべての設定**](./latest-detail.md#5-settings-reference-に-inferenceidpoidc-が加わった) ([日本語](https://code.claude.com/docs/ja/settings-reference#inferenceidpoidc) / [English](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)):  
-  `settings-reference` の 56 行（追加 50・削除 6）。`inferenceIdpOidc` が加わり、`disableDirectMcpSkills` の `false` がクラウドプロバイダーにも効くと載りました
+- [**デスクトップアプリ**](./latest-detail.md#1-desktop-から-ssh-の説明が外れた) ([日本語](https://code.claude.com/docs/ja/desktop#ssh-sessions) / [English](https://code.claude.com/docs/en/desktop#ssh-sessions)):  
+  `desktop` の 1,414 行（追加 38・削除 1,376）。SSH の説明が新しい 3 ページに移り、音声通話の節が加わりました
+- [**MCP を使用して Claude Code をツールに接続する**](./latest-detail.md#2-mcp-にイベントの節ができタスクの説明が短くなった) ([日本語](https://code.claude.com/docs/ja/mcp#exit-clear-or-resume-while-an-mcp-task-runs) / [English](https://code.claude.com/docs/en/mcp#exit-clear-or-resume-while-an-mcp-task-runs)):  
+  `mcp` の 135 行（追加 88・削除 47）。イベントの節ができ、MCP タスクの説明が整理されました。MCP サーバーのスキルは、クラウドのセッションでも使え、1 つ 16 MiB までになりました
+- [**ツールリファレンス**](./latest-detail.md#3-tools-reference-の表から承認の要否の列がなくなった) ([日本語](https://code.claude.com/docs/ja/tools-reference) / [English](https://code.claude.com/docs/en/tools-reference)):  
+  `tools-reference` の 129 行（追加 62・削除 67）。ツールの一覧の表から「Permission required」の列がなくなり、`McpEvents` が加わりました
+- [**すべての設定**](./latest-detail.md#4-settings-reference-に-allownestedmodelaccessunderforcelogin-が加わった) ([日本語](https://code.claude.com/docs/ja/settings-reference#allownestedmodelaccessunderforcelogin) / [English](https://code.claude.com/docs/en/settings-reference#allownestedmodelaccessunderforcelogin)):  
+  `settings-reference` の 126 行（追加 75・削除 51）。`allowNestedModelAccessUnderForceLogin` が加わり、`sshHostCommands` の項目の説明が増えました
+- [**エラーリファレンス**](./latest-detail.md#5-errors-の早見表に-26-のメッセージが加わった) ([日本語](https://code.claude.com/docs/ja/errors#find-your-error) / [English](https://code.claude.com/docs/en/errors#find-your-error)):  
+  `errors` の 69 行（追加 49・削除 20）。早見表に 26 のメッセージが加わり、SSH のエラーの行が新しいページの案内に変わりました
+- [**コストを効果的に管理する**](./latest-detail.md#6-costs-の-team-と-enterprise-の説明が書き直された) ([日本語](https://code.claude.com/docs/ja/costs#claude-for-teams-and-enterprise) / [English](https://code.claude.com/docs/en/costs#claude-for-teams-and-enterprise)):  
+  `costs` の 54 行（追加 26・削除 28）。Team と Enterprise の費用の管理が書き直され、Console で人ごとの使用量を見る方法が載りました
 
 ## 軽微な更新
 
-今回の差分は **3 ファイル**（`llms.txt`・`llms-full.txt`・見出しマップ）です。対象期間の取り込みは 3 回で、この 3 ファイルが変わったのは `7d2f21a` の 1 回です。内容が変わったのは **52 ページ**（changelog と、外れた `communications-kit` を含む）です。以下は、大幅更新の 5 ページを除くページの変更と、changelog に加わった **v2.1.347（2026年12月14日、109 項目。Added 20・Changed 20・Improvements 7・Bug fixes 62）** です。単一のリリースなので、changelog の各項目への版の併記は省いています。新着情報（whats-new）のページはありません。
+今回の差分は **3 ファイル**（`llms.txt`・`llms-full.txt`・見出しマップ）で、対象期間の取り込みは `a66ae08` の 1 回です。内容が変わったのは **88 ページ**（changelog と新しい 3 ページを含む）です。以下は、新しい 3 ページと大幅更新の 6 ページを除くページの変更と、changelog に加わった **v2.1.348（2026年12月15日、104 項目。Added 10・Changed 15・Improvements 7・Bug fixes 72）** です。単一のリリースなので、changelog の各項目への版の併記は省いています。新着情報（whats-new）のページはありません。
 
 **新機能**
 
-- 統合 HIPAA 設定でのクラウドの機能（`remote-control`・`claude-code-on-the-web`・`web-quickstart`・`desktop`・`routines`・`errors`・`legal-and-compliance`・`zero-data-retention`・`admin-setup`。詳細はハイライト 1 参照）
-- PR Steward のボットのプルリクエストへの対応（`pr-steward`・`pr-steward-troubleshooting`。詳細はハイライト 2 参照）
-- 会社のアカウントでの LLM ゲートウェイへのサインイン（`llm-gateway-connect`・`llm-gateway-protocol`・`llm-gateway`・`gateways`・`authentication`・`managed-settings`・`model-config`。詳細はハイライト 3 参照）
-- **クラウドプロバイダーで MCP サーバーのスキルを使えるようになった**（`mcp` の h4「Turn on MCP skills on cloud providers」・`env-vars`・`managed-settings`）。管理設定で `disableDirectMcpSkills` を `false` にすると、Amazon Bedrock・Claude Platform on AWS・Google Cloud（Agent Platform と、Anthropic が管理する Claude Models on Google Cloud）・Microsoft Foundry で使えます（v2.1.347 以降）。Team や Enterprise のメンバー向けにすでに `false` にしている管理設定が、クラウドプロバイダーのセッションにも届くなら、そこでもオンになります。Claude apps gateway や LLM ゲートウェイを通すと使えず、Anthropic はこれらのスキルを検査しません — [日本語](https://code.claude.com/docs/ja/mcp#mcp-skills-on-cloud-providers) / [English](https://code.claude.com/docs/en/mcp#mcp-skills-on-cloud-providers)
-- **ゲートウェイの後ろで auto モードの確認が届いているかを調べる節ができた**（`llm-gateway-protocol` の h2「Debug auto mode checks」）。`claude --permission-mode auto` で始め、`/status` の **Auto mode server** の行を最初のプロンプトの前と返答の後に見比べます。値ごとの対処と、ログの要求で `safeguards` や `safeguard_results` が落ちていないかを見る手順があります — [日本語](https://code.claude.com/docs/ja/llm-gateway-protocol#debug-auto-mode-checks) / [English](https://code.claude.com/docs/en/llm-gateway-protocol#debug-auto-mode-checks)
-- **`/code-review` が既定で隠す指摘と、それを出すフラグが載った**（`code-review-local`）。Claude Opus 5.5 と Fable のモデルで effort が `max` 未満なら、もとからあるバグ（Pre-existing）と軽微な問題（Nit）を隠します。セキュリティか `REVIEW.md` に関わるものは隠しません。出すには `--include-nits` と `--include-pre-existing` を付けます（v2.1.339 以降）。`claude -p` と Agent SDK でこの既定が当たるのは v2.1.347 からです。指摘の重さを Important・Pre-existing・Nit に分けた表も加わりました — [日本語](https://code.claude.com/docs/ja/code-review-local#show-nits-and-pre-existing-bugs) / [English](https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs)
-- **`/tags` がコマンドの一覧に載った**（`commands`・`agent-teams`）。一部の Enterprise の組織で、管理者が用意したタグを 5 つまで選び、このセッションの使用量に付けます（v2.1.345 以降。クラウドのセッションでは使えません）。`agent-teams` には、分割ペインで使うなら tmux にするよう注意があります — [日本語](https://code.claude.com/docs/ja/commands#all-commands) / [English](https://code.claude.com/docs/en/commands#all-commands)
-- Added: 過去のプルリクエストで `/code-review` を試し、`REVIEW.md` の変更が効くかを確かめる `/eval-builder`（有料の Claude のプランでベータ）。ページは前回の差分で加わっています
-- Added: auto モードが止めた操作を許すプロンプト。Claude がその操作をせずに止まったときに出ます。ターミナルのコマンドなら、`ctrl+x y` でいつも許し、`ctrl+x o` で 1 回だけ許します
-- Added: VS Code とバックグラウンドのセッションで、始めたときと違うアカウントか組織で会話を続ける前に出るプロンプト（順次展開中）
-- Added: macOS・Linux・WSL で、ホームフォルダー・ディスク全体・最上位のシステムのフォルダーの `rm` を、スクリプトの中でも拒む確認。self-hosted の runner と、一時的な設定のフォルダーを使うときは対象外です
-- Added: API キーか Console のアカウントでサインインしている人向けの `/desktop` と `claude --desktop`。`/desktop` は、セッションを Claude Desktop に写す前に尋ねます（`desktop` と `commands` の `/desktop` の説明は、Claude のサブスクリプションが要るという書き方のままです）
-- Added: デバイス管理を使った会社のアカウントでのサインイン（詳細はハイライト 3 参照）
-- Added: Bedrock・Vertex・Foundry などのクラウドでの、MCP サーバーのスキル（ベータ）。管理者が管理設定で `disableDirectMcpSkills` を `false` にした場合で、`claude -p` では使えません
-- Added: fork と、VS Code と Claude Desktop のサブエージェントでの MCP タスク（時間のかかるツールの呼び出し）。この 2 つのアプリでは Bedrock・Vertex・Foundry でも使えます。`CLAUDE_CODE_DISABLE_MCP_TASKS=1` でオフになります
-- Added: Enterprise の Admin Console のサインインが切れる 7 日前からの警告。起動時と `claude -p` の標準エラーに出て、`claude auth status` には日付が出ます
-- Added: OpenTelemetry のコレクターに届かないときの、HTTP での送信のやり直しと、送信先の IPv6 アドレスと `user:password@` への対応
-- Added: Claude の Artifact ツールの検索。アーティファクトを題名で探せます
-- Added: プラグインのマーケットプレイスを外すか `claude plugin prune` を実行して、プラグインの保存したオプションかシークレットを消せなかったときの警告
-- Added: `/logout` と `claude auth logout` で、取り消せなかった MCP サーバーのサインインの名前を示す警告
-- Self-hosted runner: Added: 再起動しないシークレットの入れ替え。オーケストレーターが `--environment-secret-file` から新しいシークレットを読みます
-- Self-hosted runner: Added: Linux でメモリーが少ないときのログの警告と `/metrics` の 2 つのゲージ。runner がポーリングしていない理由がわかる `connected` と `last_error` も `GET /healthz` に加わりました
-- [VSCode] Added: 「Show older messages」のボタン。開き直した圧縮済みのセッションと、とても長いセッションで、前のメッセージを呼び戻します
-- [VSCode] Added: 新しい見た目の幅を変える `claudeCode.transcriptWidth` の設定（narrow・medium・wide）。既定でも、広いタブをこれまでより広く使います
-- [VSCode] Added: 新しい見た目で、チャットのセッションの履歴の Delete ボタン（anthropics/claude-code#91945）と、プロンプトのキャッシュの残り時間（分）（anthropics/claude-code#115157）
-- [Claude Code on the web] Added: Team と Enterprise のプランで、個人のクラウド環境をオフにする Owner の設定。メンバーは、組織で共有している環境でしか新しいセッションを始められなくなります
-- [Claude Code on the web] Added: クラウドのセッションで Claude がファイルを一度にいくつか送ったときの「Download all」ボタン
+- MCP サーバーのイベントの購読（`env-vars`・`feature-availability`・`channels`・`code-mode`。詳細はハイライト 2 参照）
+- 計画をサイドバーに開く `/plan`（`permission-modes`・`plugins/mods/overview`・`hooks`・`commands`・`interactive-mode`。詳細はハイライト 3 参照）
+- **`/buddy` がコマンドの一覧に載った**（`commands`）。UTC の 12 月 15 日から 1 月 3 日まで、メッセージの欄の横にいる仮想のペットを孵すか選べます。Pro・Max・Ultra プランが要り、ターミナルでは v2.1.347 以降とフルスクリーンモードが要ります — [日本語](https://code.claude.com/docs/ja/commands#all-commands) / [English](https://code.claude.com/docs/en/commands#all-commands)
+- **環境変数が 8 つ加わった**（`env-vars`）。`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS`（ハイライト 2）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`（大幅更新の `errors`）のほか、Ghostty と Kitty のフルスクリーンで画像の縮小表示を切り替える `CLAUDE_CODE_IMAGE_THUMBNAILS`、1 つの返答のツールの呼び出しが同時に走る数を絞る `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`、書き直された描画と切り替える `CLAUDE_CODE_NEW_RENDERER`・`CLAUDE_CODE_NEW_PAINTER`・`CLAUDE_CODE_NEW_VIRTUAL_LIST`、Claude apps gateway が外へつなぐときの TLS の鍵交換を決める `CLAUDE_GATEWAY_KEY_EXCHANGES` です — [日本語](https://code.claude.com/docs/ja/env-vars#variables) / [English](https://code.claude.com/docs/en/env-vars#variables)
+- **self-hosted の runner を更新する前の確認の節ができた**（`self-hosted-environments-deploy` の h2「Prepare your runners for a Claude Code update」）。v2.1.345 以降に上げる前に、試験用の環境で 1 台を更新し、commit・push・再開ができるかを見ます。会社のルート証明書、保存していない作業、Bedrock や Google Cloud の設定、ツールの呼び出しを止めるフック、ラッパーのスクリプトについて、先に直すことが挙げられています — [日本語](https://code.claude.com/docs/ja/self-hosted-environments-deploy#check-setup-before-update) / [English](https://code.claude.com/docs/en/self-hosted-environments-deploy#check-setup-before-update)
+- **self-hosted の runner を auto モードに備える手順ができた**（`self-hosted-environments-deploy` の h3「Update runners for auto mode」）。auto モードの確認が Claude Code からサーバーへ移りつつあるためです。v2.1.345 以降に更新し、`CLAUDE_CODE_AUTO_MODE_SERVER=0` などの確認を切る設定を外し、リポジトリーにある接続の設定を runner に写します — [日本語](https://code.claude.com/docs/ja/self-hosted-environments-deploy#update-runners-for-auto-mode) / [English](https://code.claude.com/docs/en/self-hosted-environments-deploy#update-runners-for-auto-mode)
+- **runner の入れ子のモデルアクセスのフラグが載った**（`self-hosted-environments-reference`）。`--nested-model-access` は、セッションの中のコマンドが `claude -p` を走らせ、セッションの持ち主としてモデルを呼べるようにします（v2.1.327 以降。既定はオフ）。呼べるモデルの `--nested-model-allow` が必須で、回数の上限の `--nested-model-call-budget` は既定で 200 です。`--trust-workspace` の `false` が無視するものに、リポジトリーのフック・`model`・アクセスを与える `sandbox.*` のキーが加わりました — [日本語](https://code.claude.com/docs/ja/self-hosted-environments-reference#runner-cli-flags) / [English](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)
+- **runner とオーケストレーターのメトリクスが増えた**（`self-hosted-environments-reference`）。使えるメモリー、環境のシークレットの期限、セッションが列で待った秒数、`spawn-runner` フックの枠の使用数などです。`GET /healthz` には `connected` と `last_error` が加わりました（v2.1.347 以降） — [日本語](https://code.claude.com/docs/ja/self-hosted-environments-reference#prometheus-metrics) / [English](https://code.claude.com/docs/en/self-hosted-environments-reference#prometheus-metrics)
+- **Kubernetes の ConfigMap か Secret でセッションに設定を渡せるようになった**（`self-hosted-environments-configuration`）。Linux で、runner のホストの設定ディレクトリー（既定は `~/.claude`）に読み取り専用でマウントします（v2.1.339 以降）。すでにマウントしているものは、更新すると中の設定・ルール・フック・`env` が効き始めるので、先に見直すよう警告があります — [日本語](https://code.claude.com/docs/ja/self-hosted-environments-configuration#seed-from-a-kubernetes-configmap-or-secret) / [English](https://code.claude.com/docs/en/self-hosted-environments-configuration#seed-from-a-kubernetes-configmap-or-secret)
+- **Trusted Devices に、端末に結び付いたサインインの説明が加わった**（`remote-control` の h3「Device-bound sign-ins」）。Chrome などが、パソコンに置いた鍵にサインインを結び付けていて、claude.ai がそれを受け入れると、サインインから 18 時間を過ぎても本人確認なしで使えることがあります。裏で登録されたブラウザーは **Trusted devices** の一覧に出ないことがあり、止めるには **Where you're logged in** の一覧からログアウトします。失くした端末の止め方は別の h4 になりました — [日本語](https://code.claude.com/docs/ja/remote-control#device-bound-sign-ins) / [English](https://code.claude.com/docs/en/remote-control#device-bound-sign-ins)
+- **iOS シミュレーターの割り当てと終了の条件が変わった**（`desktop-ios-simulator`）。プロンプトで名前を挙げなければ、ほかのセッションが使っていないシミュレーターを選びます（Claude Desktop v18.35363.0 以降）。すべて使用中なら、Mac のメモリー 8 GB につき約 1 台を目安に、新しく起動するか先に尋ねるかを決めます。約 60 分使わないと終了します（v19.9903.0 以降） — [日本語](https://code.claude.com/docs/ja/desktop-ios-simulator#when-every-running-simulator-is-in-use) / [English](https://code.claude.com/docs/en/desktop-ios-simulator#when-every-running-simulator-is-in-use)
+- **`UserPromptSubmit` フックの入力に `attachments` が加わった**（`hooks`・`agent-sdk/typescript`）。プロンプトと一緒に送った画像とドキュメントの配列です（v2.1.348 以降）。`@` などでパスを挙げたファイルは入りません。VS Code の拡張機能では、`prompt` のコマンドの前に、開いているファイルのパスか選んだテキストが入ることがあるとも載りました — [日本語](https://code.claude.com/docs/ja/hooks#userpromptsubmit-input) / [English](https://code.claude.com/docs/en/hooks#userpromptsubmit-input)
+- **Python の Agent SDK で、auto モードの確認が使えないときに自分のアプリに尋ねさせられるようになった**（`agent-sdk/python`）。`ask_when_auto_mode_cannot_check` と、そのことをアプリに伝える `auto_mode_unchecked` です（Python Agent SDK 0.2.194 以降）。許した呼び出しは確認なしで走るので、人が答える場合だけ使います。`agent-sdk/typescript` の同じオプションの説明も書き直されました — [日本語](https://code.claude.com/docs/ja/agent-sdk/python#claudeagentoptions) / [English](https://code.claude.com/docs/en/agent-sdk/python#claudeagentoptions)
+- **フルスクリーンモードでキーボードからリンクを開けるようになった**（`keybindings`・`fullscreen`）。空のプロンプトで `Shift+Left` を押すと会話の中にカーソルが出て、`Ctrl+]` でその下のリンクを開きます（v2.1.348 以降）。マウスでは、始まりをクリックし、`Shift` を押しながら終わりをクリックして選べます — [日本語](https://code.claude.com/docs/ja/keybindings#scroll-actions) / [English](https://code.claude.com/docs/en/keybindings#scroll-actions)
+- **`api_retry` のイベントに `usage_limit` が加わった**（`headless`）。`CLAUDE_CODE_RETRY_WATCHDOG` を設定し、使用量の上限が戻るのを待っている間だけ付き、戻る時刻が入ります（v2.1.348 以降） — [日本語](https://code.claude.com/docs/ja/headless#handle-api-retries) / [English](https://code.claude.com/docs/en/headless#handle-api-retries)
+- Added: `UserPromptSubmit` フックの入力の `attachments`。プロンプトと一緒に送った画像とドキュメントで、画像にはファイルのパスが付きます
+- Added: フルスクリーンモードでテキストを選び、リンクを開くキー。空のプロンプトで `Shift+Left` を押すと選び始めるためのカーソルが出て、`Ctrl+]` でその下のリンクを開きます
+- Added: `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`。設定しておくと、`claude -p` は終了せずに、壊れた `~/.claude.json` をいちばん新しい正常なバックアップから戻します
+- Added: 管理設定のフックが、走れなかったか、時間切れになったか、正しくない JSON を返したのに `claude -p` が続けるときの、標準エラーへの警告（Windows では、ターミナルでのテキスト出力のときだけ）
+- Added: スクリーンリーダーモードの許可のプロンプトのメモ欄。選択肢を選んでから Tab を押します
+- Windows: Added: Git Bash のコマンドに直接書いた、ホームフォルダーの `rm` を拒む確認。スクリプト・`bash -c`・PowerShell の中のものは対象外です
+- Self-hosted runner: Added: `spawn-runner` フックの枠がすべて埋まっていることと、Anthropic に報告できなかった失敗を示す、オーケストレーターのメトリクス
+- [VSCode] Added: auto モードか bypass permissions モードで Claude が Bash のコマンドで変えたファイルの、Review Session Changes への表示（Git リポジトリーだけ）
+- [Claude Code on the web] Added: 一部のクラウドと Remote Control のセッションの Copy conversation ボタン。長い会話を写すと一部のメッセージが抜ける場合に出ます
+- [Claude Code on the web] Added: 一部のクラウドのセッションの `/memory`。そのセッションが読み込んだ `CLAUDE.md` を表示します
 
 **機能改善**
 
-- **失敗したワークフローも `p` で再開できると載った**（`workflows`）。`/workflows` で実行を開いて `p` を押すと、一時停止・停止・失敗のどれからも再開できます。これまでの説明では、`p` は一時停止だけで、停止したものは Claude に頼んで走らせ直していました。失敗したエージェントの後に始まり、すでに終わったエージェントについては、「走り直す」から「走り直すことがある」に改められました — [日本語](https://code.claude.com/docs/ja/workflows#resume-after-a-pause) / [English](https://code.claude.com/docs/en/workflows#resume-after-a-pause)
-- **MCP サーバーのスキルの承認の説明が細かくなった**（`mcp`）。auto モードでも、分類器がすべてのプロンプトの代わりをするわけではない、という書き方になりました。**Allow this version** は、ターミナルで表示されたときに選べます。ask のルールか **Restrict to Always ask** があると、plan モードも含め、読み込むたびに承認が要ります — [日本語](https://code.claude.com/docs/ja/mcp#approvals-for-mcp-skills) / [English](https://code.claude.com/docs/en/mcp#approvals-for-mcp-skills)
-- **単体の Claude Design が閉じたのに合わせ、デザインシステムの同期の手順が変わった**（`artifacts` の h3「Sync to a design system that moved from standalone Claude Design」・`commands`）。**Settings > Design systems** で移行先のアーティファクトのリンクを探し、`/design-sync` が同期先を尋ねたらそれを渡します。`/design consent` と `/design-login` の説明も「すでに閉じた」に改められました — [日本語](https://code.claude.com/docs/ja/artifacts#move-a-design-system-from-standalone-claude-design) / [English](https://code.claude.com/docs/en/artifacts#move-a-design-system-from-standalone-claude-design)
-- **Enterprise で無効にしたモデルが Cowork に残る場合が載った**（`model-config`）。**Organization settings > Models** の **Auto model for unified Chat and Cowork** をオンにすると、対象のメンバーは、無効にしたモデルのうちこの設定が扱うものを、Cowork と統合された会話で引き続き使えます — [日本語](https://code.claude.com/docs/ja/model-config#when-the-allowlist-limits-cowork) / [English](https://code.claude.com/docs/en/model-config#when-the-allowlist-limits-cowork)
-- **Code Review の費用の見積もり方が変わった**（`code-review-costs`）。リポジトリーごとの平均は、`claude.ai/analytics/code-review` の **Repository breakdown** の表の **Avg $/run** で見ます。これまでは **Claude Ship** のページの **Cost** の欄でした — [日本語](https://code.claude.com/docs/ja/code-review-costs#estimate-your-spend) / [English](https://code.claude.com/docs/en/code-review-costs#estimate-your-spend)
-- **Claude apps gateway の、退職者などのアクセスが切れる時期の説明が慎重になった**（`claude-apps-gateway`・`claude-apps-gateway-config`・`claude-apps-gateway-deploy`・`claude-apps-gateway-on-aws`）。IdP が次のトークンの更新を拒んだ場合に、`ttl_hours` 以内にセッションが切れる、という条件付きの書き方です。「ロックしたキーは手元で上書きできない」という言い切りも、管理設定の階層で当てる、という説明に替わりました — [日本語](https://code.claude.com/docs/ja/claude-apps-gateway#whats-enforced-on-developers) / [English](https://code.claude.com/docs/en/claude-apps-gateway#whats-enforced-on-developers)
-- Changed: （breaking）`CLAUDE_CONFIG_DIR` を設定しているときの指示。`~/.claude` の指示を読み込まなくなりました。残すには、そのフォルダーの `CLAUDE.md` に `@~/.claude/CLAUDE.md` を足し、`rules` を `~/.claude/rules` につなぎます
-- Changed: （breaking）TLS。認証局の印がないか、別の用途に限った、信頼済みのルート証明書と中間証明書を拒みます。証明書を発行し直し、古いものを外します
-- Changed: （breaking）`Bash(rm *)` や `Bash(sed *)` のような Bash の許可のルール。`xargs` がそれらを走らせるときには当たらなくなり、尋ねるか、`claude -p` では拒みます
-- Changed: （breaking）Agent SDK のアプリと Claude Code GitHub Actions での、`$` や括弧などシェルの構文を含む読み取り専用の Bash のコマンド。アプリの許可か `Bash` の許可のルールが要るようになりました
-- Changed: plan モードで、望むことがはっきりしない点を、計画の前にもっと尋ねるように
-- Changed: `/remote-control <message>`。Remote Control をオンにして、そのメッセージを Claude に送ります。セッションの名前は `/rename` で付けます。`/remote-control off` でオフになります
-- Changed: `claude remote-control --only-plugins claude-science`。root でも `--dangerously-skip-sandbox` を付ければ使え、ジョブスケジューラーのある場所では GPU について尋ね、ほとんどの更新では尋ね直さなくなりました
-- Changed: スキルとコマンドで、`ID$1` のように大文字 1〜2 文字の後に書いた `$N`。書いたまま残ります。代わりに `$ARGUMENTS[1]` を使います
-- Changed: `/logout` と `claude auth logout` が、できる場合は、最近使ったサインインを取り消すよう MCP サーバーに頼むように。サーバーによっては、ほかのコンピューターでもサインアウトします
-- Changed: 対象を指定しない `/code-review`。Graphite か git-town で積み重ねたブランチでは、今のブランチだけをレビューします。全部をレビューするには `/code-review origin/main...HEAD plus uncommitted changes` とします
-- Changed: `/code-review` の指摘。セキュリティか `REVIEW.md` に関わるものに印が付き、印のない指摘はどれも重要なので「Important」の表示はなくなりました
-- Changed: ゲートウェイの後ろと Bedrock・Vertex・Foundry での、理由のわからない 400 エラーからの立て直し。1 回やり直し、それでもだめなら `/clear` まで任意の API の機能をオフにします
-- Changed: Bedrock・Google Cloud・Claude apps gateway への要求。ベータのヘッダーが 1 つ増えました。プロキシが拒むなら通すようにするか、`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` ですべて外します
-- Changed: 自分で決めた接続先の URL・ゲートウェイ・Bedrock・Vertex・Foundry で最初の応答を待つ時間。5〜6 分でなく 5 分で終わります。長く待つには `CLAUDE_STREAM_IDLE_TIMEOUT_MS` を上げます
-- Changed: Claude にサインインしているとき、Claude がコネクターと Web から保存するファイル。macOS と Linux では自分だけが読め、macOS と Windows ではダウンロードしたものとして印が付きます
-- Changed: 新しい `rm` の確認のための、Claude の `PATH`。自分と Claude が交互に使うと Bazel 8 以前がビルドし直すなら、その設定に `--action_env=PATH=<your PATH>` と `--host_action_env=PATH=<your PATH>` を書きます
-- Changed: OpenTelemetry の `claude_code.llm_request` のスパン。`gen_ai.request.model` から `[1m]` の印が外れ、`gen_ai.response.id` はメッセージの ID になりました（失敗した要求では付きません）
-- Changed: ゲートウェイ向けのヒントのヘッダー。tmux か iTerm2 のペインのチームメイトは、`main` でなく `x-claude-code-request-class: subagent` を送ります
-- Changed: mod が、読み込みや読み込み直しなどの決まった行を会話の記録に出さないように。失敗は引き続き出ます
-- Self-hosted runner: Changed: （breaking）`--nested-model-access` とサーバー管理の設定を使うセッション。その中で始めた古い Claude Code は拒まれます。更新するか、このオプションをオフにします
-- Improved: Bedrock・Google Cloud・Claude apps gateway での `/effort` と `ultrathink`。新しいモデルでは effort を変えてもプロンプトのキャッシュが残り、`ultrathink` のターンは xhigh で走ります
-- Improved: Bedrock・Vertex・Foundry とテレメトリーがオフのときの読み取り。@ で付けた短い PDF を開き、長いものは最初の 10 ページを読み、一度に 500 ファイルまで見つけます
-- Improved: Bedrock・Vertex・Foundry とテレメトリーがオフのときの圧縮。どのスキルが途中で切れたかを Claude に伝えるので、読み込み直せます
-- Improved: フルスクリーンモードでのマウスの操作。スクロールバー、パネルの閉じるボタン、スライダーの矢印が押しやすくなりました
-- Improved: スクリーンリーダーモード。見出しと引用はそうだと読み上げ、`/` と `@` は候補の数を伝え、macOS のターミナルの VoiceOver は返答を終わってから読みます
-- Windows: Improved: 割り当てたネットワークドライブにあるプロジェクトの起動の速さ
-- [VSCode] Improved: 新しい見た目の速さ。長いセッションを開くときと切り替えるとき、検索、打つたびに更新されるようになった `@` の後のファイルの一覧です
+- **統合 HIPAA 設定を適用した後の GitHub の扱いが詳しくなった**（`hipaa-setup`）。組み込みの連携がオフになっても、適用の前に開発者がつないだアカウントなら、クラウドのセッションとスケジュールタスクは clone と fetch を続けられます。Claude の GitHub App に権限があれば、組織がつないだ GitHub アカウントの非公開リポジトリーに push もできます。残っているネットワークの許可を見直す手順が独立し、クラウドの機能をオンにする手順は 10 から 11 になりました — [日本語](https://code.claude.com/docs/ja/hipaa-setup#what-applying-the-unified-configuration-changes) / [English](https://code.claude.com/docs/en/hipaa-setup#what-applying-the-unified-configuration-changes)
+- **対象を指定しない `/code-review` の比べる相手が変わった**（`code-review-local`）。これまでの説明ではブランチの upstream でしたが、`origin` の既定のブランチと比べる、と改められました。Graphite か git-town で積み重ねたブランチでは、親のブランチと比べます（v2.1.347 以降）。未コミットの変更は、追跡しているファイルのものが対象です — [English](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)
+- **`CLAUDE_CONFIG_DIR` を設定したときの指示の置き場所が載った**（`memory`・`agent-sdk/hosting`）。個人の指示はそのフォルダーの `CLAUDE.md` に、ルールはその `rules/` に置きます。v2.1.347 以降は `~/.claude` の指示が読み込まれなくなることがあるので、残すには `@~/.claude/CLAUDE.md` を足します。Windows では、取り込みのパスをスラッシュで書かないと読み込まれないとも載りました — [日本語](https://code.claude.com/docs/ja/memory#user-level-rules) / [English](https://code.claude.com/docs/en/memory#user-level-rules)
+- **macOS のセキュリティソフトで Claude Code を許す方法が載った**（`setup` の h4「Allowlist Claude Code in macOS endpoint security software」）。更新の後もルールが当たり続けるよう、Team ID の `Q6L2SF6YDW` と署名の識別子 `com.anthropic.claude-code` で許します — [日本語](https://code.claude.com/docs/ja/setup#allowlist-claude-code-in-macos-endpoint-security-software) / [English](https://code.claude.com/docs/en/setup#allowlist-claude-code-in-macos-endpoint-security-software)
+- **イベントとスパンの突き合わせ方が載った**（`monitoring-usage` の h4「Span IDs on events」・`agent-sdk/observability`）。`tool_decision` と `tool_result` は `tool_use_id` で `claude_code.tool` のスパンに結び付けます。サブエージェントのスパンは、`claude_code.tool` ではなく `claude_code.tool.execution` の下に入ると改められました。API キーやクラウドプロバイダーのセッションに利用者の情報を付ける例も、シェルの `export` から管理設定の JSON に替わっています — [日本語](https://code.claude.com/docs/ja/monitoring-usage#span-ids-on-events) / [English](https://code.claude.com/docs/en/monitoring-usage#span-ids-on-events)
+- **VS Code で自分の `claude` を使う方法が載った**（`vs-code-settings` の h4「Run your own Claude Code binary」）。`claudeProcessWrapper` に v2.1.339 以降のバイナリーを設定します。それより古いものは同梱のバイナリーのパスをプロンプトとして読むので、最初の引数を捨てるスクリプトを挟みます — [日本語](https://code.claude.com/docs/ja/vs-code-settings#run-your-own-claude-code-binary) / [English](https://code.claude.com/docs/en/vs-code-settings#run-your-own-claude-code-binary)
+- **アーティファクトの上限が 23 MiB になった**（`artifacts`）。16 MiB を超えるページには v2.1.348 以降が要ります — [日本語](https://code.claude.com/docs/ja/artifacts#page-constraints) / [English](https://code.claude.com/docs/en/artifacts#page-constraints)
+- **Claude apps gateway が次の接続先に切り替えない応答が増えた**（`claude-apps-gateway-config`）。ユーザープロファイルの ID を付けた要求に Amazon Bedrock が返した 403 は、ゲートウェイの AWS の認証情報か IAM の権限が理由でなければ、切り替えません（ゲートウェイ v2.1.348 以降） — [日本語](https://code.claude.com/docs/ja/claude-apps-gateway-config#upstreams) / [English](https://code.claude.com/docs/en/claude-apps-gateway-config#upstreams)
+- **Agent SDK のパッチリリースにも breaking な変更が入りうると書かれた**（`agent-sdk/hosting`）。これまでは semver に従うのでパッチは続けて取り込むよう勧めていましたが、更新のたびに changelog を見るよう改められました — [日本語](https://code.claude.com/docs/ja/agent-sdk/hosting#runtime-dependencies) / [English](https://code.claude.com/docs/en/agent-sdk/hosting#runtime-dependencies)
+- **ゲートウェイの後ろの auto モードの調べ方が詳しくなった**（`llm-gateway-protocol`）。試すのに要る版が v2.1.319 から v2.1.345 に上がりました。この試験はストリーミングの応答だけを見るので、そうでない応答も自分で確かめます。`/status` に **Proxy** の行があれば、その中継も疑います — [日本語](https://code.claude.com/docs/ja/llm-gateway-protocol#debug-auto-mode-checks) / [English](https://code.claude.com/docs/en/llm-gateway-protocol#debug-auto-mode-checks)
+- **Google Cloud で GitHub Actions を使うときの権限が狭まった**（`github-actions-cloud-providers`）。`roles/aiplatform.user` の代わりに、`aiplatform.endpoints.predict` だけを持つカスタムロールを使います。Claude Code 専用のプロジェクトを使うことと、有効にする API の一覧も改められました — [日本語](https://code.claude.com/docs/ja/github-actions-cloud-providers#set-up-the-integration) / [English](https://code.claude.com/docs/en/github-actions-cloud-providers#set-up-the-integration)
+- **マーケットプレイスから外したプラグインが残る場合が載った**（`plugins/host-marketplace`・`plugins/marketplace-reference`）。v2.1.348 以降、`github` か `git` のソースに `.claude-plugin/marketplace.json` 以外の `path` を書いているユーザーでは、`forceRemoveDeletedPlugins` を使っても入ったままです — [日本語](https://code.claude.com/docs/ja/plugins/host-marketplace#uninstall-removed-plugins-from-users%E2%80%99-machines) / [English](https://code.claude.com/docs/en/plugins/host-marketplace#uninstall-removed-plugins-from-users%E2%80%99-machines)
+- **ひとりでにオフになったスケジュールタスクが消えることがあると載った**（`routines`）。1 回だけの実行の後などにオフになり、30 日オフのままだと、自動で削除されることがあります — [日本語](https://code.claude.com/docs/ja/routines#edit-and-control-scheduled-tasks) / [English](https://code.claude.com/docs/en/routines#edit-and-control-scheduled-tasks)
+- **`/tags` が Enterprise プランのベータになった**（`commands`）。使えるかは組織のデータとコンプライアンスの設定によります。`/code-review` の書式に `--include-nits` と `--include-pre-existing` も加わりました — [日本語](https://code.claude.com/docs/ja/commands#all-commands) / [English](https://code.claude.com/docs/en/commands#all-commands)
+- **effort を送らないようにするときの、もう 1 つの上限が載った**（`model-config`）。`maxEffortLevel` のほかに、組織がロールごとに決めた上限があれば、管理者に `high` 以上へ上げてもらいます — [日本語](https://code.claude.com/docs/ja/model-config#send-no-effort-level) / [English](https://code.claude.com/docs/en/model-config#send-no-effort-level)
+- **claude.ai から同期したスキルの説明が短くなった**（`skills`）。名前がほかのコマンドと重なるときは、`/anthropic-skills:pdf` のような完全な名前で実行します。同期を確かめる間隔や、過去の版での表示の違いの説明は外れました — [日本語](https://code.claude.com/docs/ja/skills#when-a-synced-skill-name-matches-another-command) / [English](https://code.claude.com/docs/en/skills#when-a-synced-skill-name-matches-another-command)
+- **worktree の外で再開されたときの、`claude -p` と Agent SDK の扱いが整理された**（`worktrees`）。標準エラーに `Notice:` が出れば分離なしで続き、`Error:` が出れば再開を断って止まります — [日本語](https://code.claude.com/docs/ja/worktrees#the-session-resumes-outside-its-worktree) / [English](https://code.claude.com/docs/en/worktrees#the-session-resumes-outside-its-worktree)
+- **プラグインを外すときに `--prune` を付けられると載った**（`plugins/security`）。ほかのプラグインが使わない、自動で入った依存のプラグインも消します — [日本語](https://code.claude.com/docs/ja/plugins/security#remove-a-plugin-you-no-longer-trust) / [English](https://code.claude.com/docs/en/plugins/security#remove-a-plugin-you-no-longer-trust)
+- **テレメトリーの送り先の説明が広がった**（`network-config`）。`http-intake.logs.us5.datadoghq.com` には、Anthropic の API を直接使うときだけでなく、`ANTHROPIC_BASE_URL` の LLM ゲートウェイを使うときにも送ります — [日本語](https://code.claude.com/docs/ja/network-config#network-access-requirements) / [English](https://code.claude.com/docs/en/network-config#network-access-requirements)
+- Changed: ターミナルとクラウドの `/code-review`。Opus 5.5 と Fable で effort が max 未満なら、見逃したバグを探し、軽微な指摘を隠します。`--include-nits` か `--include-pre-existing` で表示します
+- Changed: 自動メモリー。`MEMORY.md` を、そのとおりに従うべき指示としては Claude に渡さなくなりました。厳しいルールは `CLAUDE.md` に書きます
+- Changed: VS Code と `claude -p`。Claude のプランで始めたチャットが Console の API キーで続く前に止まります。続けるには、VS Code では `/fork`、`claude -p` では `--fork-session` か `--allow-account-switch` を使います
+- Changed: Claude にサインインしているときの、OpenTelemetry の費用・トークン・API の要求のデータ。サードパーティのプラグインとそのスキルの名前が入ります。入れないようにするには `OTEL_LOG_TOOL_DETAILS=0` を設定します
+- Changed: `.credentials.json` をマウントしたコンテナでのサインアウト。ホストもサインアウトし、ホストに保存したプラグインのシークレットも消えます
+- Changed: `claude -p` とパイプで渡す実行。スキルとコマンドの `!` のシェルの行のうち、パイプで渡した引数（ただの 1 語を超えるもの）を使うものは、その場では走らず Claude に任されます。信頼する引数はプロンプトで渡します
+- Changed: サンドボックス・クラウド・Remote Control のセッションの差分の表示。リポジトリー自身の git のフィルターが変えるファイル（`nbstripout` を使うノートブックなど）は、中身を出しません
+- Changed: Artifact ツール。23 MiB までのページとファイルを公開できます。これまではページとテキストファイルが 16 MiB、ほかが 15 MiB まででした
+- Changed: mod の `ui.offer`。プロンプトの提案を作る前にも発火し、mod が断れるようになりました。トーストだけを受け取るには `place: "toast"` に絞ります
+- Self-hosted runner: Changed: （breaking）`--nested-model-access`。2.1.346 と同じ動きになり、サーバー管理の設定か Anthropic が管理する git の下では、入れ子のモデルアクセスは開きません
+- Self-hosted runner: Changed: （breaking）ワークスペースを信頼していないときの git の読み取り。クローンのフィルターのほとんどを飛ばします（ふつうの Git LFS は除きます）。差分が失敗するか、実際にはない編集が出ることがあります。部分クローンでは全体の fetch が要ることがあります
+- Self-hosted runner: Changed: （breaking）同じ読み取り。`.git/index` か `.git/objects` の中身がシンボリックリンクなら失敗し、`git ls-remote`、`timeout` のような前置きの後、Windows では先に尋ねます
+- Self-hosted runner: Changed: （breaking）同じ読み取りが自前の `git` のラッパーに求めるもの。`--exec-path`・`rev-parse`・`config` を許し、`PATH` と `GIT_*` の変数を渡す必要があります
+- [VSCode] Changed: サインアウト。開いているチャットの Remote Control もオフになります。サインインした後、`/remote-control` でオンに戻せます
+- [VSCode] Changed: 新しい見た目。自分のメッセージは右側の吹き出しになり、選んだコード・ターミナルの出力・ブラウザーのタブはその中のチップになります
+- Improved: 灰色の文字と、明るいテーマの色付きの語のコントラスト
+- Improved: auto モードがコマンドを止めた後のプロンプト。パイプや `&&` を含むコマンドも、1 回だけでなくセッションの間ずっと許せます
+- Improved: `claude -p` と `dontAsk` モード。許可のルールがプログラムを許していて、`xargs` 経由だけが通らないとき、Claude は諦めずにそのプログラムを直接走らせます
+- Improved: プラグインのスキルが多いセッションの起動の速さ。遅いディスクでいちばん効きます
+- Improved: デスクトップと Web の、Remote Control とクラウドのセッション。ブランチがベースからどれだけ遅れているかと、プルリクエストに取り込む新しいコミットがあることを示します
+- Windows: Improved: Git Bash の起動に 10 秒以上かかる一部の遅いパソコンでの、Bash のコマンドの速さ。そこでは、パスフレーズ付きの鍵で `ssh` を使うのに SSH エージェントが要るようになりました
+- [Claude Code on the web] Improved: self-hosted の環境の管理者向けの詳細。runner がつながっていないまま列で待つセッションと、開始に失敗してやり直しを待つセッションを示します
 
 **バグ修正**
 
-- `/compact` の後、または新しいプロンプトの直前に圧縮が走ったときに、前の作業を続けて何も尋ねないよう Claude に伝わる問題を修正
-- 何を許すかを決めるとき、auto モードがあなたの言ったことを考えに入れない問題を修正（走っているサブエージェントに言ったこと、ターミナルでプロンプトか計画を断ったときに言ったこと、ゲートウェイの後ろで Claude の質問に答えたこと）
-- `WebFetch` の許可のルールが、Claude がサブエージェント経由で読むページに当たらない問題を修正（auto モードは 1 つずつレビューし、`Agent` の `ask` のルールがあると尋ねるか `claude -p` で失敗していました）
-- ファイアウォール・プロキシ・組織のポリシーが要求を拒んだとき（403）に、`/login` かサインインを案内する問題を修正
-- `/mcp` の Re-authenticate が一部のサーバーからサインアウトさせる問題を修正。古いトークンを取り消すには、先に Clear authentication を選びます（anthropics/claude-code#113862）
-- HTTP のサーバーの最初のツールの一覧が途中で切れるか、読み込み中に変わると、セッションの間ずっと MCP のツールが欠けるか古いままになる問題を修正
-- チャンネル（`--channels`）からのメッセージが、Claude Code がそのツールを並べる前に届くと、ターミナルで失われる問題を修正
-- worktree での `claude --continue` が Claude Desktop の会話の古い写しを開く問題と、`/resume` が止めたバックグラウンドの会話を 2 回並べるか、Claude に古い `CLAUDE.md` を渡す問題を修正
-- `/rewind` で消したメッセージが始めたエージェントが走り続ける問題と、使えるバックアップがないファイルを知らせない問題を修正。`--rewind-files` は、そのために何も戻せなければ終了コード 1 で終わります
-- 読んでいない保存済みのメモリーや、別のセッションが `MEMORY.md` に足した行を、Claude が上書きする問題を修正
-- セルに ID のない Jupyter のノートブックで、Claude が違うセルを消すか上書きする問題を修正
-- Claude のアプリから遅れてメッセージが届くと、止めたサブエージェントがまた始まる問題と、「Send now」がサブエージェントをバックグラウンドに移さず止めることがある問題を修正
-- 名前が report・summary・findings・analysis で始まる `.md` ファイルをサブエージェントが書けない問題を修正（anthropics/claude-code#44657、anthropics/claude-code#81475）
-- Claude の作業中に送った画像を、サブエージェントとツールが開けない問題を修正
-- スキルとコマンドの中の `$20` のような値段が引数で上書きされる問題を修正。`$N` は 1 桁になったので、10 番目以降には `$ARGUMENTS[10]` を使います（anthropics/claude-code#87109）
-- 自分の `enabledPlugins` の設定のプラグインが、まだコンピューターにないと読み込まれない問題（anthropics/claude-code#76759）と、短い `claude -p` の実行で claude.ai のプラグインが読み込まれない問題を修正
-- 管理者がサーバー管理の設定から `disableSideloadFlags` を外した後も、`--plugin-dir`・`--mcp-config`・`--agents` を付けたセッションが拒まれる問題を修正
-- `CLAUDE_ENV_FILE` に書き足す `SessionStart` フックが、再開と圧縮のたびに同じ行を足す問題を修正（Bash のコマンドがすべて失敗することがありました）
-- `/clear` の後に `SessionStart` フックのメッセージが出ない問題、プロンプトでの `mcp_tool` フックのただのテキストが Claude に届かない問題、`claude -p` の起動時にプラグインの `InstructionsLoaded` フックが走らない問題を修正
-- フックの `watchPaths` が巨大なフォルダーを指すとき、またはキー割り当てのファイルがとても大きいときの起動時に、打ち込みが数秒固まる問題を修正
-- 起動時にメッセージを送るつもりで押した Enter がフルスクリーンを試す案内への同意になり、Claude Code が再起動してメッセージが失われる問題を修正
-- effort の設定を落とすか書き換えるゲートウェイの後ろで、`/effort` か圧縮の後のターンがすべて失敗する問題と、LiteLLM が古いモデルに切り替えたときにターンが失敗する問題を修正
-- `/ultrareview` の開始中に Esc を押すと、レビューが走り続けて課金されうるのに「cancelled」と出る問題を修正。レビューを止めるか、止められなかったと伝えるようになりました
-- Claude が advisor に尋ねた後、起きていないプロンプトのキャッシュの外れを `/cost` とステータスラインが伝える問題を修正（anthropics/claude-code#114031）
-- 後の更新の確認が成功しても、赤い「Auto-update failed」の行が終了するまで残る問題を修正
-- `claude -p` の plan モードが、計画を出す前に、ないツールを探してターンを使う問題を修正
-- `claude purge` が、worktree のものなど、残すメモリーも消すと伝える問題を修正。残すものを警告するようになりました
-- リポジトリーの `core.hooksPath` が `~` で始まると、Claude Code が worktree を作った後にその git フックが走らなくなる問題を修正
-- tmux と iTerm2 のペインのチームメイトが、そこで `←` を押すか `/background`・`/tui`・`/setup-bedrock`・`/setup-vertex` を実行するとチームから抜ける問題を修正
-- `@./` のようなパスの一覧で、Windows では Tab が一覧を閉じる問題と、Enter か Tab が別の語を上書きするか似た名前のファイルを選ぶ問題を修正
-- フルスクリーンモードで写したテキストに、`@` と `/` のメニューの後ろの余分な行が入るか、「Jump to bottom」の表示の下の語が欠ける問題を修正
-- 狭いウィンドウで、`/memory` のファイル名と `/model` の既定のモデルが切れ、Web 検索の「don't ask again」が隠れる問題を修正
-- スクリーンリーダーモードで、バックグラウンドのセッションのプロンプトが Esc しか受け付けない問題と、macOS のターミナルで VoiceOver が新しいテキストを飛ばす問題を修正
-- `/design-sync` が一部のフォント・コンポーネント・ドキュメントを落とし、一部のトーストとダイアログを切り取る問題を修正
-- ディスクが空きの inode の数を伝えないとき、失敗したコマンドを inode の不足のせいにする問題を修正（anthropics/claude-code#113387）
-- 対象の IP アドレスを限った会社の証明書の後ろで、接続に失敗する問題を修正
-- mod で、圧縮のフックが消したメッセージが再開で戻る問題、一部のサードパーティのモデルのツールの呼び出しが失われる問題、claude.ai のコネクターが 2 回目のサインインを求める問題を修正
-- macOS: ワイルドカードの `Read` の deny のルールがあると、ネットワークドライブとクラウドのドライブで、サンドボックスの中のコマンドが始まるまで数分かかる問題を修正（2.1.346 で起きた不具合）
-- Linux: seccomp のプロファイルが `personality` のシステムコールを塞ぐ場所で、Claude Code が起動時に落ちる問題を修正
-- Remote Control: Claude が取りかかる前に Stop を押したメッセージが走る問題と、auto モードのプロンプトが待っている間、Claude Desktop と VS Code のセッションが idle に見える問題を修正
-- Windows: Astrill VPN が入っていると起動時に落ちる問題を修正
-- Windows: フォルダーとファイルのリンクが、見えないエクスプローラーのウィンドウで開く問題を修正
-- Self-hosted runner: 1 つのセッションの出力を読めないと、runner が終了してすべてのセッションが止まる問題を修正
-- [VSCode] @ で付けたファイルの保存していない変更を Claude が見落とす問題を修正
-- [VSCode] コードを巻き戻すと、メッセージを送る前に打って保存していなかったテキストが消える問題を修正
-- [VSCode] 提案された差分への編集が、すぐに保存するか承認の前にファイルが変わると失われる問題と、保存時の整形が遅いと Claude の次の編集が失われる問題を修正
-- [VSCode] 質問かパーミッションのプロンプトに答えないままにした会話を開き直すと、その後のターンが欠ける問題を修正
-- [VSCode] パネルのセッションに戻ったとき、または Kill Terminal の後に、ターミナルで行ったターンが欠ける問題を修正
-- [VSCode] `/model` がセッションの最初のモデルに戻したと言いながら、プロンプトが別のモデルに行き続ける問題を修正
-- [VSCode] セッションを fork するか巻き戻した後、サブエージェントが前の作業を失う（「No transcript found」）問題を修正
-- [VSCode] `@browser` が開くか一覧から選んだ Chrome のタブを、Claude が使えない問題を修正。ページを選んでいなければ、`/clear` でそのタブが閉じます
-- [VSCode] `search.followSymlinks` がオフでも @ の候補がリンクをたどる問題と、とても大きいフォルダーでファイルが抜けるか、正確な名前が下のほうに並ぶ問題を修正
-- [VSCode] 行の先頭に貼ったコードを送ると、最初の行の字下げが失われる問題を修正
-- [VSCode] 大きなメッセージの後、名前を変えたセッションが前の名前に戻る問題を修正
-- [VSCode] 録音が始まる前にマイクのボタンが準備できたように見え、最初の言葉が失われる問題を修正
-- [VSCode] VS Code のテレメトリーの設定をオフにした後も、作業中・バックグラウンドのタスクの実行中・Remote Control の使用中のセッションが使用状況のイベントを送り続ける問題を修正
-- [VSCode] 新しい見た目で、開いたプロンプトの下に打ったテキストが 5 行目から消える問題と、Cursor のサイドバーに Session history と New session がない問題を修正
-- [VSCode] 新しい見た目で、計画のタブが開いている間は計画のリンクが効かない問題を修正（anthropics/claude-code#116606）
-- [Claude Code on the web] self-hosted の runner のセッションで、MCP サーバーのフォームかリンクの求めが出ず、時間切れまで Claude が待つことがある問題を修正
-- [Claude Code on the web] 一部のクラウドのセッションが、保存できない環境の設定の編集を勧める問題を修正
-- [Claude Code on the web] Claude の質問で終わったスケジュールタスクの実行が、完了と表示される問題を修正
-- [Remote Control] 切断されたターミナルのセッションで、メッセージを送ると Claude が返答しているように見えることがある問題を修正。つながり直すまでメッセージは待つ、とページに出るようになりました
+- 一部の HTTP の MCP サーバーが、短いネットワークの切断の後にツールを失う問題を修正（2.1.347 で起きた不具合）
+- 新しいベータのヘッダーを、その名前を挙げた 403 で拒むゲートウェイかクラウドのプロキシの後ろで、新しいモデルへのメッセージがすべて失敗する問題を修正（2.1.347 で起きた不具合）
+- 自分が止めたバックグラウンドのコマンド・エージェント・モニター・MCP の呼び出しを、アプリの再起動かセッションの開き直しの後に Claude が始め直す問題を修正
+- 使用量の上限に届いている間、バックグラウンドのコマンド・スケジュールタスク・チームメイトなどの知らせで Claude が起きるたびに、上限のメッセージが繰り返される問題を修正
+- `/compact` か `!` のコマンドの間に打ったメッセージが、1 つずつ別のターンとして送られる問題を修正
+- 覚えるよう頼んだパスワードやコードを、Claude が自動メモリーから消す問題を修正（2.1.341 から 2.1.346 で始めた会話）
+- ターミナル・VS Code・Claude Desktop の Code タブで承認したばかりの計画の手順を、auto モードが止める問題を修正
+- `PreToolUse` か `PermissionRequest` のフックに出てくるというだけで、`package.json` のようなよくあるファイルへの Claude の最初の編集を auto モードが拒む問題を修正（2.1.346 で起きた不具合）
+- 何も消さない一部の Bash のコマンドを、auto モードが危険な削除として拒む問題を修正
+- バックグラウンドのサブエージェントが終わってから続けるよう言われると、Claude がいつまでも待つ問題を修正
+- ゲートウェイの後ろの auto モードで、セッションの後のほうでゲートウェイが理由のわからない 400 か 422 で拒むと、同じメッセージを最大 13 回送る問題を修正（2.1.347 で起きた不具合）
+- サブエージェントが報告すると、時間のかかる commit か push がバックグラウンドに移される問題を修正（失敗した commit フックが、Claude の次の編集を消すことがありました）
+- ゲートウェイの後ろの Claude 以外のモデルが前の思考を求める場合に、auto モードの外で再開したセッションがメッセージのたびに 400 で失敗する問題を修正（2.1.347 で起きた不具合）
+- 圧縮の直後に再開したセッションが前のファイルのバックアップを上書きし、コードの巻き戻しで違うテキストに戻る問題を修正
+- クラウドと `claude remote-control` のセッションの巻き戻しを修正。`/compact` より前への巻き戻しがセッションの再起動で元に戻ることと、サーバーが保存していないのに済んだと伝えることがありました
+- ファイルを読んでいる途中で止めると、Claude がそのファイルを上書きできてしまう問題を修正（見ていないノートブックと、古いモデルでは任意のファイル）
+- トークンを更新している途中の `gh` の呼び出しを Claude Code が止め、GitHub CLI（`gh` 2.103 以降）からサインアウトさせる問題を修正。Linux で `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` を使うなら、`gh` も 2.104 以降に更新します
+- セッションの名前の変更か自動の題名が前の名前に戻ることがある問題と、バックグラウンドのセッションの名前が最初のターンの後に変わる問題を修正
+- 遅い接続か混み合ったコンテナのフルスクリーンモードで、マウスの動きが Claude を中断するか、`35;61;29M` のような文字をプロンプトに打ち込む問題を修正
+- フルスクリーンモードの外で、ストリーミング中に列の幅が変わると、縦に長い表の文字がスクロールバックで欠けるか重なる問題を修正
+- 元に戻す操作（`Ctrl+_`）が、貼り付け・補完・履歴の選択と一緒に打ったテキストまで消す問題と、ダイアログの後に何もしない問題を修正。送ったことのあるプロンプトを呼び出して置き換わった下書きも戻せるようになりました
+- `↑` を押した後にダイアログか `Ctrl+O` を開くと、書きかけのプロンプトが失われる問題と、`↑` が止めたプロンプトを画像なしで戻す問題を修正
+- しまっておいた `!` か `/` のコマンドがひとりでにプロンプトに戻り、次に打った行と一緒に走る問題を修正。`Ctrl+S` を押すまで待つようになりました
+- 貼った画像の後で改行すると、プロンプトに余分な空白が入る問題を修正（anthropics/claude-code#91929）
+- プラグインのマーケットプレイスの更新が、そのフォルダーにある push していない自分の変更を消す問題を修正。しばらくの間 `~/.claude/plugins/.trash` に残るようになりました
+- プラグインの自動更新が、動いているプラグインを、npm のパッケージを入れられなかったものに置き換える問題を修正
+- macOS で、Apple の git が HTTPS のログインをキーチェーンに置いていると、非公開リポジトリーの `git-subdir` のプラグインを入れられない問題を修正
+- `~/.claude` のカスタムエージェント・コマンド・出力スタイルが、読み込み直しに 3 秒より長くかかると、走っているセッションから消える問題を修正
+- `/branch` の後か、セッションを別のアカウントに写した後に、Claude が前のサブエージェントにメッセージを送ると「No transcript found for agent ID」になる問題を修正
+- 一部のワークフローが「parallel() expects an array of functions, not promises」のエラーですぐに失敗する問題を修正
+- `/cd` の後、サブエージェントが新しいフォルダーの `CLAUDE.md` を受け取らない問題と、そのフォルダーの `CLAUDE.md`・`AGENTS.md`・ルールで `InstructionsLoaded` フックが発火しない問題を修正
+- `.bash_profile` のようなシェルの起動ファイルがフォルダーを移ると、Bash のコマンドが違うフォルダーで走ることがある問題を修正
+- macOS と Linux で、サンドボックスの中のコマンドの後に、シンボリックリンクの `.git/hooks` か設定ファイルが消えることがある問題を修正。名前を変えて残し、Claude が知らせるようになりました
+- macOS と Linux で、ステータスライン・フック・シェルのコマンドを止めると、同じプロセス ID を割り当てられた無関係のプロセスが終わることがある問題を修正
+- サーバーがセットアップのメッセージを拒むと、コネクターにツールがないことがある問題を修正
+- サインインしていないプラグインの MCP サーバーが同じアドレスにあると、対話のセッションで claude.ai のコネクターが隠れる問題を修正
+- MCP サーバーのフォームを修正。サインインか再接続の後に取り消されるもの、サーバーが取り消しても最初のフォームが開いたままになるもの、開いている間に HTTP のツールの呼び出しが 60 秒で時間切れになるものがありました
+- デプロイの名前が既定のままだと、`claude-haiku-4-5-20251001` のような日付付きのモデル ID が Microsoft Foundry で失敗する問題を修正
+- カスタムヘッダーの `anthropic-user-profile-id` が、Amazon Bedrock（`claude gateway` 経由も含む）で効かない問題を修正。受け付けるモデルでは、ID を要求の本文に入れるようになりました
+- IP アドレスで指定したコレクターへの、TLS 付きの gRPC での OpenTelemetry の送信を修正
+- `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY` が、1 つの返答のツールの呼び出しが同時に走る数を絞らない問題を修正
+- Read ツールが、バイト順マークのない多くの UTF-16 のファイルを文字化けして見せる問題を修正
+- 新しい GitHub CLI が入ったクラウドのセッションで、`/code-review <number>` がそのプルリクエストでなく checkout しているブランチをレビューする問題を修正
+- 設定ファイルに書き込めなかったのに、`/permissions` と `/config` が変更したと伝える問題を修正
+- `claude purge` が、プロジェクトのフォルダーの外にある git の worktree の会話の記録を黙って残す問題を修正。警告するようになりました
+- macOS 27 で、Claude in Chrome のセットアップがいつまでも待つ問題と、入っている拡張機能を `/chrome` が見つからないと示す問題を修正
+- `gettext` が入っていない Fedora で、不明なコマンドがメモリーを使い切るまでシェルを起動し続ける問題を修正（anthropics/claude-code#115140）
+- スクリーンリーダーモードで、Claude の返答のリンクがアドレスを示さない問題を修正
+- スクリーンリーダーモードと Terminal.app で、フォルダーを信頼するかを尋ねるプロンプトが、セキュリティの案内のアドレスを示さない問題を修正
+- スクリーンリーダーモードで、`/tasks` のシェルとエージェントのページの経過時間が毎秒描き直される問題を修正
+- スクリーンリーダーモードで、メニューの入力欄の Ctrl+Backspace・Option+Delete・Ctrl+W が単語を消さない問題を修正
+- 画面の拡大鏡が、`/diff` などのプラグインのペインで選んだ行を追わない問題を修正。`CLAUDE_CODE_ACCESSIBILITY=1` なら、カーソルがその行へ移ります
+- Linux: `pkill -f` がそれを走らせた Bash のコマンドを終わらせる問題と、`pgrep -f` がそのコマンド自身のシェルを見つける問題を修正
+- Linux: ファイルには書けてもフォルダーが読み取り専用のとき（サンドボックスなど）、`~/.claude.json` が保存されず、最初の設定が繰り返される問題を修正
+- Remote Control: `claude remote-control` が、始めるたびにアーカイブしたセッションを開き直す問題と、管理者が許した後も走るのを拒む問題を修正
+- Remote Control: ログインの期限が切れていると、バックグラウンドのセッションを削除したときにサインアウトすることがある問題を修正（2.1.347 で起きた不具合）
+- Windows: Claude がシェルのコマンドを走らせている間、エディターとスクリプトが大きなファイルを保存できない問題と、遅い Git リポジトリーでファイルを移せないか書き直せない問題の、ほとんどの場合を修正
+- Self-hosted runner: 失敗したリポジトリーのダウンロードがディスクに残り、ディスクを埋めていく問題を修正
+- Self-hosted runner: Gerrit か古い git サーバーが大きなリポジトリーを準備している間に、`git fetch` が 2 分で打ち切られる問題を修正。最大 10 分待つようになりました
+- Self-hosted runner: 安全の確認に 403 で答えるゲートウェイの後ろで、auto モードのターンが認証のエラーで失敗する問題を修正
+- [VSCode] 許可のプロンプトに誤って答えてしまう問題を修正。メッセージの欄に打った数字、チャットをクリックして打った後の Enter、検索の欄の Enter が原因でした（anthropics/claude-code#116867）
+- [VSCode] ステータスバーで選んだ Python の環境を、セッションが無視する問題を修正
+- [VSCode] Windows の割り当てたドライブか `subst` のドライブで、同じファイルに打ち込むと Claude の編集が失われる問題と、後のメッセージを巻き戻すと、Claude の編集中に打った未保存のテキストが消える問題を修正
+- [VSCode] 提案された編集を修正。チャットをクリックした後に差分を Save で閉じると変更が失われ、キーの入力が差分に隠れたチャットに届いていました。差分は、そのチャットの後ろに開くようになりました
+- [VSCode] VS Code を閉じて開き直すと、Claude のタブの送っていないプロンプトが失われることがある問題を修正
+- [VSCode] Claude がサブフォルダーへ移った後、返答のファイルのリンクが別のフォルダーの同じ名前のファイルを開く問題と、Remote Control でそのサブフォルダーへのリンクが開かない問題を修正
+- [VSCode] 選んだコードの一部を Claude が編集した後も、その選択を今のものとして扱う問題と、メッセージの欄から外した選択が、編集を受け入れるか断った後に戻る問題を修正
+- [VSCode] Claude in Chrome をつないでいると、セッションの題名がブラウザーの自動操作にちなんだものになる問題を修正
+- [Claude Code on the web] self-hosted の環境の管理者向けの詳細で、runner が応答しなくなった後もセッションが Active と出る問題を修正。「Runner not responding」と出るようになりました
+- [Remote Control] デスクトップアプリで Claude の返答を読んだ後も、電話ではセッションが未読のままになることが多い問題を修正
+- [Claude Tag] Claude が頼まれて Slack の別のスレッドかチャンネルに投稿すると、頼んだ人に通知が届く問題を修正。メンションではなく、プロフィールへのリンクになりました
+- [Claude Tag] ボットが始めた Slack のスレッドで Claude をタグ付けした人の名前が、プルリクエストの説明に入らないことが多い問題を修正
 
 **その他**
 
-- **プラグインの community マーケットプレイスが非推奨になった**（`plugins/anthropic-marketplaces` の h3「Deprecated `claude-community` marketplace」・`plugins/install`・`plugins/overview`・`plugins/security`）。`claude-community` から入れたプラグインは読み込まれなくなることがあります。claude.ai のアカウントでサインインしているなら、`claude.ai/plugins` で同じプラグインを自分のアカウントに足し、`claude plugin disable <plugin>@claude-community` で古いほうをオフにします。公式のマーケットプレイスと比べる表と、community のマーケットプレイスを足す手順は外れました — [日本語](https://code.claude.com/docs/ja/plugins/anthropic-marketplaces#add-the-community-marketplace) / [English](https://code.claude.com/docs/en/plugins/anthropic-marketplaces#add-the-community-marketplace)
-- **`communications-kit` のページが外れた**。Claude Code を組織に広めるときの告知文・使い方のヒントの連載・よくある質問の答えをまとめた約 520 行のページで、`llms.txt`・`llms-full.txt`・見出しマップのいずれからもなくなりました
-- **サンドボックスのリンクと説明の手直し**: 前回の分割で残っていた `sandboxing` の節へのリンクが、`permission-modes`・`agent-sdk/python`・`agent-sdk/typescript`・`agent-sdk/secure-deployment` では `sandbox-setup` か `sandbox-reference` へ、`admin-setup`・`permissions`・`sandbox-setup`・`sandbox-admin-config` では `sandboxing` のページの先頭へ直されました。`sandboxing` では、セキュリティの境界ではないという警告と、対応する OS の説明がページの先頭近くに移りました。`sandbox-environments` の注意書きは、どの方法でもネットワークに届くセッションは Claude が読めるデータを漏らしうる、という内容に書き直されています
-- **そのほかの言い換え**: `skills` の h4「Skill features that don't apply」が「Features Claude Code ignores in MCP skills」になり、`tools-reference` の `ReportFindings` の説明が短くなりました。`artifacts` では、新しいアーティファクトの公開がプロンプトなしで通るかは許可のモードによる、と改められています
-- **ページの並べ替え**: `llms-full.txt` の中で `fast-mode` の位置が変わりました。内容の変化はありません。`cloud-environments`・`model-config`・`permissions` は、これまでどおり 2 回ずつ載っています
+- **SSH の説明の移動に伴うリンクの付け替え**: `deep-links`・`desktop-quickstart`・`security-guidance`・`model-config`・`monitoring-usage` などの、`desktop` の SSH の節へのリンクが、新しい 3 ページに直されました。`security-guidance` では、プラグインの写しがパソコンにあっても足りるとは限らない、という言い方になっています
+- **サポートへの連絡方法の手順が外れた**: `troubleshooting`・`troubleshoot-install` では、claude.ai で **Get help** を選ぶ手順の代わりに、ヘルプセンターの記事を見る形になりました
+- **過去の版の動きの説明が外れた**: `amazon-bedrock`・`fast-mode`・`google-vertex-ai`・`prompt-caching`・`statusline`・`sub-agents` などで、「Before v2.1.…」で始まる注記が減りました。`channels-reference` からは fakechat のサーバーへの案内が、`ultrareview` からは「Claude がひとりでに始めることはない」という一文が外れています
+- **plan モードの入り方の言い換え**: `champion-kit`・`common-workflows`・`glossary`・`how-claude-code-works` などで、`Shift+Tab` を押す案内が外れるか、`--permission-mode plan` か `/plan` に替わりました
+- **役割や範囲の言い換え**: `feature-availability` の Remote Control は Team と Enterprise で「Owner-enabled」に、`admin-setup` の Console の費用の上限は「組織とワークスペース」になりました。`claude-apps-gateway`・`claude-apps-gateway-deploy`・`managed-settings` では、`gatewayInternalNetworks` の値が正しくないと新しいサインインを拒む、という説明が短くなっています。`cli-reference` の `--allow-account-switch` は「今の claude.ai のアカウント」でなく「今のサインイン」で続ける、となりました
+- **振る舞いの説明の手直し**: `agent-teams` では、終了して再開するとプロセス内のチームメイトは止まったまま、とまとめられました。`agent-view` には、MCP タスクもバックグラウンドに移せることがあると載っています。`agent-sdk/permissions` と `permission-modes` では、Linux と macOS で root のときに `bypassPermissions` が使えない件が、root でないユーザーで始め直す、という案内になりました。`settings` には、2 つの `settings.local.json` の許可のルールは合わさる、と条件付きで書かれています。`chrome` には、VS Code で `@browser:` の一覧から選んだ既存のタブは `/clear` でも閉じない（v2.1.347 以降）と載りました
+- **そのほかの字句の手直し**: `agent-sdk/file-checkpointing`・`agent-sdk/user-input`・`claude-code-on-the-web`・`llm-gateway-connect`・`platforms`・`plugins/code-intelligence`・`plugins/org`・`pr-steward-pull-requests`・`sandbox-environments`・`share-sessions`・`terminal-config`・`vs-code-guide` の数行です。`llm-gateway-connect` では、ゲートウェイでの SSH セッションの説明から「beta」の語が外れました
+- **ページの並べ替えと重複**: `llms-full.txt` の中で `fast-mode`・`model-config`・`plugins/overview`・`self-hosted-environments-identity` の位置が変わりました。2 回ずつ載っているページは、`cloud-environments`・`model-config`・`permissions` から、`cloud-environments`・`large-codebases`・`permissions`・`troubleshoot-install` に替わりました。`large-codebases`・`plugins/overview`・`self-hosted-environments-identity` の内容に変化はありません。`setup` のインストールのコードブロックには `theme={null}` が 14 回重なっていますが、表示には関わりません
 
 ## 新着情報
 
@@ -196,11 +222,11 @@
 
 ## 関連リンク
 
-- 前回サマリ(ライト版): [./archives/latest/2026-12-11.md](./archives/latest/2026-12-11.md)
-- 前回サマリ(詳細版): [./archives/latest-detail/2026-12-11.md](./archives/latest-detail/2026-12-11.md)
+- 前回サマリ(ライト版): [./archives/latest/2026-12-14.md](./archives/latest/2026-12-14.md)
+- 前回サマリ(詳細版): [./archives/latest-detail/2026-12-14.md](./archives/latest-detail/2026-12-14.md)
 
 <!--
-base_commit: 5658fc9915bfd45c543a2e4287f552143d7e5846
-head_commit: 7d2f21ab3fae433a2517fd43631f354976683e8c
-generated_at_full: 2026-12-15T15:11:11+09:00
+base_commit: 7d2f21ab3fae433a2517fd43631f354976683e8c
+head_commit: a66ae0823795634c1feac487101bda681fc005bf
+generated_at_full: 2026-12-16T15:13:46+09:00
 -->
