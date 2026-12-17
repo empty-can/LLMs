@@ -8308,8 +8308,8 @@ Build MCP servers and clients using our official SDKs. SDKs are classified into 
 |    [Go](https://go.sdk.modelcontextprotocol.io) | [modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk) | Tier 1 |
 |    [Rust](https://rust.sdk.modelcontextprotocol.io) | [modelcontextprotocol/rust-sdk](https://github.com/modelcontextprotocol/rust-sdk) | Tier 1 |
 |    [Ruby](https://ruby.sdk.modelcontextprotocol.io) | [modelcontextprotocol/ruby-sdk](https://github.com/modelcontextprotocol/ruby-sdk) | Tier 1 |
+|    Swift | [modelcontextprotocol/swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) | Tier 1 |
 |    [Java](https://java.sdk.modelcontextprotocol.io) | [modelcontextprotocol/java-sdk](https://github.com/modelcontextprotocol/java-sdk) | Tier 2 |
-|    Swift | [modelcontextprotocol/swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) | Tier 3 |
 |    [PHP](https://php.sdk.modelcontextprotocol.io) | [modelcontextprotocol/php-sdk](https://github.com/modelcontextprotocol/php-sdk) | Tier 3 |
 |    [Kotlin](https://kotlin.sdk.modelcontextprotocol.io) | [modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk) | Tier 3 |
 
@@ -8725,6 +8725,8 @@ All three are built on the same shared core, so a connection behaves identically
 
 The package also installs **`mcpdo`**, an experimental [connection client](/docs/2026-07-28/tools/inspector/mcpdo) that connects to a server once and keeps it open across many commands, on the same core.
 
+Beyond the base protocol, the Inspector supports the official [MCP Apps](/extensions/apps/overview) (rendered in the web client), [Skills](/extensions/skills/overview), [Tasks](/extensions/tasks/overview), [Events](/extensions/events/overview), and [Enterprise-Managed Authorization](/extensions/auth/enterprise-managed-authorization) extensions. See the [Extension Support Matrix](/extensions/client-matrix) for other clients.
+
 ![](https://mintcdn.com/mcp/pUebPdrb6PY5_mfH/images/inspector/web-monitor-sidebar.png?fit=max\&auto=format\&n=pUebPdrb6PY5_mfH\&q=85\&s=2ced9eeefa020be53fe4fe957b7d07c6)
 
 The MCP Inspector web client after a tool call, with the monitoring sidebar pinned and widened so the JSON-RPC exchange stays readable while you work.
@@ -8938,13 +8940,15 @@ The web app listens for the OAuth callback on its own URL, while the CLI and TUI
 
 | Surface | Default callback | Why |
 | - | - | - |
-| **Web** | `<origin you opened the Inspector at>/oauth/callback`, by default `http://127.0.0.1:6274/oauth/callback` | The main app server already has an HTTP listener. Copy the exact value from the **Redirect URI** field in Server Settings. |
+| **Web** | `<origin you opened the Inspector at>/oauth/callback`, by default `http://127.0.0.1:6274/oauth/callback` | The main app server already has an HTTP listener. Copy the exact value from the **Redirect URI** field in Server Settings. The path can be changed (see below). |
 | **CLI** | `http://127.0.0.1:6276/oauth/callback` | A dedicated loopback listener, so it doesn't collide with a running web Inspector. |
 | **TUI** | `http://127.0.0.1:6276/oauth/callback` | The same listener as the CLI. |
 
 **Register `http://127.0.0.1:6276/oauth/callback`** on any IdP that requires pre-registered redirect URIs before using the CLI or TUI. A predictable default is the point: you register once and reuse it.
 
-For the CLI and TUI, override it with `--callback-url` or `MCP_OAUTH_CALLBACK_URL`. The web callback always follows the page's origin, so `localhost` and `127.0.0.1` produce different redirect URIs there too.
+For the CLI and TUI, override it with `--callback-url` or `MCP_OAUTH_CALLBACK_URL`. The web callback always follows the page's origin, so `localhost` and `127.0.0.1` produce different redirect URIs there too. Its **path** is configurable: when your registration lists a different same-origin path (a Client ID Metadata Document that registers `/callback`, say), set **Client Settings → OAuth Redirect → Callback path**, and the web client sends and listens on `<origin><path>` instead. It is saved as `oauthCallbackPath` in `client.json`, and must be a plain path starting with `/` that is not `/` itself, does not end in a file name with an extension, does not start with `/api`, and is not `/healthz`.
+
+The CLI and TUI listener acts only on the flow in progress. A callback whose `state` belongs to another flow, a repeat callback, or a request to the wrong path is ignored, and the browser gets a page saying sign-in has not finished rather than one claiming it did.
 
 > [!WARNING]
 >
@@ -8967,18 +8971,18 @@ For the CLI and TUI, override it with `--callback-url` or `MCP_OAUTH_CALLBACK_UR
 | File | Contents |
 | - | - |
 | `~/.mcp-inspector/storage/oauth.json` | Non-secret OAuth state (discovery metadata, PKCE verifiers, granted scope, public client ids), keyed by canonicalized server URL. Written owner-only. |
-| `~/.mcp-inspector/storage/client.json` | Install-level client settings (client metadata URL, enterprise IdP). The same file the web client's **Client Settings** dialog writes. |
-| The server's `oauth` block in the [catalog file](/docs/2026-07-28/tools/inspector/configuration#catalog-file-format) | Per-server client id/secret, scopes, the enterprise-managed flag, and the [step-up](#mid-session-re-authorization) policy. |
+| `~/.mcp-inspector/storage/client.json` | Install-level client settings (client metadata URL, enterprise IdP, web callback path). The same file the web client's **Client Settings** dialog writes. |
+| The server's `oauth` block in the [catalog file](/docs/2026-07-28/tools/inspector/configuration#catalog-file-format) | Per-server client id/secret, scopes, the enterprise-managed flag, [DPoP](#dpop-sender-constrained-tokens), and the [step-up](#mid-session-re-authorization) policy. |
 
 The path to `oauth.json` is resolved in order: `MCP_INSPECTOR_OAUTH_STATE_PATH`, then `<MCP_STORAGE_DIR>/oauth.json` (see [Environment variables](/docs/2026-07-28/tools/inspector/configuration#environment-variables)), then the default above. All three clients resolve it the same way. Command-line `--client-id` / `--client-secret` / `--client-metadata-url` override `client.json`.
 
-The secrets themselves (access and refresh tokens, client secrets, registration access tokens, and IdP session tokens) are not in `oauth.json`. They go to the [secret store](/docs/2026-07-28/tools/inspector/configuration#where-secrets-are-stored), which is the OS keychain when one is reachable. `MCP_INSPECTOR_PERSIST_TOKENS` limits which acquired tokens are kept: `all` (default), `access` (no refresh tokens), or `none` (re-authorize every run). See [Secret store variables](/docs/2026-07-28/tools/inspector/configuration#secret-store-variables).
+The secrets themselves (access and refresh tokens, client secrets and private keys, registration access tokens, IdP session tokens, and DPoP keys) are not in `oauth.json`. They go to the [secret store](/docs/2026-07-28/tools/inspector/configuration#where-secrets-are-stored), which is the OS keychain when one is reachable. `MCP_INSPECTOR_PERSIST_TOKENS` limits which acquired tokens are kept: `all` (default), `access` (no refresh tokens), or `none` (re-authorize every run). See [Secret store variables](/docs/2026-07-28/tools/inspector/configuration#secret-store-variables).
 
 ## Mid-session re-authorization
 
 A server can refuse a *single* request mid-session with a `401` or a `403 insufficient_scope`, and the Inspector handles both without dropping the connection:
 
-* **Re-authorization**: the token expired or was revoked. The Inspector parses the `WWW-Authenticate` challenge and re-runs the flow, then retries the failed request.
+* **Re-authorization**: the token expired or was revoked. The Inspector parses the `WWW-Authenticate` challenge (a `DPoP`-scheme challenge is read the same way as a `Bearer` one) and re-runs the flow, then retries the failed request.
 * **Step-up**: the request needs scopes the current token doesn't carry. The Inspector re-authorizes for the union of the held and required scopes, so the new token covers everything the old one did plus the newly required scopes.
 
 In the **web** client, re-authorization shows a **Re-authentication required** banner, and step-up opens an **Additional permissions required** dialog listing the scopes, which you confirm with **Authorize**. Each server's **Insufficient-scope response** setting can turn step-up off so the `403` surfaces as an error instead. In the **CLI**, step-up prompts on stderr:
@@ -8988,6 +8992,41 @@ Proceed with step-up authorization? [y/N]
 ```
 
 Answer **y** to continue. Piped input works (`echo y | ...`), as long as it's newline-terminated or stdin closes. **N**, or EOF with no answer, declines. A non-TTY stdin that sends nothing within 5 seconds fails with `auth_required`, which is distinct from an explicit decline. Enterprise-managed step-up re-mints silently, with no prompt.
+
+## DPoP (sender-constrained tokens)
+
+The Inspector can request [DPoP](https://datatracker.ietf.org/doc/html/rfc9449)-bound tokens, as adopted for MCP by [SEP-1932](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1932). It is off by default and set per server:
+
+| Client | How to turn it on |
+| - | - |
+| Web | **Use DPoP (sender-constrained tokens)** in Server Settings → OAuth Settings |
+| CLI | `--dpop` |
+| mcpdo | `mcpdo connect --dpop` |
+| TUI | **X** on the Auth tab |
+| File | `"oauth": { "dpop": true }` in the [catalog file](/docs/2026-07-28/tools/inspector/configuration#catalog-file-format) |
+
+With it on, the Inspector generates one ES256 key per server and signs a DPoP proof on every token request. When the authorization server answers with `token_type: DPoP`, the token is presented under the `DPoP` scheme with a fresh proof on every request to the MCP server, and a `use_dpop_nonce` challenge is answered once. An authorization server that ignores the proof and returns Bearer tokens is unaffected.
+
+The key is stored with the tokens and cleared with them: its private half goes to the secret store, never to `oauth.json`, and under `MCP_INSPECTOR_PERSIST_TOKENS=none` it is not persisted at all. The `DPoP` request header is redacted in the Network log like `Authorization`.
+
+## Custom headers on OAuth requests
+
+A server's custom `headers` are also sent on the OAuth requests the Inspector makes to **that server's own origin**: protected-resource and authorization-server discovery, client registration, the code exchange, refresh, and revocation. This keeps a deployment that routes by header (an `X-Environment: staging` selecting a tenant on one hostname) consistent between its MCP endpoint and the OAuth endpoints beside it.
+
+They are never sent to any other origin. An authorization server elsewhere was named by the server under test, not by you, and custom headers often carry credentials. A header the request already sets is never replaced, and `Authorization`, `Cookie` and the framing and content-negotiation headers are never copied.
+
+## Issuer checks
+
+Authorization-server metadata must carry an `issuer` equal to the URL it was fetched for ([RFC 8414 §3.3](https://datatracker.ietf.org/doc/html/rfc8414#section-3.3)), and discovery fails with `Issuer mismatch in authorization server metadata` when it does not. Some providers publish a non-matching issuer on purpose: Microsoft Entra ID's multi-tenant `organizations` and `common` endpoints name a `{tenantid}` template. For an authorization server you trust, check **Skip issuer metadata validation** in Server Settings → OAuth Settings (`oauth.skipIssuerMetadataValidation` in the file). It is per server, never turned on for you, and relaxes metadata discovery only: the [RFC 9207](https://datatracker.ietf.org/doc/html/rfc9207) `iss` check on the authorization response still runs.
+
+## Enterprise-managed authorization
+
+With **enterprise-managed authorization** on for a server (`oauth.enterpriseManaged`), the Inspector signs you in at the enterprise IdP configured in Client Settings, exchanges that sign-in for an ID-JAG whose audience is the resource authorization server's advertised issuer, and redeems the ID-JAG at the resource authorization server. See the [extension](/extensions/auth/enterprise-managed-authorization) for the protocol.
+
+* **Client authentication at the resource authorization server.** With a **Resource AS Client Private Key** (`oauth.clientPrivateKey`, a PKCS#8 PEM or a private JWK) the redemption uses `private_key_jwt` ([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)) and sends no client secret. Otherwise a configured client secret is used, and with neither the client is public. The key is a secret, kept in the secret store like a client secret.
+* **Pinning the resource authorization server.** **Resource AS Expected Issuer** (`oauth.expectedIssuer`) limits those client credentials to the authorization server you name. On a mismatch the Inspector stops before the ID-JAG exchange, so no ID-JAG is minted and no client credential is sent. While it is set, **Skip issuer metadata validation** is ignored for the server.
+* **Transport rules.** Every enterprise-managed token request is refused unless its token endpoint is `https` (a loopback host may use `http`), and follows a redirect only when it stays on the token endpoint's own origin.
+* **DPoP.** With [DPoP](#dpop-sender-constrained-tokens) on, the ID-JAG redemption is signed and the resulting token is presented with proofs. The IdP sign-in and the ID-JAG exchange are not signed.
 
 ## Non-interactive and CI runs
 
@@ -9000,6 +9039,8 @@ mcp-inspector --cli "$URL" --transport http --stored-auth-only --method tools/li
 ```
 
 `--stored-auth-only` never starts interactive OAuth or step-up, never opens a browser, uses the shared store if a token is there, and fails immediately otherwise.
+
+To see where a flow goes wrong, add `--oauth-debug` (the CLI, or `mcpdo connect`). Each OAuth step is printed to stderr as it happens, even under `--quiet`: the metadata URLs and their statuses, the client registration request and response, the authorization URL, and the token request and response. Tokens, codes, verifiers and client secrets are redacted.
 
 ## Handing off from the web client to the CLI
 
@@ -9037,9 +9078,12 @@ The `deepLink` in the handoff block navigates a browser straight to a *connected
 
 ## Inspecting auth state
 
-* **Web**: the Connection Info panel shows the authorization status, the client registration type, the client ID, granted scopes, and the access token, and offers **Clear OAuth state and disconnect** for the active server. Clearing also revokes the grant unless the server's **Revoke tokens on clear** setting is off.
-* **TUI**: the **Auth** tab (`a`) shows the same fields and clears state the same way.
+* **Web**: the Connection Info panel shows the authorization status, the client registration type, the client ID, granted scopes, and the access token, and offers **Clear OAuth state and disconnect** for the active server. A server with stored credentials, connected or not, also has a **Clear OAuth** button on its card in the server list, and a **Clear OAuth** icon in the header beside **Disconnect**. Each asks for confirmation, saying whether the grant will be revoked too.
+* **TUI**: the **Auth** tab (`a`) shows the same fields, plus the access token's decoded (unverified) claims: issuer, audience, subject, scopes, and issued-at and expiry relative to now. It clears state the same way.
 * **CLI**: `--list-stored-auth` shows what's on disk, and `--relogin` revokes and discards it and starts over.
+* **mcpdo**: `mcpdo auth/show <url>` prints the decoded access-token claims (never the token), and `mcpdo auth/clear` clears stored state.
+
+Clearing in the web client or TUI also revokes the grant at the authorization server ([RFC 7009](https://datatracker.ietf.org/doc/html/rfc7009)) unless the server's **Revoke tokens on clear** setting is off. Revocation uses the authorization-server metadata the OAuth flow stored, including metadata that came from discovery, and a grant is revoked only where the endpoint can be shown to belong to the issuer that minted it. A token bound to a different issuer is cleared without being revoked, and reported as such, rather than sent to a server that never issued it.
 
 
 # CLI client
@@ -9079,6 +9123,8 @@ mcp-inspector --cli --config ./mcp.json --server myserver --method tools/list
 
 When the server comes from a file, its per-server settings (headers, timeouts, OAuth, [protocol era](/docs/2026-07-28/tools/inspector/protocol-eras), and roots) apply to the connection, resolved exactly as the TUI and web client resolve them. A `--header` flag overrides the file's headers for that run while leaving its timeouts and OAuth in place.
 
+`MCP_CATALOG_PATH` names the default catalog only when the run has no ad-hoc target and no `--config` file, so a shell that exports it can still run one-off ad-hoc or `--config` invocations.
+
 Later examples abbreviate whichever of these forms you use, along with its `--transport` or `--config`/`--server` flags, as `<server>`.
 
 > [!NOTE]
@@ -9096,7 +9142,7 @@ See [Configuration and flags](/docs/2026-07-28/tools/inspector/configuration) fo
 
 | `--method` | Required companions | Notes |
 | - | - | - |
-| `initialize` | None | Connect-only probe: `{serverInfo, protocolVersion, capabilities, instructions}`. |
+| `initialize` | None | Connect-only probe: prints `serverInfo`, `protocolVersion`, `capabilities` and `instructions`. |
 | `tools/list` | None | `--strict` turns its schema portability check into a gate (see [CI gates](#ci-gates)). |
 | `tools/call` | `--tool-name`, plus optional `--tool-arg` / `--tool-args-json` | `--load` calls it repeatedly (see [Load testing](/docs/2026-07-28/tools/inspector/load-testing)). |
 | `resources/list` | None | |
@@ -9108,17 +9154,30 @@ See [Configuration and flags](/docs/2026-07-28/tools/inspector/configuration) fo
 | `logging/setLevel` | `--log-level` | Legacy era only; modern servers opt in per request instead. |
 | `skills/list` | None | `--verify` checks the skills returned (see [CI gates](#ci-gates)). |
 | `skills/get` | `--uri` | Same `--verify` option. |
+| `events/list` | None | Every event type, across all pages (see [Events](#events)). |
+| `events/poll` | `--event-name`, plus optional `--event-arg` / `--cursor` | One poll of one event type. |
 | `servers/list` | None | Read the catalog **without connecting** to anything. |
 | `servers/show` | `--server` | Same, for one entry. |
 | `servers/add` | `--server`, plus a positional target or `--server-url` | Write the catalog without connecting (see [Editing the catalog](#editing-the-catalog)). |
 | `servers/edit` | `--server`, plus what to change | Same. |
 | `servers/remove` | `--server` | Same. |
 
-Stream- or session-only methods (`logging/tail`, for example) are rejected, since a process that exits can't hold a stream open.
+Stream- or session-only methods (`logging/tail` and `events/stream`, for example) are rejected, since a process that exits can't hold a stream open.
+
+Each method-specific flag (`--tool-name`, `--uri`, `--cursor`, `--event-name`, `--log-level`, and so on) applies only to the methods that take it. Giving one to any other method is a usage error (exit `1`) that names the methods it belongs to, rather than a flag that is silently ignored: `--cursor abc --method tools/list` fails instead of returning the first page every time.
+
+With an ad-hoc stdio target, a flag the CLI doesn't define is forwarded to the server command. If it looks like a misspelled Inspector option, the CLI says so on stderr (`warning: --tool-agr was passed to the server; did you mean --tool-arg?`) and still runs.
 
 ### Passing arguments
 
-`--tool-arg` takes `key=value` and **coerces** each value by JSON-parsing it when it parses, so `count=1` and `zip=10001` both send numbers. A value that is not valid JSON (`zip=012`, a bare word) is sent as a string, and a string is then converted to the type the tool's input schema declares for that property, so `zip=012` against a numeric `zip` still sends `12`:
+`--tool-arg` takes `key=value`, and the tool's input schema decides how each value is typed:
+
+* A property declared `"type": "string"` gets the text as typed: `zip=10001` sends `"10001"` and `version=1.10` sends `"1.10"`.
+* A `number`, `integer`, `boolean`, `object` or `array` property is JSON-parsed, so `count=1` sends `1` and `options={"format":"json"}` sends an object. A value that doesn't parse to that type is a usage error (exit `1`) naming the key.
+* A key the schema doesn't declare, or one with a union type, is JSON-parsed when it parses and sent as the text when it doesn't.
+* `key=` is the empty string: it is sent as `""` to a string or undeclared property, and is a usage error for a typed non-string one.
+
+Where a value is JSON-parsed, an integer past ±2^53 is refused rather than silently rounded; declare the property a string, or quote the value (`id='"12345678901234567890"'`), to send it as a string.
 
 ```bash theme={null}
 mcp-inspector --cli <server> --method tools/call --tool-name mytool \
@@ -9132,6 +9191,8 @@ mcp-inspector --cli <server> --method tools/call --tool-name mytool \
   --tool-args-json '{"zip":"10001"}'
 ```
 
+`--prompt-args` takes `key=value` too, but prompt arguments are always strings, so each value is sent verbatim: `price=1.50` sends `"1.50"` and `q=` sends `""`.
+
 ## Output
 
 `--format text` (the default) pretty-prints for humans. `--format json` emits a single JSON object on stdout with no banners, so the whole output pipes cleanly:
@@ -9139,6 +9200,19 @@ mcp-inspector --cli <server> --method tools/call --tool-name mytool \
 ```bash theme={null}
 mcp-inspector --cli <server> --method tools/list --format json | jq '.result.tools[].name'
 ```
+
+`-q` / `--quiet` reduces a run to its result: the payload on stdout, or the error envelope on stderr on failure. It drops status lines, advisory warnings and a stdio server's own stderr, but keeps anything you explicitly asked for (the `--strict` report, the `--oauth-debug` trace) and any OAuth prompt a human must answer. If a quiet run fails for a reason that isn't obvious, re-run it without `--quiet`.
+
+`--output <path>` writes the result to a file instead of stdout. `--output-format json` (the default) writes the whole result, pretty-printed. `--output-format raw` writes the text of its text blocks, or the decoded bytes of a single image, audio or blob block, so an image tool saves as a viewable file; only `tools/call` and `resources/read` have a raw form.
+
+```bash theme={null}
+mcp-inspector --cli <server> --method tools/call --tool-name render_chart \
+  --output chart.png --output-format raw
+```
+
+Everything the CLI prints from a server (tool and server names, descriptions, results, resources, error messages) is terminal-safe. Control characters in human-readable text are replaced with visible stand-ins (ESC shows as `␛`), and JSON output escapes them as `\uXXXX`, so a server can't rewrite your terminal, set your clipboard, or spoof the window title, and the parsed JSON is unchanged.
+
+`--completion bash|zsh|fish` prints a shell completion script for `mcp-inspector` and exits without connecting. For example, `source <(mcp-inspector --cli --completion bash)`. Regenerate it after upgrading to pick up new flags.
 
 ## Probing MCP Apps
 
@@ -9163,6 +9237,25 @@ The CLI can't render an App, so by default it doesn't advertise the MCP Apps ext
 > `--format`; `--format json` reshapes only the single-tool output of
 > `tools/call --app-info`.
 
+## Events
+
+The [Events extension](/extensions/events/overview) (`io.modelcontextprotocol/events`) exists only on the 2026-07-28 protocol and later, so it needs `--protocol-era modern` (or a catalog entry with `protocolEra: "modern"`). Against a server that doesn't advertise it, or on a legacy connection, both methods fail with exit `1` and code `events_unsupported` without sending anything.
+
+```bash theme={null}
+# Every event type, across all pages
+mcp-inspector --cli https://example.com/mcp --protocol-era modern --method events/list
+
+# One poll: prints the events, the cursor to pass back next time,
+# hasMore (poll again now) and nextPollMs (when to poll next)
+mcp-inspector --cli https://example.com/mcp --protocol-era modern \
+  --method events/poll --event-name deploy.completed \
+  --event-arg region=us-west1 --cursor "$CURSOR"
+```
+
+`events/list` reports, under `excluded`, any type it left out because its `x-mcp-header` annotations are invalid. `events/poll` is a single request, not a poll loop: a script drives the loop by passing each result's `cursor` back as `--cursor`. Without `--cursor` the poll starts from now, so it returns nothing that happened before it. `--event-arg` values are JSON-parsed when they parse and sent as text when they don't. An unknown name, an excluded type, or a type that doesn't offer poll delivery is a usage error (exit `1`).
+
+Push delivery (`events/stream`) is a long-lived subscription, so it isn't a one-shot method; use [`mcpdo events/stream`](/docs/2026-07-28/tools/inspector/mcpdo#events) instead.
+
 ## Load testing a tool
 
 `--load` calls one tool, or a weighted mix of tools, resources and prompts, repeatedly and concurrently, and prints a latency and error-rate summary in place of a result. [Load testing](/docs/2026-07-28/tools/inspector/load-testing) covers every flag, the summary's fields, thresholds for CI and the other run modes.
@@ -9182,17 +9275,20 @@ Every non-zero exit maps to a stable failure class, so a caller can branch on *w
 | Code | Meaning |
 | - | - |
 | `0` | Success. |
-| `1` | Usage or unexpected error (the catch-all), including an unreadable secret store or OAuth state file. |
+| `1` | The command line was refused (`usage`: a malformed or wrongly typed `--tool-arg`, invalid JSON, a missing, unknown or conflicting flag, an unsupported URL scheme), or something unexpected broke (`error`). A refusal with a more specific code keeps it, such as `store_unavailable` for an unreadable secret store or `events_unsupported`. |
 | `2` | No MCP App found on the tool (`--app-info` probe). |
-| `3` | Server requires authentication (HTTP 401/403, or an SDK authorization error). |
+| `3` | Authentication failed or is required: a 401/403 or SDK authorization error (`auth_required`), an OAuth error from the authorization server (`oauth_error`, such as a declined consent or `invalid_grant`), no OAuth callback before the deadline (`oauth_timeout`), a declined step-up (`step_up_declined`), or a re-authorization that still lacks the required scopes (`insufficient_scope`). |
 | `4` | Server unreachable (DNS, connection refused, timeout, `fetch failed`). |
-| `5` | Tool error: `tools/call` returned `isError: true`, or the tool wasn't found. |
+| `5` | The server said no: `tools/call` returned `isError: true` (`tool_is_error`), the tool wasn't found (`tool_not_found`), or the server answered with a JSON-RPC error (`server_error`, such as an unknown prompt or a method the server lacks). |
 | `6` | `--strict` found an error-severity tool-schema portability problem. |
 | `7` | `--verify` found a skill that violates SEP-2640 (conformance, digest, or size mismatch). |
 | `8` | `--verify` couldn't check every skill within its read bounds. |
 | `9` | `--verify --require-digests` found a skill that advertises no digests. |
 | `10` | A `--load` run breached a [threshold](/docs/2026-07-28/tools/inspector/load-testing#thresholds) or its [baseline](/docs/2026-07-28/tools/inspector/load-testing#comparing-against-a-baseline) budget. The summary is printed first, and the envelope `code` names the check, such as `load_p99_exceeded` or `load_regression`. |
 | `11` | The server answered HTTP 429 (envelope `code` `rate_limited`). The envelope also carries `method`, plus `retryAfter` (the `Retry-After` header as sent) and `retryAfterMs` when the server sent one that parses. |
+| `12` | The OAuth destination guard refused a URL (`fetch_refused`): a link-local or cloud-metadata address, a non-http(s) scheme, or a redirect it won't follow. Unlike `4`, a retry repeats it. |
+| `13` | `skills/list --verify` had nothing to verify (`skills_empty`): the server returned an empty catalog. Non-zero because "verified" over no skills would be a false pass. |
+| `14` | A stdio server never came up (`server_exited`): its command couldn't be spawned, or it exited before answering. Its own stderr, printed above the envelope, is the diagnosis. |
 | `130` | A `--load` run was interrupted by Ctrl+C or SIGTERM (envelope `code` `interrupted`). The summary of what completed is printed first. |
 
 On any non-zero exit the CLI also writes a **single JSON line to stderr**:
@@ -9208,7 +9304,9 @@ On any non-zero exit the CLI also writes a **single JSON line to stderr**:
 }
 ```
 
-The envelope carries `code` and `message` always, plus `cause` (the underlying error, such as a DNS failure), `status` (the HTTP status) and `url` when known. Query-string secrets in a URL are redacted. `code` is a stable name for the failure: `auth_required`, `unreachable`, `tool_not_found`, `tool_is_error`, `no_app`, `schema_unportable`, `store_unavailable`, `oauth_state_unrecognized`, `rate_limited`, or the catch-all `error`, among others.
+The envelope carries `code` and `message` always, plus `cause` (the underlying error, such as a DNS failure), `status` (the HTTP status) and `url` when known. Query-string secrets in a URL are redacted. `code` is a stable name for the failure: `usage`, `auth_required`, `oauth_error`, `unreachable`, `fetch_refused`, `server_exited`, `tool_not_found`, `tool_is_error`, `server_error`, `no_app`, `schema_unportable`, `store_unavailable`, `rate_limited`, or the catch-all `error`, among others.
+
+Some envelopes lift structured fields out of `message` so a script can branch on them: a `server_error` carries the server's `jsonRpcCode` (and `jsonRpcData` when sent), and an `oauth_error` carries the authorization server's `oauthError` and `oauthErrorDescription`.
 
 Because it's one line, a caller can parse it with `2>&1 | tail -1 | jq .error`.
 
@@ -9222,6 +9320,12 @@ By default the CLI runs the same loopback OAuth flow as the TUI: it opens a brow
 * `--use-stored-auth`: reuse a token that the web Inspector already obtained on this machine, refreshing it first when a refresh token is stored. It looks the token up by URL, so it requires `--server-url`.
 
 Without either, and with no TTY on stdin or stderr, the CLI fails fast with `auth_required` rather than hanging for fifteen minutes on a callback nobody will complete.
+
+Three more flags help when a sign-in misbehaves or a server needs more than a bearer token:
+
+* `--oauth-debug`: print each OAuth step to stderr as it runs (protected-resource and authorization-server metadata, client registration, the authorization URL, and the token request and response), one `[oauth]` line per request and response, so the step that broke is the last one printed. Tokens, codes, PKCE verifiers and client secrets are redacted. A run whose stored token is still valid makes no OAuth requests; add `--relogin` to trace a fresh sign-in.
+* `--relogin`: delete this server's stored OAuth state before connecting. It also revokes the grant at the authorization server when one advertises a revocation endpoint; add `--no-revoke` to skip that.
+* `--dpop`: sender-constrain the server's tokens with [DPoP](https://datatracker.ietf.org/doc/html/rfc9449) for this run, the only way to turn it on for an ad-hoc `--server-url` (a catalog entry's `oauth.dpop` applies on its own). It is refused with `--use-stored-auth`, which injects a plain bearer token; use `--stored-auth-only --dpop` to present a stored token with proofs instead.
 
 See [Authorization](/docs/2026-07-28/tools/inspector/authorization) for the full flow, the web-to-CLI handoff, and `--print-handoff`.
 
@@ -9243,7 +9347,7 @@ mcp-inspector --cli --config ./ci-servers.json --server my-server \
 These flags turn a check into a non-zero exit, each with its own code so a job can tell the failures apart:
 
 * `--strict` (with `tools/list`): reports tool-schema portability problems in full on stderr (path, issue, suggested fix) and exits `6` if any is error-severity. Without it, `tools/list` prints only a one-line count. Under `--format json` the findings are folded into the output as `schemaFindings`.
-* `--verify` (with `skills/list` or `skills/get`): runs the SEP-2640 conformance and digest checks, writes one JSON report per skill on stdout, and exits `7` on a violation or `8` when the read bounds stopped it before every skill was checked. `--skill-catalog-max-skills` and `--skill-catalog-max-bytes` set those bounds.
+* `--verify` (with `skills/list` or `skills/get`): runs the SEP-2640 conformance, digest and frontmatter checks, writes one JSON report per skill on stdout, and exits `7` on a violation, `8` when the read bounds stopped it before every skill was checked, or `13` when `skills/list` returned no skills to check. `--skill-catalog-max-skills` and `--skill-catalog-max-bytes` set those bounds.
 * `--require-digests` (with `--verify`): exits `9` for a skill that advertises no digests, instead of reporting it as unverifiable and exiting `0`.
 * `--load-max-error-rate`, `--load-max-p50`, `--load-max-p95`, `--load-max-p99` and `--load-min-throughput` (with `--load`): print the load run's summary, then exit `10` when the run breaches the limit. `--load-baseline` with `--load-max-regression` does the same for a run worse than a saved one. See [Thresholds](/docs/2026-07-28/tools/inspector/load-testing#thresholds) and [Comparing against a baseline](/docs/2026-07-28/tools/inspector/load-testing#comparing-against-a-baseline).
 
@@ -9296,7 +9400,7 @@ mcp-inspector --cli --catalog ~/.mcp-inspector/mcp.json --method servers/show --
 # Add: the positional target or --server-url describes the entry, not a server to connect to
 mcp-inspector --cli node build/index.js -e API_KEY=secret --method servers/add --server my-server
 
-# Edit: change the target, -e, --cwd, --header, or --protocol-era, or rename it
+# Edit: change the target, -e, --cwd, --header, or --protocol-era, turn on --dpop, or rename it
 mcp-inspector --cli --method servers/edit --server my-server --rename my-renamed-server
 
 # Remove the entry and its stored secrets
@@ -9432,6 +9536,7 @@ mcp-inspector --cli node build/index.js --config /etc/myserver.conf --verbose --
 | Flag | Meaning |
 | - | - |
 | `--dev` | Run the Vite dev server instead of the pre-built bundle. Useful when working on the Inspector itself. |
+| `--webhook-public-address <url>` | Public base URL MCP servers reach the [Events](/docs/2026-07-28/tools/inspector/web) webhook receiver at, usually a tunnel you run. `/webhooks/events` is appended unless the value already ends in it. Wins over `MCP_WEBHOOK_PUBLIC_ADDRESS`. |
 
 ## CLI and TUI: OAuth client flags
 
@@ -9451,10 +9556,10 @@ The whole scripting surface belongs to the CLI. See [CLI client](/docs/2026-07-2
 
 | Group | Flags |
 | - | - |
-| **What to invoke** | `--method`, `--tool-name`, `--tool-arg`, `--tool-args-json`, `--uri`, `--cursor`, `--prompt-name`, `--prompt-args`, `--log-level`, `--metadata`, `--tool-metadata`, `--rename` |
+| **What to invoke** | `--method`, `--tool-name`, `--tool-arg`, `--tool-args-json`, `--uri`, `--cursor`, `--prompt-name`, `--prompt-args`, `--event-name`, `--event-arg`, `--log-level`, `--metadata`, `--tool-metadata`, `--rename` |
 | **How to run it** | `--connect-timeout`, `--format`, `-q` / `--quiet`, `--output`, `--output-format`, `--app-info`, `--advertise-apps`, `--strict`, `--verify`, `--require-digests`, `--completion <shell>` (`bash`, `zsh`, or `fish`) |
 | **Load test** | `--load` and the `--load-*` flags that shape and judge a run, such as `--load-concurrency`, `--load-duration`, `--load-rate`, `--load-scenario` and `--load-max-p99` (see [Load testing](/docs/2026-07-28/tools/inspector/load-testing)) |
-| **Auth** | `--use-stored-auth`, `--stored-auth-only`, `--relogin`, `--no-revoke`, `--wait-for-auth`, `--list-stored-auth`, `--print-handoff` |
+| **Auth** | `--use-stored-auth`, `--stored-auth-only`, `--relogin`, `--no-revoke`, `--wait-for-auth`, `--list-stored-auth`, `--print-handoff`, `--dpop`, `--oauth-debug` (see [Authorization](/docs/2026-07-28/tools/inspector/authorization)) |
 
 ## Environment variables
 
@@ -9475,7 +9580,7 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 
 | Variable | Read by | Effect |
 | - | - | - |
-| `MCP_CATALOG_PATH` | Web, CLI, TUI, mcpdo | Fallback for `--catalog`. The CLI honors it only when no ad-hoc target is given, so a shell that exports it can still run one-off ad-hoc invocations. The web client and TUI apply it regardless, so combining it with an ad-hoc target is rejected there. |
+| `MCP_CATALOG_PATH` | Web, CLI, TUI, mcpdo | Fallback for `--catalog`. Every client ignores it when `--config` is given. The CLI honors it only when no ad-hoc target is given, so a shell that exports it can still run one-off ad-hoc invocations. The web client and TUI apply it regardless, so combining it with an ad-hoc target is rejected there. |
 | `MCP_CLIENT_CONFIG_PATH` | CLI, TUI, mcpdo | Fallback for `--client-config`. |
 | `MCP_OAUTH_CALLBACK_URL` | CLI, TUI, mcpdo | Fallback for `--callback-url`. |
 | `MCP_STORAGE_DIR` | Web, CLI, TUI, mcpdo | Storage directory. Relocates the OAuth state file (`<dir>/oauth.json`) and the secrets file (`<dir>/secrets.json`). |
@@ -9502,6 +9607,7 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 | `MCP_APP_ORIGIN_PORT` | Port of the app-origin server used by MCP Apps that declare `_meta.ui.domain`. Defaults to `6278`; `0` asks the OS. |
 | `MCP_SANDBOX_FULL_ADDRESS` | Public URL of the MCP Apps sandbox proxy, for running behind a reverse proxy. |
 | `MCP_APP_ORIGIN_FULL_ADDRESS` | Public origin that `_meta.ui.domain` app documents are served from, for running behind a reverse proxy. |
+| `MCP_WEBHOOK_PUBLIC_ADDRESS` | Public base URL of the Events webhook receiver, which is a `POST /webhooks/events` route on the UI listener. Defaults to `http://<bind host>:<CLIENT_PORT>/webhooks/events`, which a remote server usually cannot reach, so point it at a tunnel or reverse proxy you run. `/webhooks/events` is appended unless the value already ends in it. A value that is not an absolute `http(s)` URL, or carries credentials, a query string or a fragment, is ignored with a warning. `--webhook-public-address` wins over it, and **Client Settings → Webhook receiver** can change it for the life of the process. |
 | `MCP_LOG_FILE` | Append the backend's structured (JSON lines) log to this file. |
 | `INSPECTOR_TLS_KEY_PATH` | PEM private key for the web UI listener. Set together with `INSPECTOR_TLS_CERT_PATH` to serve the UI over `https`. Setting one without the other, an unreadable file, or a key and certificate that are not a usable pair is a startup error. The listener does not fall back to `http`. A blank value counts as unset. Only the UI listener is covered. The sandbox and app-origin listeners stay `http`. The CLI's `--print-handoff` emits an `https://` deep link when both are set. |
 | `INSPECTOR_TLS_CERT_PATH` | PEM certificate (or chain) for the key in `INSPECTOR_TLS_KEY_PATH`. |
@@ -9516,6 +9622,15 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 > reach it can drive it.
 
 What the token does and does not protect is laid out under [The web backend and its API token](/docs/2026-07-28/tools/inspector/security#the-web-backend-and-its-api-token).
+
+### Node.js variables
+
+These belong to Node, not the Inspector, but they solve a common connection problem: a server with a self-signed or privately issued certificate (`https://localhost`, say) fails to connect with a generic fetch error. Every client connects from Node, the web client included (from its backend, not the browser), so trusting the certificate in your browser does not help.
+
+| Variable | Effect |
+| - | - |
+| `NODE_EXTRA_CA_CERTS` | PEM file of extra CA certificates (or the self-signed certificate itself) to trust in addition to Node's bundled ones. Read once at startup. **Prefer this.** |
+| `NODE_TLS_REJECT_UNAUTHORIZED` | `0` disables certificate verification for **every** TLS connection the process makes, OAuth servers included. Local development only. |
 
 ### Secret store variables
 
@@ -9626,22 +9741,27 @@ The Inspector-specific fields and their defaults:
 | `protocolEra` | `legacy` | `legacy`, `auto`, or `modern`. See [Protocol eras](/docs/2026-07-28/tools/inspector/protocol-eras). |
 | `elicitCapability` | `both` | Elicitation capability advertised to the server: `off`, `url`, `form`, or `both`. Read by `mcpdo` only. |
 | `modernLogLevel` | `debug` | Per-request log level stamped on modern connections, or `off`. Legacy connections ignore it. |
-| `connectionTimeout` | `30000` | Connect-time timeout in ms. `0` disables it. |
+| `connectionTimeout` | `30000` | Connect-time timeout in ms. `0` disables it. Values above `2147483647` (the longest a timer can wait) are clamped to it. |
 | `requestTimeout` | | Per-request timeout in ms. |
 | `taskTtl` | `60000` | TTL in ms for tasks created with **Run as task**. |
 | `autoRefreshOnListChanged` | `false` | Refresh the tools, resources, and prompts lists on `list_changed` instead of only flagging the indicator. |
-| `paginatedLists` | `false` | Fetch the lists one page at a time instead of aggregating every page on load. |
+| `paginatedLists` | `false` | Fetch the lists one page at a time instead of aggregating every page on load. Web only: the TUI always loads every list in full. |
 | `suppressNotificationStream` | `false` | Legacy-era Streamable HTTP only: do not open the standalone `GET` notification stream. |
+| `cookieJar` | `false` | Streamable HTTP and SSE: keep an in-memory cookie jar for the connection, for a server behind a load balancer that routes by cookie affinity. Cookies last one connection, are never written to disk, and are never sent to another origin. |
 | `advertisedExtensions` | | Per-extension overrides of which extensions the Inspector advertises, keyed by extension id. |
 | `maxFetchRequests` | `1000` | HTTP requests kept in the Network log for this server. `0` means unlimited. |
 | `skillCatalogMaxSkills` | `256` | Most skills read in one skills verification run. A positive integer. |
 | `skillCatalogMaxBytes` | `67108864` | Most bytes read across all skills in one skills verification run (64 MiB). A positive integer. |
 | `roots` | | Roots advertised through the `roots` capability, each `{ "uri", "name" }`. |
 | `oauth.clientId` | | OAuth client ID for a static client. |
-| `oauth.clientSecret` | | OAuth client secret for a confidential client. |
+| `oauth.clientSecret` | | OAuth client secret for a confidential client. Kept in the secret store, not in the file. |
+| `oauth.clientPrivateKey` | | Enterprise-managed only: a PKCS#8 PEM or private JWK used for `private_key_jwt` client authentication at the resource authorization server. Kept in the secret store. |
+| `oauth.expectedIssuer` | | Enterprise-managed only: pins the resource authorization server the client credentials belong to. |
 | `oauth.scopes` | | Scopes to request, as one string. |
 | `oauth.enterpriseManaged` | | `true` connects through the enterprise IdP (EMA) instead of standard OAuth. |
 | `oauth.onInsufficientScope` | `reauthorize` | Step-up policy for `403 insufficient_scope`: `reauthorize` or `throw`. |
+| `oauth.dpop` | `false` | Request [DPoP](/docs/2026-07-28/tools/inspector/authorization#dpop-sender-constrained-tokens)-bound tokens. Only `true` is written. |
+| `oauth.skipIssuerMetadataValidation` | `false` | Accept authorization-server metadata whose `issuer` does not match its URL. Weakens a security check; see [Issuer checks](/docs/2026-07-28/tools/inspector/authorization#issuer-checks). Only `true` is written. |
 | `oauth.requestRefreshToken` | `true` | Whether the client declares the `refresh_token` grant when it registers. Only `false` is written. |
 | `oauth.scopeOnRefresh` | `false` | Whether a refresh-token request carries `scope`. Only `true` is written. |
 | `oauth.revokeOnClear` | `true` | Whether clearing this server's OAuth state also revokes the grant at the authorization server (RFC 7009). Only `false` is written. |
@@ -9846,7 +9966,7 @@ mcp-inspector --cli <server> --method tools/call --tool-name search \
 | `{{uuid}}` | A fresh random UUID (v4). |
 | `{{rand:<min>-<max>}}` | A random integer from `min` to `max`, inclusive. |
 
-A value that is exactly one numeric placeholder, like `page={{rand:1-50}}`, is sent as a number, so an integer-typed argument receives an integer. A placeholder inside other text, like `user-{{seq}}`, yields a string. Anything else in double braces is sent as written, so an argument that is itself a template is untouched. A `{{rand:…}}` with reversed or out-of-range bounds exits `1` (`load_args_invalid`) before anything connects.
+A value that is exactly one numeric placeholder, like `page={{rand:1-50}}`, is sent as a number, so an integer-typed argument receives an integer. A placeholder inside other text, like `user-{{seq}}`, yields a string. Anything else in double braces is sent as written, so an argument that is itself a template is untouched. A `{{rand:…}}` with reversed or out-of-range bounds exits `1` (`load_args_invalid`) before anything connects. A `--tool-arg` value with no placeholder is typed by the tool's `inputSchema`, exactly as in a single [`tools/call`](/docs/2026-07-28/tools/inspector/cli), so `zip=10001` reaches a string-typed property as `"10001"`.
 
 **`--load-args-file <file>`** is NDJSON, one JSON object per line. Each call takes the next row in turn (or a random one with `--load-args-random`), cycling, and merges it over the `--tool-arg` and `--tool-args-json` arguments, with the row winning on a shared key. Placeholders inside a row are substituted too. A file that can't be read, or a line that isn't a JSON object, exits `1` (`load_args_invalid`). It can't be combined with `--load-scenario`, whose steps carry their own `args`.
 
@@ -10105,6 +10225,10 @@ mcpdo connections/list                        # what's open
 mcpdo disconnect my-server
 ```
 
+### Passing arguments
+
+`tools/call` takes `key:=value` positionals, `--tool-arg key=value` pairs, one inline JSON object, or `--tool-args-json`, one style per call. `key:=value` and `--tool-arg` values are typed by the tool's input schema, as in the [CLI](/docs/2026-07-28/tools/inspector/cli#passing-arguments): a property declared `"type": "string"` gets the text as typed (`zip:=10001` sends `"10001"`), a `number`, `integer`, `boolean`, `object` or `array` property is JSON-parsed, and a value that doesn't parse to that type is a usage error naming the key. An inline JSON object and `--tool-args-json` are sent verbatim.
+
 `mcpdo help`, or `mcpdo <command> --help`, prints the full, authoritative list of commands and flags.
 
 ## Choosing what to connect
@@ -10157,6 +10281,22 @@ mcpdo @my-server tools/call --task start_job size:=large   # task-augmented call
 
 If the task reaches `input_required`, its question is handled like any other [elicitation](#elicitation).
 
+## Events
+
+The [Events extension](/extensions/events/overview) (`io.modelcontextprotocol/events`) is defined only for the 2026-07-28 protocol and later, so connect with `--era modern` (or a catalog entry with `protocolEra: "modern"`). Against a legacy connection, or a server that doesn't advertise it, every `events/*` command fails with `events_unsupported` without sending anything.
+
+```bash theme={null}
+mcpdo @my-server events/list                                       # event types, every page
+mcpdo @my-server events/poll deploy.completed region:=us-west1 --cursor cur_3
+mcpdo @my-server events/stream incident.created                    # push; Ctrl+C to stop
+```
+
+* `events/list` reports, under `excluded`, any type left out for an invalid `x-mcp-header` annotation.
+* `events/poll <name> [key:=value…]` (or `--event-name` / `--event-arg`) is **one** poll. It prints the occurrences and the `cursor` to pass back with `--cursor` next time; without `--cursor` it starts from now.
+* `events/stream <name> [key:=value…]` opens a push subscription on the connection and writes one line per message (`subscribed`, `active`, `event`, `gap`, `error`, `reconnect`) until Ctrl+C. Each `event` line says whether its payload matched the type's schema (`valid`, `invalid` with a `payloadError`, or `unchecked`). When the server ends the subscription, the last line is `terminated`, with the reason, and the command exits, so a script reading to EOF sees the end. `--cursor` resumes the stream from a position.
+
+Reconnecting from the last cursor, de-duplication by `eventId`, and payload validation come from the same subscription engine the TUI and web client use. Payloads are untrusted and printed only as JSON.
+
 ## Load testing
 
 `tools/call --load` is the one-shot CLI's load mode, run against an open connection, with the same flags, defaults, thresholds and summary fields.
@@ -10177,7 +10317,9 @@ The run happens inside the daemon, so later commands on the same connection wait
 
 The global flags are `--format`, `--plain`, `--connection` / `--conn`, `--catalog` / `--config`, and `--stored-auth-only`. They may go before or after the subcommand, but before any `--`. The `@name` shorthand must come before the subcommand.
 
-Terminal-bound text (results, elicitation prompts, daemon errors) has control characters stripped, so a server cannot rewrite your terminal. `--format json` stays verbatim.
+Server-controlled text is terminal-safe. In human-readable output (results, elicitation prompts, daemon errors), control characters are replaced with visible stand-ins (ESC shows as `␛`). `--format json` escapes them as `\uXXXX`, so a server can't rewrite your terminal while the parsed values stay unchanged.
+
+On failure, `mcpdo` writes the same single-line JSON error envelope to stderr, with the same exit codes and `code` names, as the [one-shot CLI](/docs/2026-07-28/tools/inspector/cli#exit-codes-and-error-envelopes).
 
 ## Authorization
 
@@ -10187,6 +10329,9 @@ Terminal-bound text (results, elicitation prompts, daemon errors) has control ch
 | - | - |
 | `mcpdo connect <name> --relogin` (`-r`) | Clear this server's stored tokens before connecting (HTTP/SSE only), so it signs in fresh if the server requires auth. |
 | `mcpdo disconnect <name> --clear-auth` (`-c`) | Close the connection **and** clear its stored tokens, so the next `connect` signs in fresh. |
+| `mcpdo connect <name> --oauth-debug` | Print each OAuth step to stderr in the CLI's [`[oauth]` trace format](/docs/2026-07-28/tools/inspector/cli#authorization-in-scripts), with tokens, codes and secrets redacted. The sign-in then runs in the foreground before the daemon dials, so it blocks even without a TTY. It traces `connect` only, not a refresh the daemon makes later. |
+| `mcpdo connect <name> --dpop` | Sender-constrain the server's tokens with [DPoP](https://datatracker.ietf.org/doc/html/rfc9449) for this connection. A catalog entry's `oauth.dpop: true` already does this; the flag is the only way to set it for an ad-hoc target. It applies under enterprise-managed authorization too. |
+| `mcpdo auth/show <url-or-name>` | Summarize a stored access token without printing it: for a JWT, its decoded claims (issuer, audience, subject, client, scopes, issued-at and expiry relative to now; the signature is **not** verified), and for an opaque token, the `scope` and `expires_in` from the token response. |
 | `mcpdo auth/list` | Stored credentials, each annotated with the catalog or connection names it is "known as", and `● live` when an open connection holds it. |
 | `mcpdo auth/clear <url-or-name>` | Clear one stored credential, by store URL or friendly name. `--all --yes` clears every one. |
 | `mcpdo auth/ema-login` / `auth/ema-status` / `auth/ema-logout` | Enterprise-managed authorization: sign in to the IdP once, then connect to EMA servers silently. `mcpdo connect <name> --ema` treats a catalog entry as enterprise-managed for that connect, overriding its `oauth.enterpriseManaged`. It needs the entry's OAuth client ID and secret, so it cannot be used with an ad-hoc target. |
@@ -10225,7 +10370,7 @@ A parked elicitation is cancelled after 10 minutes, and a connection holds one a
 
 By default every shell you run `mcpdo` from shares one daemon, so a connection opened in one terminal is usable in another. `mcpdo private` exports `MCP_INSPECTOR_DAEMON_DIR` and `MCP_INSPECTOR_DAEMON_TOKEN` so the current shell gets a separate daemon. That keeps connections apart; it is not a security boundary against other processes running as you.
 
-The daemon exits about a minute after its last connection closes. A daemon started before an upgrade keeps running the old code until then, so run `mcpdo daemon stop` after upgrading the package.
+The daemon exits about a minute after its last connection closes. Before sending anything, `mcpdo` checks that the daemon proves it holds the daemon token, so an impostor listening on the daemon's socket or pipe receives nothing. It also compares releases: a daemon from another release of the package is refused with `daemon_version_mismatch`, so after upgrading, run `mcpdo daemon stop` and the next command starts a fresh one. A daemon from a release that predates the token check fails it with `daemon_unverified`, and `mcpdo daemon stop` can't reach it either; end it with `pkill mcpdod` (Task Manager on Windows).
 
 ## Isolating untrusted stdio servers
 
@@ -10390,6 +10535,14 @@ Modern: the client polls tasks/get on handles it already holds, and the complete
 
 ***
 
+## Events
+
+The [Events extension](/extensions/events/overview) (`io.modelcontextprotocol/events`, SEP-3415) exists only on the modern era. On a modern connection to a server that advertises it, the web client shows an **Events** tab for listing event types and subscribing by poll, push or webhook. The TUI has an Events pane, and the CLI and mcpdo offer the `events/*` methods. On a legacy connection the Inspector sends no `events/*` request and shows no Events tab, even when the server declares the extension in `initialize`.
+
+Reproduce with `test-servers/configs/events-modern-http.json`. To confirm the legacy behavior, use `test-servers/configs/events-legacy-http.json`, a legacy server that (non-conformantly) advertises Events: its `get_event_stats` tool reports `legacyRequests: 0`.
+
+***
+
 ## Multi-round tool results (MRTR)
 
 On the modern era a tool can return `input_required` instead of a final result, embedding an [elicitation](/specification/2026-07-28/client/elicitation), a [sampling](/specification/2026-07-28/client/sampling) request, or a [`roots/list`](/specification/2026-07-28/client/roots) request. The client answers that embedded request and retries the `tools/call` under a fresh JSON-RPC id until the call reaches `complete`.
@@ -10545,6 +10698,8 @@ On the Servers screen, **Add Servers** can import MCP servers you have already c
 elsewhere instead of retyping them. It parses Claude Desktop, Cursor, Cline, and VS Code client
 configs directly, and it also reads a server's own [MCP Registry](/registry/about) `server.json`.
 
+A `server.json` import shows a launch preview before anything is saved: the exact command the Inspector will run and the value of every environment variable it sets. Variables that change what the command runs, such as `NODE_OPTIONS` or `npm_config_registry`, are flagged as runtime control, and you must confirm them before the server can be added.
+
 Import merges into the active [catalog](/docs/2026-07-28/tools/inspector/configuration#choosing-servers)
 (the Inspector's writable server list). When an imported server's id is already taken, you
 choose whether to overwrite, skip or rename it. If you'd rather
@@ -10635,7 +10790,7 @@ docker run --rm -p 127.0.0.1:6274:6274 ghcr.io/modelcontextprotocol/inspector
 
 Read the [session token](/docs/2026-07-28/tools/inspector/web#the-session-token) from the container logs, or pin it with `-e MCP_INSPECTOR_API_TOKEN=<value>`.
 
-The image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off, and runs as the non-root `node` user (uid `1000`). It sets `DANGEROUSLY_BIND_ALL_INTERFACES=true` because a container must bind the wildcard address to be reachable through `-p`.
+The image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off, and runs as the non-root `node` user (uid `1000`), which cannot modify the installed package. Its entrypoint is [`tini`](https://github.com/krallin/tini), which reaps the processes that `npx`-launched stdio servers leave behind and forwards signals, so `docker run --init` is unnecessary (add `--init` only if you override the entrypoint). It sets `DANGEROUSLY_BIND_ALL_INTERFACES=true` because a container must bind the wildcard address to be reachable through `-p`.
 
 > [!WARNING]
 >
@@ -10721,7 +10876,7 @@ If the key file is missing, unreadable or empty, or both key variables are set, 
 
 ### Health checks and other modes
 
-The image's `HEALTHCHECK` probes the web UI at the address `HOST` binds. `--cli` and `--tui` have no web server, so the probe detects those modes from the container's arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`.
+The image's `HEALTHCHECK` probes the web UI at the address `HOST` binds, over `https` when `INSPECTOR_TLS_KEY_PATH` and `INSPECTOR_TLS_CERT_PATH` are set. `--cli` and `--tui` have no web server, so the probe detects those modes from the container's arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`.
 
 `<target>` below is an [ad-hoc target](/docs/2026-07-28/tools/inspector/configuration#ad-hoc-targets): a positional stdio command, or `--server-url <url> --transport http`.
 
@@ -10781,7 +10936,7 @@ mcpdo disconnect my-server
 
 A connection runs one call at a time, so commands against the same connection from other shells wait their turn.
 
-The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. Read [The mcpdo connection daemon](/docs/2026-07-28/tools/inspector/security#the-mcpdo-connection-daemon) before using it on a shared machine.
+The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. After you upgrade the Inspector, a daemon still running from the previous release is refused with `daemon_version_mismatch`; run `mcpdo daemon stop` and the next command starts a fresh one. Read [The mcpdo connection daemon](/docs/2026-07-28/tools/inspector/security#the-mcpdo-connection-daemon) before using it on a shared machine.
 
 ## Development workflow
 
@@ -10826,6 +10981,13 @@ The short version:
 * **Secrets go to the OS keychain when there is one.** Without one, they go to a file that is **plaintext unless you supply a key**, and that fallback happens automatically.
 * **stdio servers run as you.** Anything the Inspector can read, a server it starts can usually read too.
 * **The mcpdo daemon is a long-lived process holding live connections**, guarded by a token and same-user file permissions.
+* **A server under test is untrusted input.** What it sends is escaped, sandboxed or bounded, and the OAuth requests it can steer are kept away from cloud metadata services.
+
+> [!NOTE]
+>
+> These notes describe v2. The 1.x line receives security fixes only, until it
+> reaches end of life on **January 1, 2027**. See the Inspector's [security
+> policy](https://github.com/modelcontextprotocol/inspector/blob/main/SECURITY.md).
 
 ## The web backend and its API token
 
@@ -10850,7 +11012,9 @@ The backend binds `127.0.0.1` by default. Binding every interface (`0.0.0.0`, `:
 
 ## Docker
 
-The [Docker image](/docs/2026-07-28/tools/inspector/recipes#docker) changes two things about the picture above.
+The [Docker image](/docs/2026-07-28/tools/inspector/recipes#docker) is built to be small and predictable: its `node:22-slim` base is pinned by digest, dependency install scripts never run, [`tini`](https://github.com/krallin/tini) runs as PID 1 to reap the processes stdio servers leave behind, and the Inspector runs as the non-root `node` user, which can write only its home directory, while the installed package stays owned by `root`.
+
+It changes two things about the picture above.
 
 ### Publish the port on loopback only
 
@@ -10928,6 +11092,18 @@ Two failure modes are deliberately loud rather than silent:
 * If the key file is missing, unreadable or empty, if `MCP_INSPECTOR_SECRET_KEY_FILE` is set to an empty value, or if both key variables are set, the store **refuses to read or write** rather than falling back to plaintext.
 * If the passphrase changes or is lost, the existing file can no longer be decrypted. The Inspector reads it as empty and **refuses to overwrite it**, so restore the passphrase, or delete the file and re-enter the values.
 
+## Servers under test are untrusted input
+
+The Inspector exists to connect to servers you have not vetted, so it treats what they send as hostile.
+
+* **OAuth requests cannot be pointed at cloud metadata.** A server names the URLs used for OAuth discovery, registration, token exchange and revocation, so every Node client and the web backend send that traffic through a destination guard. It allows `http` and `https` only, and refuses link-local and metadata addresses: `169.254.0.0/16`, the metadata services outside it (`100.100.100.200`, `192.0.0.192`), their IPv4-mapped and NAT64 IPv6 forms, `fe80::/10` and `fd00:ec2::254`. Loopback, private (RFC 1918) and CGNAT addresses stay reachable, because local and LAN servers are legitimate targets. Each redirect hop is re-checked, a hop to another origin keeps only content-negotiation headers, and the address checked is the address connected to, so a DNS-rebinding name cannot switch between the two. The guard covers OAuth traffic only, never the MCP endpoint you configured. Behind `HTTPS_PROXY` the proxy resolves hostnames, so keeping metadata out of reach is its job.
+* **Terminal output is escaped.** The CLI, mcpdo and the TUI show control characters in anything a server sends (names, descriptions, results, resources and error messages) as visible escapes, so a server cannot drive your terminal with escape sequences.
+* **MCP Apps stay inside their sandbox.** An app's frame is held to a policy built from the CSP grants it was approved for: if it starts to navigate away from the document the host loaded, the Inspector closes the relay, removes the frame and says why. An app's `tools/call` for a tool that the server does not list, or whose `_meta.ui.visibility` excludes `"app"`, is refused with JSON-RPC `-32602` before it reaches the server.
+* **URL elicitations open only `http` and `https` URLs.** Any other scheme is refused, with the reason shown.
+* **Imported `server.json` launches are reviewed first.** The web client shows the exact command and every environment-variable value before saving, flags runtime-control variables such as `NODE_OPTIONS` and `npm_config_registry`, and requires confirmation. A package with an invalid environment-variable name or unsafe tokens is rejected.
+* **Server-sized work is bounded.** Schema patterns from a server are checked with a linear-time matcher under per-pattern and per-schema limits, and one beyond them is reported as unverified. Pretty-printing in the content viewer is capped, and a payload over 256 KiB is shown unformatted. The Network log caps the body it records for a streamed response, so a server streaming without end cannot exhaust the web backend's memory.
+* **Credentials in the Network tab are masked, not removed.** The log keeps values as sent, and credential headers and bodies show as `••••••••` behind a **Reveal** toggle.
+
 ## stdio servers run as you
 
 A stdio MCP server is a process the Inspector starts with your user's privileges, exactly as any MCP host would.
@@ -10960,6 +11136,8 @@ Every request must carry a bearer token. There is no unauthenticated request pat
 * **Private mode:** `eval "$(mcpdo private)"` creates a fresh `0700` directory under `$TMPDIR/mcp-conn-<uid>/` and exports `MCP_INSPECTOR_DAEMON_DIR` and `MCP_INSPECTOR_DAEMON_TOKEN` into that shell, so the shell gets its own daemon and its own connections. The parent `mcp-conn-<uid>` directory is checked for ownership and symlinks before use, because `$TMPDIR` can be shared.
 
 Tokens are compared in constant time. A request line larger than 1 MiB is rejected. A command presenting the wrong token to a live daemon fails loudly. It never replaces that daemon.
+
+The check runs both ways. Before sending anything, every `mcpdo` command makes the daemon prove it holds the same token (a `hello` challenge on each connection), so a process impersonating the daemon on its socket or pipe receives no credentials. A daemon from another Inspector release is refused with `daemon_version_mismatch`; stop it with `mcpdo daemon stop`. One from a release that predates the challenge fails it with `daemon_unverified`, and `mcpdo daemon stop` cannot reach it either, so end it with `pkill mcpdod` (Task Manager on Windows).
 
 > [!NOTE]
 >
@@ -11036,21 +11214,40 @@ The TUI also takes the [shared server-selection flags](/docs/2026-07-28/tools/in
 
 | Tab | Key | What it shows |
 | - | - | - |
-| **Info** | `i` | Server configuration, name, version and instructions, plus the roots the client advertises (press `e` to edit them). |
-| **Auth** | `a` | OAuth state for the selected HTTP or SSE server, plus a **Clear OAuth State** action (`s`), which also disconnects a live connection. |
+| **Info** | `i` | Server configuration (credential headers and URL query tokens masked), name, version and instructions, plus the roots the client advertises (press `e` to edit them). |
+| **Auth** | `a` | OAuth state for the selected HTTP or SSE server, including the access token's decoded claims, a **Clear OAuth State** action (`s`), which also disconnects a live connection, and a **Use DPoP** toggle (`x`). |
 | **Resources** | `r` | Browse and read resources. |
 | **Subscriptions** | `u` | Subscribe to and unsubscribe from resources (servers that support resource subscriptions). |
 | **Prompts** | `m` | List prompts and render them with arguments. |
 | **Skills** | `k` | List a server's skills and verify their digests and frontmatter (servers that declare the skills extension). |
 | **Tools** | `t` | View tools and execute them with form-like inputs. |
 | **Tasks** | `s` | List tasks, fetch their results, cancel them, and clear finished ones (servers that support Tasks). |
+| **Events** | `e` | List a server's event types, subscribe by poll or push, and read each subscription's status and occurrence log (servers that offer the Events extension). |
 | **Protocol** | `p` | JSON-RPC request/response/notification history. |
 | **Network** | `n` | HTTP traffic for SSE and [Streamable HTTP](/specification/2026-07-28/basic/transports) servers. |
 | **Console** | `o` | `stderr` from a connected stdio server process. |
 
-The accelerators avoid collisions rather than always taking the first letter: **P**rotocol takes `p` so Pro**m**pts takes `m`, and **C**onsole takes `o` because `c` is the global Connect action. Ta**s**ks takes `s`, its only free letter, so Subscriptions takes `u` and Skills takes `k`.
+The accelerators avoid collisions rather than always taking the first letter: **P**rotocol takes `p` so Pro**m**pts takes `m`, and **C**onsole takes `o` because `c` is the global Connect action. Ta**s**ks takes `s`, its only free letter, so Subscriptions takes `u` and Skills takes `k`. Two letters are also local actions: `s` clears OAuth state while the Auth pane is focused, and `e` edits roots while the Info pane is focused, so neither switches tabs there.
 
-Auth, Network, and Console appear only for the transports they apply to; Subscriptions, Skills, and Tasks appear only once a connected server supports them.
+Auth, Network, and Console appear only for the transports they apply to; Subscriptions, Skills, Tasks, and Events appear only once a connected server supports them. Events also needs a modern-era connection (set `protocolEra: "modern"` on the server's entry), since the extension exists only on the 2026-07-28 protocol and later.
+
+Everything the TUI shows from a server (names, descriptions, results, resources, error messages) has its terminal control characters escaped as visible text, so a server can't rewrite your terminal.
+
+## Tools and forms
+
+**Enter** on a tool opens a form built from its input schema. An array-of-choices argument (`type: "array"` with `items.enum`) is a multi-select: press **Enter** to open it, **Up**/**Down** to move, **Space** to toggle each value, and **Enter** to save. Its `minItems` and `maxItems` are shown while you edit and checked before the call is sent.
+
+A tool whose schema has a portability problem is flagged in the list (red `!` for a construct a shipping client refuses, yellow `?` for one handled unevenly), and the details pane lists each finding with a suggested fix.
+
+## Sampling and elicitation requests
+
+The TUI advertises `sampling` and both elicitation modes (`form` and `url`). A server request that arrives while a call is in flight opens a full-screen dialog, one request at a time:
+
+* **Sampling** (`sampling/createMessage`) shows the messages, system prompt and token budget above a response form (text, model, stop reason). Submitting the form approves it.
+* **Form elicitation** renders the requested schema with the same form as a tool, multi-select fields included. Submitting it accepts.
+* **URL elicitation** shows the message and URL: `o` opens it in the browser (http and https only), **Enter** reports it done, `d` declines and **Esc** cancels.
+
+In a sampling or form dialog, **Esc** opens a one-line prompt (`r` rejects a sampling request; `d` declines or `c` cancels an elicitation), and any other key returns to the form without losing what you typed.
 
 ## Navigation
 
@@ -11075,7 +11272,9 @@ Press **`?`** whenever no dialog is open for the full keybinding reference, incl
 1. Select an HTTP or SSE server and press **`c`** to connect.
 2. If the server requires authorization, the TUI starts OAuth automatically and opens the authorization URL in a browser.
 3. When the browser redirect lands on the TUI's loopback listener, the connection finishes on its own, with no second **`c`**.
-4. Use the **Auth** tab to inspect the resulting OAuth state, or to clear it.
+4. Use the **Auth** tab to inspect the resulting OAuth state, or to clear it. It shows the access token's decoded claims (issuer, audience, subject, scopes, issued-at, and expiry relative to now; the signature isn't verified), or for an opaque token the `scope` and `expires_in` from the token response. Clearing also revokes the grant at the authorization server when it advertises a revocation endpoint; set `oauth.revokeOnClear: false` on the server entry to skip that.
+
+Press **`x`** on the Auth tab to toggle **Use DPoP** for the selected server, which sender-constrains its tokens with [DPoP](https://datatracker.ietf.org/doc/html/rfc9449). It starts from the entry's `oauth.dpop` setting, applies on the next connect, and lasts for this session only (the catalog isn't written).
 
 The TUI's callback listener defaults to `http://127.0.0.1:6276/oauth/callback`. The port is fixed on purpose: a pre-registered (static) OAuth client, a [Client ID Metadata Document (CIMD)](/specification/2026-07-28/basic/authorization/client-registration#client-id-metadata-documents), or an enterprise-managed IdP all need a redirect URI known in advance. Register that URI once and it works across sessions. On a remote host where your browser is on another machine, forward the callback port so the redirect reaches this listener; see [Callback URLs](/docs/2026-07-28/tools/inspector/authorization#callback-urls).
 
@@ -11144,6 +11343,7 @@ Production `--web` serves a built bundle. In the published package that bundle a
 | **Prompts** | `prompts` capability | List prompts, supply arguments, preview generated messages. |
 | **Resources** | `resources` capability | Browse, read, and subscribe to resources. |
 | **Skills** | The server declares the Skills extension (SEP-2640), in either era | Browse and fetch the server's skills. |
+| **Events** | A modern-era connection to a server that declares the Events extension | Subscribe to the server's event types and watch occurrences arrive. |
 | **Tasks** | `capabilities.tasks` (legacy era) or the tasks extension (modern era) | Track long-running tool calls. |
 | **Logs** | `logging` capability | Server `notifications/message` output, plus the era-appropriate level control. |
 | **Protocol** | Always | The JSON-RPC transcript: requests, responses, notifications. |
@@ -11158,7 +11358,9 @@ The tab bar on a connected server. Which tabs appear depends on the capabilities
 
 ### The monitoring sidebar
 
-**Tasks**, **Logs**, **Protocol**, **Network**, and **Console** form a *monitor group*. Pin the group and they leave the tab bar and move into a resizable right-hand column, so you can watch traffic while working in Tools or Resources. Drag the column's edge to resize it, from 320 to 720 pixels wide. The column width and the selected monitor tab persist across reloads.
+**Tasks**, **Logs**, **Protocol**, **Network**, and **Console** form a *monitor group*. Pin the group and they leave the tab bar and move into a resizable right-hand column, so you can watch traffic while working in Tools or Resources. Drag the column's edge to resize it, from 480 to 720 pixels wide; the upper bound shrinks on narrower windows so the main area keeps at least 768 pixels. The column width and the selected monitor tab persist across reloads.
+
+In the sidebar each panel keeps a compact filter in its header and moves its sort, **Refresh**, **Clear** and **Export** actions into a **More actions** overflow menu.
 
 ![](https://mintcdn.com/mcp/pUebPdrb6PY5_mfH/images/inspector/web-monitor-sidebar.png?fit=max\&auto=format\&n=pUebPdrb6PY5_mfH\&q=85\&s=2ced9eeefa020be53fe4fe957b7d07c6)
 
@@ -11168,11 +11370,11 @@ The monitoring sidebar pinned beside the Tools screen and dragged to its full wi
 
 The web backend holds each connection open as a session, and a session can outlive the tab that opened it. When a tab closes or reloads, the backend keeps the session for 60 seconds, so that a reload or an OAuth redirect can pick it back up, and then closes it, ending a stdio server process with it. **Active Sessions** lists every session the backend holds, from every tab, so you can find one that outlived its tab, or one whose server crashed, and end it without restarting the Inspector.
 
-Open it with the **Active sessions** button in the header, between the disconnect button and **Client settings**.
+Open it with the **Active sessions** button in the header, just left of **Client settings**.
 
 ![](https://mintcdn.com/mcp/wLu3KAa2YGoA7yJe/images/inspector/web-active-sessions-button.png?fit=max\&auto=format\&n=wLu3KAa2YGoA7yJe\&q=85\&s=5291d737091f15eccad9ada04689ba75)
 
-The Active sessions button, the network icon in the header between the disconnect and Client settings buttons.
+The Active sessions button, the network icon in the header beside the Client settings button.
 
 Each row shows the server and its session ID, the transport, the status, when the session was created, when a tab was last attached to it (`now`, or `never`), and how many events are queued for a tab to collect.
 
@@ -11187,11 +11389,15 @@ Each row shows the server and its session ID, the transport, the status, when th
 
 Sessions from a closed tab, another open tab, a browser that never opened its stream, a crashed server, and this tab.
 
-**Terminate** closes the session's connection, which ends its stdio server process, and drops it from the list. A tab still attached to it is told that the connection was terminated. The refresh button re-reads the list.
+**Terminate** closes the session's connection, which ends its stdio server process, and drops it from the list. A tab still attached to it is told that the connection was terminated. The refresh button re-reads the list, and **New tab** opens another Inspector tab with its own session.
 
 ![](https://mintcdn.com/mcp/wLu3KAa2YGoA7yJe/images/inspector/web-active-sessions-terminated.png?fit=max\&auto=format\&n=wLu3KAa2YGoA7yJe\&q=85\&s=04363e9b2e14a3fa92e01e5ecc89390b)
 
 The same list after terminating the session the other open tab was using.
+
+### One held connection per tab
+
+A browser allows only six HTTP/1.1 connections per host, shared by every tab of that origin, so each Inspector tab holds exactly **one** open event stream to the backend and routes every session it opens onto it. Enough tabs can still use up the browser's pool, and the browser then queues requests rather than failing them. A tab that detects this opens Active Sessions with a **Browser connection limit reached** warning: it cannot operate properly until another Inspector tab is closed. The warning clears once the queued request completes.
 
 The list and the terminate action are backend routes, `GET /api/mcp/sessions` and `DELETE /api/mcp/sessions/<id>`, and like every other `/api` route they require the [session token](#the-session-token).
 
@@ -11217,7 +11423,7 @@ On a first launch the web client seeds the catalog with three sample servers: a 
 * **Advertised Extensions**: which extensions the Inspector declares in `capabilities.extensions`. A debugging knob: a server may legitimately change what it registers based on what you advertise. Uncheck the Tasks extension and reconnect against the `test-servers/configs/advertised-extensions-http.json` fixture (setup in [Reproducing each era locally](/docs/2026-07-28/tools/inspector/protocol-eras#reproducing-each-era-locally)) to watch a tool disappear.
 * **Roots**: the roots advertised via the `roots` client capability. `@modelcontextprotocol/server-filesystem`, for instance, calls `roots/list` to learn its allowed directories.
 * **Headers**, **timeouts**, and **OAuth** fields. Headers are saved in the catalog as written; OAuth client secrets and stdio `env:` values go to the [secret store](/docs/2026-07-28/tools/inspector/configuration#where-secrets-are-stored).
-* **OAuth Settings**: client ID and secret, a read-only **Redirect URI** to copy into a pre-registered client (it follows the origin you opened the Inspector at), **Scopes** (space-separated), **Request refresh token**, **Revoke tokens on clear**, additional authorization parameters, authorization and token URL overrides, and **Insufficient-scope response**, which decides whether a `403 insufficient_scope` triggers [step-up](/docs/2026-07-28/tools/inspector/authorization#mid-session-re-authorization) or surfaces the error.
+* **OAuth Settings**: client ID and secret, a read-only **Redirect URI** to copy into a pre-registered client (it follows the origin you opened the Inspector at and the [callback path](#client-settings)), **Scopes** (space-separated), **Request refresh token**, **Send scope on token refresh**, **Skip issuer metadata validation** (only for a trusted authorization server known to publish a non-matching issuer, such as Microsoft Entra ID's multi-tenant endpoints), **Use DPoP (sender-constrained tokens)**, **Revoke tokens on clear**, additional authorization parameters, authorization and token URL overrides, and **Insufficient-scope response**, which decides whether a `403 insufficient_scope` triggers [step-up](/docs/2026-07-28/tools/inspector/authorization#mid-session-re-authorization) or surfaces the error. **Enterprise-managed authorization** routes the connection through the enterprise IdP set up in [Client Settings](#client-settings) instead of an interactive login, and adds a **Resource AS Client Private Key** and a **Resource AS Expected Issuer** to pin. **Clear stored OAuth state** removes the server's tokens and client registration.
 * **Fetch Lists One Page at a Time**: when off, list results are auto-aggregated across pages on connect; when on, each list loads page 1 only with a **Load next page** control and an *N pages loaded* status. Reproduce with `test-servers/configs/pagination-http.json`, which paginates 12 tools, resources, and prompts into three pages each.
 
 A footer at the bottom of **Server Settings**, **Client Settings** and the **Add / Edit / Clone server** dialogs names the secret store in use, so you see it where you type a secret. It turns into a warning when secrets are memory-only (lost on restart), in an unencrypted file, in a file with loose permissions, or in a file that can't be read.
@@ -11225,6 +11431,19 @@ A footer at the bottom of **Server Settings**, **Client Settings** and the **Add
 ![](https://mintcdn.com/mcp/gk28X8wi_tbRYzej/images/inspector/web-server-settings.png?fit=max\&auto=format\&n=gk28X8wi_tbRYzej\&q=85\&s=d42be09ee8de7e45e58a8ff1a444ba52)
 
 Server Settings with Advertised Extensions expanded. Unchecking one changes what the Inspector declares at connect.
+
+### Clearing OAuth state
+
+A server with stored OAuth credentials offers **Clear OAuth** in two one-click places: an icon in the header, to the right of the disconnect button, and a button on its card in the server list, whether it is connected or not. Both ask for confirmation, because clearing deletes the stored tokens and client registration, revokes the grant unless **Revoke tokens on clear** is off, and ends a live session. The next connect runs a fresh authorization flow.
+
+### Client Settings
+
+**Client settings** in the header holds install-level configuration, saved to `client.json` (the IdP client secret goes to the secret store) and shared by every server:
+
+* **Enterprise-Managed Authorization**: the enterprise IdP's **Issuer**, **IdP Client ID**, and **IdP Client Secret**. Servers opt in from their own OAuth Settings. See [Authorization](/docs/2026-07-28/tools/inspector/authorization).
+* **OAuth Client ID Metadata Document**: a URL the Inspector uses as its client ID with authorization servers that support CIMD.
+* **OAuth Redirect**: the **Callback path** the authorization server redirects back to, for a client registration that lists a path other than the default `/oauth/callback`. The resulting redirect URI is shown beneath it.
+* **Webhook receiver (Events)**: the public address of the Inspector's [webhook receiver](#events). This one is not saved: it lasts for the life of the process.
 
 ## Tools
 
@@ -11235,6 +11454,12 @@ On modern-era servers this screen also shows mirrored `Mcp-Param-*` headers, exc
 ![](https://mintcdn.com/mcp/wLu3KAa2YGoA7yJe/images/inspector/web-tools.png?fit=max\&auto=format\&n=wLu3KAa2YGoA7yJe\&q=85\&s=2a49f6d49cec4fba8d693bd87692ad9b)
 
 A selected tool's input schema rendered as a form, with its required city and units arguments filled in, ready to execute or load test.
+
+### Run history
+
+Each call you make is kept in a **History** panel below the form and result, up to 20 runs per tool, with its outcome, time, and duration. The history belongs to the session: disconnecting or switching servers clears it. Expand a run to see the arguments sent and the full result envelope. **Re-run** loads that run's arguments back into the form and sends them again. Tick two runs and choose **Compare** to see a diff of their arguments and results.
+
+When the screen is too narrow to show the form and the result side by side, the result moves under the form. The Events screen stacks its columns the same way.
 
 ### Load testing
 
@@ -11256,6 +11481,26 @@ Lists prompt templates with their arguments, and renders the generated messages 
 
 A prompt rendered with the arguments supplied.
 
+## Events
+
+The Events tab inspects a server's [Events extension](/extensions/events/overview) (`io.modelcontextprotocol/events`). It appears only on a modern-era connection to a server that declares the extension, because the client never sends `events/*` on a legacy connection.
+
+* **Event types**: the `events/list` result, with each type's description and the delivery modes it supports. Types excluded for invalid `x-mcp-header` annotations are listed with the reason.
+* **Subscribe form**: the type's input and payload schemas, the headers its requests carry, an argument form, a delivery-mode picker (poll, push, or webhook) limited to the type's modes, and the mode's options. When the form matches a running subscription, **Subscribe** becomes **Unsubscribe**.
+* **Subscriptions**: one card per subscription with its mode and state, the current cursor, and tallies of events, gaps, errors, reconnects, duplicates, and invalid payloads. **Stop**, **Resume**, and **Remove** control it, and **Filter Log** narrows the log to it.
+* **Occurrences**: newest first, each payload shown as inert JSON text with a payload-schema validation badge, interleaved with gap, error, reconnect, and termination markers.
+
+For **webhook** delivery the Inspector generates the signing secret (**Copy** and **Regenerate**; it is masked everywhere it is shown, including the Protocol and Network tabs) and can receive deliveries itself at `POST /webhooks/events` on the UI port. A server only delivers to a public `https` address, so run a tunnel to the UI port (`ngrok http 127.0.0.1:6274`, or `cloudflared tunnel --url http://127.0.0.1:6274`) and give its URL with `--webhook-public-address` or `MCP_WEBHOOK_PUBLIC_ADDRESS`, or in **Client Settings → Webhook receiver (Events)**. The subscribe form's **Use the Inspector's receiver** then fills in the callback. Until a public address is set, the form shows **Set a public address…** instead. Changing the address does not move existing subscriptions; unsubscribe and subscribe again.
+
+> [!WARNING]
+>
+> A tunnel forwards the whole port. With the default settings and `--web`, a
+> request arriving under the tunnel's hostname reaches only the webhook receiver
+> and `/healthz`. Don't add the tunnel's hostname to
+> `MCP_INSPECTOR_ALLOWED_HOSTS` or `ALLOWED_ORIGINS`, which would serve the page
+> and its API token to anyone with the URL, and don't use `--dev` behind a
+> tunnel.
+
 ## Apps
 
 [MCP Apps](/extensions/apps/overview) are tools that carry UI. The Apps tab renders one in a sandboxed iframe served from a **separate port**, exercises the `ui/*` bridge, and shows the view's `ui/message` submissions and its `notifications/message` logs in panels below the frame.
@@ -11263,6 +11508,8 @@ A prompt rendered with the arguments supplied.
 * The sandbox listens on its own port, `6275` by default (set it with `MCP_SANDBOX_PORT`). An app whose UI resource declares `_meta.ui.domain` has its document served from a third listener, the app origin, on `6278` by default (`MCP_APP_ORIGIN_PORT`). Expose or forward both along with the web port.
 * The sandbox is gated by a `frame-ancestors` CSP, and a bracketed IPv6 literal is not a valid CSP host-source, so browse the Inspector at `localhost`, `127.0.0.1`, a hostname, or a LAN IPv4, **not** at a bare `http://[::1]:...`.
 * By default the sandbox URL is plain `http` on the bind address, so an `https://` Inspector page blocks the frame as mixed content. That applies whether the page is `https` through a proxy or through `INSPECTOR_TLS_KEY_PATH` and `INSPECTOR_TLS_CERT_PATH`, which cover the UI listener only. Behind a TLS reverse proxy, set `MCP_SANDBOX_FULL_ADDRESS` (and `MCP_APP_ORIGIN_FULL_ADDRESS`) to the public `https://` address the browser reaches each listener at. Neither may share an origin with the Inspector UI; a value that does is ignored with a warning.
+
+The host enforces the app's grants. A view's `tools/call` for a tool whose `_meta.ui.visibility` excludes `"app"`, or that the server does not list, is refused with `-32602` before it reaches the server. A frame that tries to navigate away from the document the host loaded is removed, and the host shows why.
 
 See [Recipes](/docs/2026-07-28/tools/inspector/recipes#reviewing-an-mcp-app) for the CLI-first automated review flow.
 
@@ -11278,7 +11525,7 @@ The three tabs show the same traffic at different levels of detail:
 * **Network**: the HTTP layer, for SSE and Streamable HTTP servers. Status codes, request and response headers, and bodies. On modern connections the standardized `Mcp-*` headers are highlighted and sentinel values decoded.
 * **Console**: the connected stdio server process's `stderr`, which is where most stdio servers put their own diagnostics.
 
-Secrets in Network headers and bodies are masked, with a control to reveal them; Protocol and Console show traffic as sent. Entries can be cleared or exported.
+Credential values in Network headers and bodies are shown as `••••••••` behind a **Reveal** toggle, per body and per headers table; the log itself keeps them as sent. **Export** writes redacted copies. A URL's credential query parameters, webhook signing secrets, and truncated JSON bodies are removed when the entry is captured, so they cannot be revealed. Protocol and Console otherwise show traffic as sent. Entries can be cleared or exported.
 
 ![](https://mintcdn.com/mcp/gk28X8wi_tbRYzej/images/inspector/web-protocol.png?fit=max\&auto=format\&n=gk28X8wi_tbRYzej\&q=85\&s=f31338c83a389c5588f11c0d5b2b97ed)
 
@@ -24475,7 +24722,7 @@ Tools for building, testing and debugging MCP servers.
 | - | :-: | :-: | :-: | :-: | :-: | :-: |
 | [Postman](https://postman.com) | | | | | | |
 | [MCPJam](https://www.mcpjam.com/) | | | | | | |
-| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/docs/mcp-app-review.md) | | | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify) | | |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | | | | | | |
 | [mcpc MCP CLI](https://github.com/apify/mcpc) | | | | | | |
 
 ### Frameworks and SDKs
@@ -31272,7 +31519,7 @@ The Tool Annotations Interest Group explores the role of tool annotations in ena
 | - | - | - | - | - |
 | Sam Morrow | GitHub | [@SamMorrowDrums](https://github.com/SamMorrowDrums) | | Facilitator |
 | Robert Reichel | OpenAI | [@rreichel3](https://github.com/rreichel3) | | Facilitator |
-| Matt Carey | Cloudflare | [@mattzcarey](https://github.com/mattzcarey) | | Participant |
+| Matt Carey | Anthropic | [@mattzcarey](https://github.com/mattzcarey) | | Participant |
 | Kapil Sharma | Microsoft | [@kapil8811](https://github.com/kapil8811) | | Participant |
 | Connor Peet | Microsoft | [@connor4312](https://github.com/connor4312) | | Participant |
 | Ola Hungerford | Nordstrom | [@olaservo](https://github.com/olaservo) | | Participant |
