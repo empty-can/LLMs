@@ -48,7 +48,7 @@
 - **外れた記述**: `advisor` の「Enable the advisor」から、セッションの開始後に出る `Advisor Tool (experimental) is on and may use more tokens · /advisor` の通知の説明が外れました。`model-config` の「`opusplan` model setting」からも、計画の境目でモデルを切り替える代わりに、Claude が作業の途中で 2 つ目のモデルに相談する方法として advisor を案内する一文が外れています
 
 - [advisor ツールで難しい判断をエスカレートする - Claude Code Docs (日本語)](https://code.claude.com/docs/ja/advisor)
-- [Escalate hard decisions with the advisor tool - Claude Code Docs (English)](https://code.claude.com/docs/en/advisor)
+- [日本語](https://code.claude.com/docs/ja/advisor) / [Escalate hard decisions with the advisor tool - Claude Code Docs (English)](https://code.claude.com/docs/en/advisor)
 - [環境変数 - Claude Code Docs (日本語)](https://code.claude.com/docs/ja/env-vars#variables)
 - [Environment variables - Claude Code Docs (English)](https://code.claude.com/docs/en/env-vars#variables)
 
