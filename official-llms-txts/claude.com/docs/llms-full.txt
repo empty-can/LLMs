@@ -11508,9 +11508,9 @@ For long tasks, ask it to push branches and post drafts as it goes, so deliverab
 
 A running thread isn't told about configuration changes an admin makes after it started, such as a new connection, plugin, skill, repository grant, or custom instruction. A new thread starts from the scope's current configuration, so after changing a scope, start a fresh thread to see the change.
 
-The channel's own session, the one that handles top-level messages outside any thread, lives longer than a thread's. Claude replaces it with a fresh one after about an hour with no activity in the channel or its threads, or when the channel's configuration has changed since the session started. Claude also replaces a session once it's about a day old, but waits until the channel and the threads it's working in have gone quiet. Channel memory and the channel's history are unaffected, so the only visible effect is that Claude no longer carries what the previous session had been working on.
+The channel's own session, the one that handles top-level messages outside any thread, lives longer than a thread's. Claude replaces it with a fresh one after about an hour with no activity in the channel or its threads, or when the channel's configuration has changed since the session started. Claude also replaces a session once it's about a day old, but waits until the channel and the threads it's working in have gone quiet. These times are approximate and can change. Channel memory and the channel's history are unaffected, so the only visible effect is that Claude no longer carries what the previous session had been working on.
 
-Under **Respond automatically**, unless the channel is [attached to on-call](/docs/claude-tag/admins/setup-oncall), Claude also stops reading a channel's top-level messages and messages in threads it isn't part of once about 100 messages have arrived since it last posted or replied there. An `@Claude` mention in the channel starts it reading again; see [When Claude stops reading a channel](/docs/claude-tag/users/when-claude-responds#when-claude-stops-reading-a-channel). These thresholds are defaults and can change, so treat the numbers as approximate.
+If Claude hasn't posted in a channel for a while, it may [stop reading new messages there](/docs/claude-tag/users/when-claude-responds#when-claude-stops-reading-a-channel), except in threads it's already part of. To get its attention again, mention `@Claude`. This only applies to channels set to **Respond automatically** that aren't [attached to on-call](/docs/claude-tag/admins/setup-oncall).
 
 ### Channel and workspace memory
 
@@ -15223,14 +15223,14 @@ Claude can no longer read or post in that channel. Any member can run this unles
 
 ## When Claude stops reading a channel
 
-Under the default [**Respond automatically**](#turn-automatic-replies-on-or-off) option, unless the channel is [attached to on-call](/docs/claude-tag/admins/setup-oncall), Claude stops reading the channel's top-level messages and messages in threads it isn't part of when either of these happens:
+Under the default [**Respond automatically**](#turn-automatic-replies-on-or-off) option, unless the channel is [attached to on-call](/docs/claude-tag/admins/setup-oncall), Claude can stop reading the channel's top-level messages and messages in threads it isn't part of when either of these happens:
 
-* **Message volume.** Claude counts the messages posted in the channel since it last posted there itself, and stops reading when the count gets high enough.
-* **Inactivity.** When more than 10 days pass without anyone @-mentioning Claude in the channel and without Claude posting there, Claude stops reading.
+* **Message volume.** Claude counts the messages posted in the channel since it last posted there itself, and can stop reading when the count gets high enough.
+* **Inactivity.** Claude can stop reading if it hasn't posted or been @-mentioned in the channel for a while.
 
 Claude posts no notice when it stops.
 
-To start Claude reading again, mention `@Claude` in the channel. A mention from a person reaches Claude in both situations, and once Claude posts its reply, it reads the channel's messages again. A mention inside another app's or bot's message works the same way, except in the [cases that block a bot's reply](#messages-from-other-apps-and-bots).
+To get Claude's attention again, mention `@Claude` in the channel. A mention from a person reaches Claude in both situations, and once Claude posts its reply, it reads the channel's messages again. A mention inside another app's or bot's message works the same way, except in the [cases that block a bot's reply](#messages-from-other-apps-and-bots).
 
 If unprompted replies don't come back after Claude answers a mention, check **How Claude participates** on the channel's [Configure page](/docs/claude-tag/users/good-habits#configure-claude-for-a-channel). Answering a mention doesn't change the setting, so if the page shows **Only when @-mentioned**, change it to **Respond automatically** in one of the three places listed in [Turn automatic replies on or off](#turn-automatic-replies-on-or-off).
 
@@ -23952,6 +23952,8 @@ For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649caf
 
 **Code**
 
+* Added to each session window: its own sidebar for switching sessions, its own split view, and a name and a color that you can choose. To open a session window, choose File > New Window. Third-party deployments don't get these additions in this version.
+* Added a way to reopen a session window that you just closed, with its sessions and layout: in the Code tab, press Cmd+Shift+T (Ctrl+Shift+T on Windows and Linux). Third-party deployments don't get this addition in this version.
 * Changed what SSH hosts need: Claude Code 2.1.353. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.
 * Fixed Claude's `find` commands on macOS and Linux deleting files in folders that the command was meant to skip. A command with both `-prune` and `-delete` now stops and deletes nothing.
 * Fixed every command in a session waiting for very slow login files, such as `~/.zprofile`, on macOS and Linux. Now usually only the first commands wait. In sessions with the sandbox on, every command still waits.
@@ -43367,7 +43369,7 @@ Source: https://claude.com/docs/plugins/overview
 
 Add plugins to Claude: what a plugin adds, where to find and install one, and where it's available across chat, Cowork, and Claude Code.
 
-A plugin packages [skills](/docs/skills/overview), [MCP connectors](/docs/connectors/getting-started), and [commands and agents](#compare-what-each-plugin-component-adds) so you can add them to Claude as one unit. You add plugins from [**Customize > Plugins**](https://claude.ai/customize/plugins) in claude.ai or the Claude desktop app; **Customize** is the page that holds your connectors, skills, and plugins. Each plugin is saved to your account, so it's also available in Cowork and Claude Code without installing it again.
+A plugin packages [skills](/docs/skills/overview), [MCP connectors](/docs/connectors/getting-started), and [commands and agents](#compare-what-each-plugin-component-adds) so you can add them to Claude as one unit. You add plugins from [**Plugins**](https://claude.ai/customize/plugins) in claude.ai or the Claude desktop app, or from **Customize > Plugins** if your sidebar shows **Customize**. Each plugin is saved to your account, so it's also available in Cowork and Claude Code without installing it again.
 
 This page is for people using plugins in claude.ai, the Claude desktop app, and Cowork.
 
@@ -43404,6 +43406,17 @@ On [the plugins page](https://claude.ai/customize/plugins), you can add a plugin
 * **Add > Upload plugin**: upload a plugin you have as a folder on your computer, as a `.zip` or `.plugin` file. Zip either the plugin folder itself or its contents; both work as long as the archive holds one `.claude-plugin/plugin.json`
 
 [Plugin feature support across platforms](/docs/plugins/platform-support#compare-installation-sync-and-admin-controls) lists the size and count limits.
+
+### Upload a plugin file
+
+If you have a plugin as a file, such as one that someone sent you, you can upload it. Choose only plugins from [sources you trust](#before-you-add-a-plugin), then follow these steps:
+
+1. Open [the plugins page](https://claude.ai/customize/plugins). You can also get there in one of these ways, depending on what you see in Claude:
+   * Select **Plugins** in the sidebar.
+   * Go to **Settings > Plugins**, scroll to the bottom, and select **Find and add more plugins**. If you have no plugins yet, select the **Plugins** link there instead.
+   * If your sidebar shows **Customize**, select it, then **Plugins**.
+2. Select **Add** (or **New**), then **Upload plugin**. On Team and Enterprise plans, if the menu doesn't show **Upload plugin**, ask an Owner whether members can add their own plugins.
+3. Choose your `.zip` or `.plugin` file, then select **Upload**. The plugin then appears in your list of plugins.
 
 ### Find the plugin in each app
 
@@ -43470,7 +43483,7 @@ A plugin can contain skills, commands, MCP connectors, and agents. Chat, Cowork,
 
 ## Manage installed plugins
 
-After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from [**Customize > Plugins**](https://claude.ai/customize/plugins/yours). Plugins that other people share with you are listed there too.
+After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from [your plugins](https://claude.ai/customize/plugins/yours). You can also open that list from **Settings > Plugins**, or from **Customize > Plugins** if your sidebar shows **Customize**. Plugins that other people share with you are listed there too.
 
 * **Turn off a plugin**: open the plugin and turn off its toggle. If its page has no toggle, turn the plugin off from its menu. On a page with no toggle, a plugin you added yourself from a marketplace or the directory can't be turned off from its menu. Remove it instead, and [add it again](#find-and-add-a-plugin) when you want it back. To turn a plugin back on, open it and turn it on again
 * **Remove a plugin**: remove it from your account from its menu:
@@ -43482,7 +43495,7 @@ After you install a plugin, you can turn it off, remove it, disconnect its conne
   1. Go to [the plugins page](https://claude.ai/customize/plugins) and select **Add**, then **Manage marketplaces**.
   2. Open the menu beside the marketplace and select **Remove**.
   3. In the **Remove marketplace?** dialog, which lists any plugins that go with the marketplace, select **Remove**. To get the marketplace back, [add it again](#find-and-add-a-plugin), then add the plugins you want.
-* **Disconnect a bundled connector**: open the plugin's **Connectors** tab, or [**Customize > Connectors**](https://claude.ai/customize/connectors/yours), and disconnect it. The plugin stays installed
+* **Disconnect a bundled connector**: find it under **Connectors** on the plugin's page and disconnect it. The plugin stays installed
 * **Use a plugin someone shared with you**: a plugin that another member of your organization shares with you appears in your list of plugins. If it's turned off, open it and turn it on. [What the people you share with get](/docs/plugins/share#what-the-people-you-share-with-get) covers which shares stay off until you turn them on and which can arrive turned on. The plugin stays in your list for as long as that person shares it. To share one of your own, see [Share a plugin with specific people](/docs/plugins/share#share-a-plugin-with-specific-people)
 * **Get updates**: plugins from a marketplace or the directory update from their source. After a new version syncs from the source, you get it on your account automatically, with nothing to accept. If an update to one of the [Claude Science plugins](/docs/claude-science-in-claude/connectors-and-skills#what-each-plugin-covers) adds a website, you still get the update, but the new site may not work until it's [allowed](/docs/claude-science-in-claude/connectors-and-skills#allow-a-new-site-from-a-plugin-update). Claude Code's own marketplaces have a separate auto-update setting. To pull the latest from a marketplace you added, select **Check for updates**. For a marketplace you added yourself from github.com, you can also turn on **Sync automatically**. Marketplaces your organization syncs have their own setting, which [Sync your organization's plugins from a repository](/docs/plugins/org-sync) covers
 
@@ -44194,7 +44207,7 @@ You can get the plugin to specific people, to your organization's library, to so
 
 * **Share**: specific people in your organization get the plugin from you directly
 * **Publish to org**: the plugin goes to your organization's library, where an Owner decides who can find and install it. See [Publish a plugin to your organization](#publish-a-plugin-to-your-organization)
-* **The plugin file**: someone in another organization or on a personal plan adds the `.plugin` file or a zip of the plugin with **Add > Upload plugin**. It becomes a separate plugin on their account
+* **The plugin file**: someone in another organization or on a personal plan adds the `.plugin` file or a zip of the plugin with [**Add > Upload plugin**](/docs/plugins/overview#upload-a-plugin-file). It becomes a separate plugin on their account
 * **A marketplace or the directory**: for a wider audience, put the plugin in a Git repository as a folder, as [Plugin structure and testing](/docs/plugins/build) describes, then share it through [your own marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) or [the directory](/docs/directory/publish)
 
 ### Share the plugin
@@ -62693,7 +62706,7 @@ The migration never changes or deletes the Claude (third-party) data. Nothing mi
 **Migrated after one step:**
 
 * Skills, and plugins users uploaded, after you turn on the [skills settings](#before-you-begin)
-* Plugin marketplaces users added over HTTPS from github.com, gitlab.com, bitbucket.org, or a GitHub Enterprise host your organization connected to Claude, after the [skills settings](#before-you-begin). Claude must be able to access the repository. Users then install the plugins they want in **Customize > Plugins**.
+* Plugin marketplaces users added over HTTPS from github.com, gitlab.com, bitbucket.org, or a GitHub Enterprise host your organization connected to Claude, after the [skills settings](#before-you-begin). Claude must be able to access the repository. Users then install the plugins they want in [**Plugins**](https://claude.ai/customize/plugins) or **Customize > Plugins**, whichever the sidebar shows.
 * Personal instructions the account doesn't have yet, after **Add instructions** in **Settings > Privacy > Import**
 * [Memory](/docs/third-party/claude-desktop/data-storage#memory), after the [memory settings](#before-you-begin) and **Add to memory** in **Settings > Privacy > Import**. Claude saves what's useful to the user's memory, in its own words.
 * Code sessions in untrusted folders on this computer, after the user trusts the folder and adds the sessions in **Settings > Privacy > Import**
@@ -62956,8 +62969,8 @@ Your chats (now tasks), sessions, projects, and scheduled tasks appear. Your Cla
 * If a session or project is missing its folder, your files are still where they were. Attach the folder again. If Claude refuses it, ask your IT team which folders are allowed, and move the files there.
 * On Windows, a migrated project can list a folder inside the Claude app's own data folder. Claude leaves such a folder out of every session in the project and doesn't show a message. To check a project, open it and hold the pointer over each folder name under **Context**. If the path of a folder contains `cowork-user-files\Projects`, add the folder that you want to use under **Context**. Then move any files from the incorrect folder into the new folder, and remove the incorrect folder from the project.
 * Turn on [memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c9b905eb3f) in your settings, if it isn't on yet. You can add **Notes from Cowork** to your memory only while memory is on.
-* In **Settings > Privacy > Import**, click **Add instructions** for each set of instructions listed, **Add to memory** until **Notes from Cowork** disappears, and **Import…** if a skill is missing from **Customize > Skills**. Claude may leave out notes on how it should respond, so add those to your [instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features).
-* Set up remote connectors and any missing plugin marketplaces again, install the plugins you want in **Customize > Plugins**, and add any keys or sign-ins your plugins and extensions need.
+* In **Settings > Privacy > Import**, click **Add instructions** for each set of instructions listed, **Add to memory** until **Notes from Cowork** disappears, and **Import…** if a skill is missing from **Plugins** or **Customize > Skills**, whichever your sidebar shows. Claude may leave out notes on how it should respond, so add those to your [instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features).
+* Set up remote connectors and any missing plugin marketplaces again, install the plugins you want in [**Plugins**](https://claude.ai/customize/plugins) or **Customize > Plugins**, whichever your sidebar shows, and add any keys or sign-ins your plugins and extensions need.
 
 If your IT team kept your cloud provider available, you can switch between it and Claude Enterprise:
 
