@@ -4687,7 +4687,7 @@ You can also add connectors from a channel's [Configure page](/docs/claude-tag/u
 Claude does channel work in an isolated [sandbox](/docs/claude-tag/concepts/agent-identity#channel-sessions). A network request is traffic that sandbox sends to a host, such as an API call, a `curl` fetch, or a package install. Before Claude can make one from a channel, the destination host has to be allowed by one of three settings, the allow layers:
 
 * **A domain entry**: a hostname added to a bundle that applies to the channel. Requests to it pass with no credential attached; see [Add a domain](#add-a-domain).
-* **A [connector](#add-a-connector)**: a credential that applies to the channel. Requests matching its [allowed websites](#set-allowed-websites) pass with that credential attached.
+* **A [connector](#add-a-connector)**: a credential that applies to the channel. Requests matching its [allowed websites](#set-allowed-websites) pass with that credential attached, unless a domain entry takes priority, [as one can over a federated connection](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token).
 * **The channel's [environment](/docs/claude-tag/concepts/glossary#environment)**: the compute configuration the channel's sessions run in, which carries its own network access setting, starting at the **Limited access** level that covers common package registries. Requests to hosts it allows pass with no credential; see [Broad web access through the environment](#broad-web-access-through-the-environment).
 
 In an Anthropic-hosted environment, a host that none of these allows stays unreachable. Apart from [a few cases](https://code.claude.com/docs/en/self-hosted-agent-proxy#path-of-a-session%E2%80%99s-request-through-the-agent-proxy), such as the [Anthropic hosts allowed by default](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference#anthropic-hosts-allowed-by-default), a [self-hosted Agent Proxy](/docs/claude-tag/concepts/security-and-data#what-a-self-hosted-agent-proxy-sends-to-anthropic) refuses a request to a host that no domain entry or connector allows.
@@ -4711,7 +4711,7 @@ Open the bundle's page from the **Bundles** tab under **Claude's access** in [**
 
 For example, to let Claude check a vendor's status API at `status.example.org`, enter `status.example.org` in the **Domain** field and leave the other fields as they are.
 
-Typical entries are hosts the work calls without a key, such as a public API. In an Anthropic-hosted environment, common package registries are usually already reachable through the [environment's **Limited access** default](#broad-web-access-through-the-environment). A host that needs a credential belongs in a [connector](#add-a-connector) instead. Entries appear under **What's in it** with the type **Domain**, and each entry's menu has **Edit** and **Remove**.
+Typical entries are hosts the work calls without a key, such as a public API. In an Anthropic-hosted environment, common package registries are usually already reachable through the [environment's **Limited access** default](#broad-web-access-through-the-environment). A host that needs a credential belongs in a [connector](#add-a-connector) instead. Leave out hosts that a [federated connection](/docs/claude-tag/admins/federated-access/overview) covers, because the entry can make Claude's requests [go out with no token](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token). Entries appear under **What's in it** with the type **Domain**, and each entry's menu has **Edit** and **Remove**.
 
 #### Allow a host that Claude reports as blocked
 
@@ -4784,6 +4784,7 @@ To allow every host for requests that go through [Agent Proxy](/docs/claude-tag/
 With `*` active:
 
 * Requests the entry allows, to hosts that no connector covers, go through with no credential attached.
+* Requests to a federated connection's hosts [can also go through with no credential](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token).
 * A `*` entry never carries a credential, and a connector's credential still travels only to its [allowed websites](#set-allowed-websites).
 * Private and internal network addresses and cloud metadata endpoints remain blocked in an Anthropic-hosted environment.
 * A [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference#cloud-services-and-refused-address-ranges) refuses session requests to link-local and known cloud metadata addresses, and connects to private address ranges. Before you add `*` for sessions behind that proxy, see [Hosts that sessions reach through the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup#hosts-that-sessions-reach-through-the-agent-proxy).
@@ -7114,7 +7115,7 @@ The role session name is an opaque ID for the Claude session that signed in. Cla
 
 If Claude reports that the request was refused, CloudTrail usually shows why.
 
-* No sign-in event at all means the request never reached AWS, most often because the host isn't in the connection's **Allowed AWS hosts**.
+* No sign-in event at all means Claude didn't sign in to AWS. Check that the host is in the connection's **Allowed hosts**, and that [no allowed domain takes priority](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token).
 * An invalid-token or provider error on the sign-in usually means the identity provider's URL doesn't exactly match the issuer, `https://identity.anthropic.com/agents`.
 * `AccessDenied` on the sign-in means the trust policy didn't accept the token. Check the `sub` condition and the condition-key prefix.
 * A denied action after a successful sign-in means AWS denied the action. Check the role's permissions policy first, then any bucket policy, permissions boundary, or service control policy.
@@ -7168,7 +7169,7 @@ Two terms recur on this page. The **subject check** is what your gateway does to
 
 In **Gateways**, click **Connect a gateway** and copy the **Issuer**, **JWKS URL**, **Subject prefix**, and **Control subject** rows from the **Set your gateway to accept these values** card, which appears as soon as the dialog opens and doesn't depend on the address. The card also has a **Tenant ID for tokens** row, your organization ID, which the token carries in its `tenant` claim. Then click **Cancel**; you register the gateway after deploying it.
 
-Claude authenticates with a JSON Web Token (JWT) in the `Authorization: Bearer` header of every request. It reuses one token for a session's requests for about five minutes, or until your gateway answers 401, and then requests a new one, so don't treat a repeated `jti` as a replay. Verify it with a standard JWT or OpenID Connect (OIDC) library configured with these values.
+Claude authenticates with a JSON Web Token (JWT) in the `Authorization: Bearer` header of every request. It reuses a token for a session's requests for about five minutes, or until your gateway answers 401 to it, so don't treat a repeated `jti` as a replay. A busy session can use many tokens at the same time. Verify it with a standard JWT or OpenID Connect (OIDC) library configured with these values.
 
 | Value | What to configure |
 | :- | :- |
@@ -7474,6 +7475,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | Limit | Value |
 | :- | :- |
 | Token lifetime | 10 minutes. Tokens can't be revoked before they expire. When you remove a gateway, Claude stops using it at once; when you remove a cloud role or authorization server, within about a minute (current behavior, may change). A token issued before the removal stays valid until it expires. |
+| New tokens | Your organization's agents can request 300 tokens at once, then 60 a minute, counted across all connections (current behavior, may change). Past that, a request that needs a new token can fail with [HTTP 503](/docs/claude-tag/admins/federated-access/troubleshooting#credential-injection-temporarily-unavailable-retry-the-request). |
 | Signing algorithm | ES256 only. |
 | Claims | See the [identity token reference](/docs/claude-tag/admins/federated-access/token-reference#claims); verifiers must ignore claims they don't recognize. |
 
@@ -7482,7 +7484,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | Limit | Value |
 | :- | :- |
 | Registered addresses per organization | 5, counting gateways and authorization-server audience addresses together. |
-| Token reuse | Claude reuses one token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401, and then requests a new one (current behavior, may change). A gateway sees the same `jti` on many requests. |
+| Token reuse | Claude reuses a token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401 to it (current behavior, may change). A busy session can use many tokens at the same time, so a gateway sees both repeated and new `jti` values. |
 | Gateway address | An HTTPS host name only, with no path, port, query, or trailing slash. The host name needs a domain, like `gateway.example.com`, uses only letters, numbers, hyphens, and dots, and has at most 253 characters (current behavior, may change). The console rejects an IP address, a private-network name, an Anthropic-owned host, or a host cloud providers use for token exchange, and names the reason. The connection check also refuses a host name that resolves to a private address. |
 | [Allowed websites](/docs/claude-tag/admins/add-connections#set-allowed-websites) on the gateway's connection | Exactly the gateway's host, the only host Claude sends the token to. It can't be widened or given a wildcard. |
 | Connection check | Runs only against an HTTPS host with no path. The console sends two `POST` requests to the address, each with an empty body and a test token, doesn't follow redirects, and can take up to a minute. [Connect a gateway](/docs/claude-tag/admins/federated-access/connect-a-gateway) lists the expected responses. The console refuses a check that runs many times in quick succession and says how long to wait. |
@@ -7494,7 +7496,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | :- | :- |
 | **Role ARN** | A commercial-partition IAM role, `arn:aws:iam::<account>:role/<name>`. AWS GovCloud and AWS China roles aren't supported. |
 | **Allowed AWS hosts** | Hosts ending in `.amazonaws.com` only, for example `s3.us-east-1.amazonaws.com` or `*.amazonaws.com`. |
-| Role session | 1 hour. The exchange doesn't ask for a longer session, so raising the role's maximum session duration has no effect. Claude reuses one session's credentials for the same agent until shortly before they expire, or until AWS answers a request with 403 (current behavior, may change). |
+| Role session | 1 hour. The exchange doesn't ask for a longer session, so raising the role's maximum session duration has no effect. Claude reuses a role session's credentials for the same agent until shortly before they expire, or until AWS answers a request with 403 (current behavior, may change). An agent can have several role sessions at the same time. |
 | Token audience | `sts.amazonaws.com`, the same for every organization. Condition the trust policy on the `sub` claim as well as the audience; see [Authorize on the subject](/docs/claude-tag/admins/federated-access/token-reference#authorize-on-the-subject). |
 | One connection per role | A role can be connected once in your organization. |
 
@@ -7513,19 +7515,27 @@ Federated connections are available to Claude in Slack channels, where it acts u
 
 With **Block requests that mint new credentials** on, Agent Proxy refuses these requests before they reach Google, whatever IAM would allow (current behavior, may change):
 
-* Every request to these services, whether the service is named in the host or in the path: Security Token Service, IAM, IAM Service Account Credentials, API Keys, Firebase Authentication (Identity Toolkit and Secure Token), Cloud Workstations, Cloud SQL Admin, AlloyDB, Connect Gateway, GKE Hub, Certificate Authority Service, Identity-Aware Proxy, Apigee, Secret Manager, Parameter Manager, OS Login, Cloud Shell, Cloud Identity, the Google Workspace Admin SDK, Cloud KMS, Cloud Tasks, Cloud Scheduler, Eventarc, Workflows and Workflow Executions, API Gateway, Application Integration, Deployment Manager, Cloud Build, Cloud Composer, Dataform, AI Platform Training and Prediction, Google Kubernetes Engine, Dataproc, OS Config, Dialogflow, Storage Transfer Service, BigQuery Data Transfer Service, and Vertex AI Workbench.
-* On every other Google service, methods whose response carries a credential or signature, matched by method name. For example `generate`, `refresh`, or `exchange` methods ending in `Token`, `Cert`, `Certificate`, `Credential`, `Credentials`, `Url`, `Secret`, `Password`, or `Key`, and `exchangeAppAttestAssertion` and `exchangeAppAttestAttestation` (Bigtable's `generateConsistencyToken`, which returns no credential, passes).
+* Every request to these services, whether the service is named in the host or in the path: Security Token Service, IAM, IAM Service Account Credentials, API Keys, Firebase Authentication (Identity Toolkit and Secure Token), Cloud Workstations, Cloud SQL Admin, AlloyDB, Connect Gateway, GKE Hub, Certificate Authority Service, Public Certificate Authority, Identity-Aware Proxy, Apigee, Secret Manager, Parameter Manager, OS Login, Cloud Shell, Cloud Identity, the Google Workspace Admin SDK, Android Enterprise (Google Play EMM), Android Management, Cloud KMS, Cloud Tasks, Cloud Scheduler, Eventarc, Workflows and Workflow Executions, API Gateway, Application Integration, Deployment Manager, Cloud Build, Cloud Composer, Dataform, AI Platform Training and Prediction, Google Kubernetes Engine, Backup for GKE, Backup and DR, Migrate to Virtual Machines, Dataproc, OS Config, Dialogflow, Storage Transfer Service, BigQuery Data Transfer Service, and Vertex AI Workbench.
+* On every other Google service, methods whose response carries a credential or signature, matched by method name. For example `generate`, `refresh`, `exchange`, `fetch`, or `acquire` methods ending in `Token`, `Cert`, `Certificate`, `Credential`, `Credentials`, `Url`, `Secret`, `Password`, `Key`, `Wallet`, or `AuthCode`, and `exchangeAppAttestAssertion` and `exchangeAppAttestAttestation`.
 * Signing methods: `sign`, `signJwt`, `signBlob`, `signSshPublicKey`, and their `asymmetric`, `mac`, and `raw` forms.
-* `show`, `reset`, or `retrieve` methods ending in `Credential`, `Credentials`, `Password`, `Secret`, or `SecretKey`, plus `add` or `import` methods ending in `PublicKey`, and methods starting with `signUp` or `signIn`.
-* `setIamPolicy` on any resource, and Compute Engine `setMetadata`, `setCommonInstanceMetadata`, `updatePerInstanceConfigs`, `patchPerInstanceConfigs`, instance updates, and instance settings writes.
-* Cloud Storage IAM and ACL writes, and HMAC key creation.
-* IAM service account key creation and upload; API Keys `keyString` and Memorystore `authString` reads.
+* `show`, `reset`, or `retrieve` methods ending in `Credential`, `Credentials`, `Password`, `Secret`, `SecretKey`, or `AuthorizationCode`, plus `add` or `import` methods ending in `PublicKey`, `addAuthToken`, `addTokenAuthUser`, and methods starting with `signUp` or `signIn`.
+* `setIamPolicy` on any resource, and Compute Engine `setMetadata`, `setCommonInstanceMetadata`, `updatePerInstanceConfigs`, `patchPerInstanceConfigs`, `createInstances`, `setInstanceTemplate`, `adoptInstances`, instance updates, instance settings writes, managed instance group creation and updates, and resize request creation.
+* Cloud Storage JSON API requests that create HMAC keys, or that use `POST`, `PUT`, or `PATCH` on IAM or ACL settings.
+* Cloud Storage requests with a query parameter whose name contains `action`, including XML API requests for HMAC keys. To list, update, or delete HMAC keys, use the JSON API.
+* `POST` requests whose whole path is `/`, `/upload`, `/download`, or `/resumable`, on a Google API host other than `BUCKET_NAME.storage.googleapis.com`. To delete several Cloud Storage objects at once, make sure that the connection's **Allowed hosts** cover the host you use:
+  * **Through a regional endpoint**: put the bucket name in the path, as in `POST https://storage.us-central1.rep.googleapis.com/BUCKET_NAME?delete`.
+  * **From a bucket named `upload`, `download`, or `resumable`**: use the bucket's own host, as in `POST https://upload.storage.googleapis.com/?delete`.
+* IAM service account key creation and upload, and creating or listing Firestore user credentials (`userCreds`).
+* Reads of API Keys `keyString`, Memorystore `authString`, and Memorystore for Redis Cluster auth tokens.
 * Pub/Sub subscription creation, update, and `modifyPushConfig`, and Cloud Monitoring uptime check creation and changes.
-* Google's OAuth 2.0 token endpoint (`oauth2.googleapis.com/token`), HTTP batch requests (a path that starts with `/batch`), and any request framed as gRPC, gRPC-Web, or `$rpc`.
+* Requests to the `aiplatform` API for extensions, and requests to the `ces` API other than a `POST` that runs a session.
+* Google's OAuth 2.0 token endpoint (`oauth2.googleapis.com/token`), HTTP batch requests (a path that starts with `/batch`; send each call separately instead), and any request framed as gRPC, gRPC-Web, or `$rpc`.
+* Requests with a form body, such as a `POST` sent as `application/x-www-form-urlencoded` or `multipart/form-data`, and requests with a body on a method other than `POST`, `PUT`, or `PATCH`.
+* Requests with a `$httpMethod`, `$req`, `$ct`, or `$httpHeaders` query parameter, a broken percent escape, or a `;` or double-encoded slash (`%252F`) in the path.
 
 The block is best effort: it may not catch some calls that create or read keys, passwords, or tokens, or that change who has access.
 
-On services not listed above, reads such as `getIamPolicy`, `testIamPermissions`, and `tokeninfo` pass. If Claude needs one of the refused services, remove the identity in the **Cloud roles** table, connect it again with the **Block requests that mint new credentials** checkbox cleared, and rely on IAM alone.
+On other services, reads such as `getIamPolicy`, `testIamPermissions`, and `tokeninfo` pass, and so does Bigtable's `generateConsistencyToken`, which returns no credential. If Claude needs one of the refused services, remove the identity in the **Cloud roles** table, connect it again with the **Block requests that mint new credentials** checkbox cleared, and rely on IAM alone.
 
 ## Shared cloud hosts
 
@@ -7595,8 +7605,8 @@ In every case the system on your side decides what the agent may do in your syst
 
 ## How it works
 
-1. When a request from Claude's sandbox needs one of your systems, [Agent Proxy](/docs/claude-tag/concepts/agent-identity#agent-proxy) matches it by destination to a federated connection that applies to the channel. Until an admin connects a system in **Federated agent access** and applies the connection to the channel, nothing matches and no token is issued for Claude's requests.
-2. Anthropic issues an identity token. The token is a JSON Web Token (JWT) signed by Anthropic and valid for 10 minutes. Its subject names your organization and the agent, in the form `wimse://identity.anthropic.com/org/<your organization ID>/agent/<agent ID>`, and its audience names the destination. Claude reuses one token for a session's requests to the same gateway for about five minutes, or until the gateway answers 401, and then requests a new one. The other connection types use a token for one exchange.
+1. When a request from Claude's sandbox needs one of your systems, [Agent Proxy](/docs/claude-tag/concepts/agent-identity#agent-proxy) matches it by destination to a federated connection that applies to the channel. If an allowed domain covers the same host, the request [can go out with no token](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token). Until an admin connects a system in **Federated agent access** and applies the connection to the channel, nothing matches and no token is issued for Claude's requests.
+2. Anthropic issues an identity token. The token is a JSON Web Token (JWT) signed by Anthropic and valid for 10 minutes. Its subject names your organization and the agent, in the form `wimse://identity.anthropic.com/org/<your organization ID>/agent/<agent ID>`, and its audience names the destination. Claude reuses a token for a session's requests to the same gateway for about five minutes, or until the gateway answers 401 to it, and a busy session can use many tokens at the same time. The other connection types use a token for one exchange.
 3. Your side accepts the token. A gateway verifies it directly. AWS or Google Cloud exchanges it for a short-lived cloud credential. Your authorization server exchanges it for an access token. Agent Proxy attaches the result to Claude's request, or signs the request with it for AWS, and forwards the request.
 
 Whichever system accepts the token checks five things:
@@ -7693,7 +7703,7 @@ Allow up to 60 seconds of clock skew when you check `exp`, and treat `exp` as th
 
 Tokens can't be revoked before they expire. There is no revocation list or introspection endpoint. When you remove a gateway in the console, Claude stops using it at once, and a token issued before the removal stays valid until it expires, within 10 minutes. When you remove a cloud role or authorization server, Claude stops using it within about a minute, and a credential from an earlier exchange stays valid with AWS, Google Cloud, or your server until it expires.
 
-Claude reuses one token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401, and then requests a new one (current behavior, may change). A gateway therefore sees the same `jti` on many requests, so don't treat a repeated `jti` as a replay. Google Cloud and an authorization server each see a token once per exchange.
+Claude reuses a token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401 to it (current behavior, may change). A busy session can use many tokens at the same time. A gateway therefore sees new `jti` values often, and the same `jti` on many requests, so don't treat a repeated `jti` as a replay. Google Cloud and an authorization server each see a token once per exchange.
 
 ## Subject
 
@@ -7945,11 +7955,27 @@ Claude's request got HTTP 403 with the reason "request blocked: this credential 
 
 **What it means**
 
-The Google Cloud identity was connected with **Block requests that mint new credentials** selected, and Claude tried to call a Google endpoint that creates keys, tokens, or other credentials. The block worked as intended.
+The Google Cloud identity was connected with **Block requests that mint new credentials** selected, and Claude sent a request that [the block refuses](/docs/claude-tag/admins/federated-access/limits#what-the-credential-minting-block-refuses), such as one that creates keys, tokens, or other credentials.
 
 **How to resolve**
 
-Usually nothing: the block worked. If Claude needs that call, review the identity's IAM permissions first, because the block is a safeguard on top of IAM and not a replacement for it. The setting is chosen when the identity is connected, so in the **Cloud roles** table, click **Remove** in the identity's row, and connect the identity again with the **Block requests that mint new credentials** checkbox cleared.
+If Claude doesn't need the request, you don't have to change anything. If Claude needs it, and it doesn't create or read credentials or change who has access, ask Claude to send it [in a form that the block allows](/docs/claude-tag/admins/federated-access/limits#what-the-credential-minting-block-refuses), such as separate calls instead of a batch, or REST instead of gRPC.
+
+If Claude needs any other call that the block refuses, review the identity's IAM permissions first, because the block is a safeguard on top of IAM and not a replacement for it. The setting is chosen when the identity is connected, so in the **Cloud roles** table, click **Remove** in the identity's row, and connect the identity again with the **Block requests that mint new credentials** checkbox cleared.
+
+### Claude says a POST with a form body was refused
+
+**What you see**
+
+Claude's request got HTTP 403 with a reason that begins "request blocked: this credential has restrict_credential_minting set, so a POST with a form body is refused".
+
+**What it means**
+
+The Google Cloud identity was connected with **Block requests that mint new credentials** selected, and Claude sent a `POST` labeled as a form. `curl -d` does that unless the command sets another `Content-Type`.
+
+**How to resolve**
+
+Ask Claude to send the body as JSON with the header `Content-Type: application/json`, or with the body's real content type.
 
 ### request blocked: this Google credential only works for requests to Google API hosts
 
@@ -8005,11 +8031,11 @@ Claude's request got HTTP 503 with this reason, or with "injection capacity exce
 
 **What it means**
 
-Something was briefly unavailable. Anthropic's identity service, your cloud provider's token exchange, or your authorization server answered with a server error (5xx) or 429, or timed out, or a failure moments earlier is still being backed off.
+Something was briefly unavailable. Anthropic's identity service, your cloud provider's token exchange, or your authorization server answered with a server error (5xx) or 429, or timed out, or a failure moments earlier is still being backed off. Your organization can also have reached its [limit on new identity tokens](/docs/claude-tag/admins/federated-access/limits#identity-token).
 
 **How to resolve**
 
-Ask Claude to retry. If one connection keeps failing this way, check that your authorization server or cloud provider is reachable and healthy, then contact your Anthropic account team with the details under [Contact Anthropic](#contact-anthropic).
+Ask Claude to retry after a minute. If one connection keeps failing this way, check that your authorization server or cloud provider is reachable and healthy, then contact your Anthropic account team with the details under [Contact Anthropic](#contact-anthropic).
 
 ### injection failed
 
@@ -8075,7 +8101,32 @@ If the 403 comes from a Google Cloud API, such as Cloud Storage, the OAuth scope
 * **A missing permission.** Grant the IAM permission to the AWS role, the Google Cloud service account, or the federated identity when no service account is named. For AWS, a 403 also makes Claude assume the role again on the next request, so a fix takes effect on the next try.
 * **A Google API that needs an OAuth scope of its own.** A federated connection can't reach that API. To connect Google Drive, Calendar, or Gmail another way, see [Choose OAuth or a service account](/docs/claude-tag/admins/connections/google#choose-oauth-or-a-service-account). If a channel gets both that connection and the federated connection, keep the two from covering the same host; see [Which credential wins](/docs/claude-tag/admins/attach-to-scope#which-credential-wins).
 
+If the role or identity already has the permission, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
+
 ## Rejections in your own logs
+
+### Requests from Claude arrive with no token
+
+**What you see**
+
+Your gateway or API gets requests from Claude with no token, or AWS or Google Cloud refuses them because they carry no valid credentials. Other kinds of request to the same host can still work, for example `POST` when `GET` fails.
+
+**What it means**
+
+An [allowed domain](/docs/claude-tag/admins/add-connections#add-a-domain) also covers the host, including through a wildcard or a `*` entry. A domain entry attaches no credential, and Agent Proxy uses it instead of the federated connection for the requests it allows when either of these is true:
+
+* **Narrower scope**: the domain entry applies at a narrower [scope](/docs/claude-tag/concepts/glossary#scope) than the connection, such as the channel when the connection applies to the workspace
+* **Same scope, added first**: both apply at the same scope, and the domain entry was added before the connection
+
+A bundle that reaches the channel through a [channel rule](/docs/claude-tag/admins/attach-to-scope#attach-a-bundle-to-channels-by-name) counts as applied at the channel.
+
+A request also goes out with no token when the connection doesn't cover it and the channel's [environment](/docs/claude-tag/concepts/glossary#environment) allows the host.
+
+**How to resolve**
+
+Remove the domain entry, or change it so that it no longer covers the connection's hosts. The connection allows the requests it covers without a domain entry. If no domain entry covers the host, check the connection's **Allowed hosts**, **Methods**, and **Path prefixes**.
+
+To keep an entry that covers other hosts too, such as `*`, apply the connection's bundle at the entry's scope or a narrower one. Then remove the entry and add it again with the same settings, so that the connection is the older of the two.
 
 ### Your gateway rejects every token
 
@@ -8105,7 +8156,7 @@ Requests within a few minutes of each other carry a token with the same `jti`. A
 
 **What it means**
 
-This is normal. Claude reuses one token for a session's requests to the same gateway for about five minutes, or until your gateway answers 401, and then requests a new one. A plain 403 from your gateway doesn't refresh the token. Exchanges are different: Google Cloud and an authorization server each see a token once per exchange.
+This is normal. Claude reuses a token for a session's requests to the same gateway for about five minutes, or until your gateway answers 401 to it. A plain 403 from your gateway doesn't refresh the token. A busy session can use many tokens at the same time, so you also see new token IDs within those minutes. Exchanges are different: Google Cloud and an authorization server each see a token once per exchange.
 
 **How to resolve**
 
@@ -8386,6 +8437,418 @@ Removing a channel's scope also turns Claude off in that channel, because the ch
 * [Restrict where Claude Tag operates](/docs/claude-tag/admins/restrict-access): every control that narrows where Claude responds and who can use it
 * [Security and data handling](/docs/claude-tag/concepts/security-and-data): sandbox isolation, credential handling, and network egress
 * [Data lifecycle and deletion](/docs/claude-tag/concepts/data-lifecycle): what Anthropic stores and how to delete it
+
+
+# Manage bundles with the API
+Source: https://claude.com/docs/claude-tag/admins/manage-bundles-api
+
+Create a Claude Tag bundle from your own systems, add credentials, allow or block domains, and attach the bundle to a Slack channel.
+
+With the Claude Tag API, your own systems can create a [bundle](/docs/claude-tag/concepts/glossary#bundle), add what Claude needs to it, and attach it to a Slack channel. For example, an approval workflow can give a team's channel its tools, and a secrets manager can rotate a credential.
+
+The API is in beta and available to organizations on a Claude Enterprise plan. For channel and workspace settings, see [Manage channels with the API](/docs/claude-tag/admins/manage-channels-api). For a bundle's repositories and plugins, see the [Claude Tag API guide](https://platform.claude.com/docs/en/manage-claude/claude-tag-api).
+
+## Get an API key
+
+Only your organization's primary owner can create the key, in [**Organization settings > API**](https://claude.ai/admin-settings/api-access). Give it the `read:claude_tag` and `write:claude_tag` scopes, and save it in the `ANTHROPIC_API_KEY` environment variable, which the examples on this page read.
+
+> [!WARNING]
+>
+> A key with the `write:claude_tag` scope can change credentials and network access that people added in claude.ai. Limit who holds one.
+
+## Create a bundle
+
+Send a name. You can also send a `description` and `instructions` for Claude:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/bundles" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d '{
+    "display_name": "Support tools",
+    "description": "Billing and status lookups for the support team"
+  }'
+```
+
+The response holds the bundle's `id`. Save it as `BUNDLE_ID` for the other examples:
+
+```json theme={null}
+{
+  "type": "bundle",
+  "id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "display_name": "Support tools",
+  "description": "Billing and status lookups for the support team",
+  "instructions": null,
+  "created_at": "2026-12-20T17:04:11Z",
+  "updated_at": "2026-12-20T17:04:11Z"
+}
+```
+
+The new bundle is empty and applies nowhere. Two bundles can have the same name, so if the request times out or returns a `5xx` error, wait a minute and [list your bundles](#endpoints) before you send it again.
+
+### Rename a bundle
+
+Send the new name to the bundle's URL. You can change `description` and `instructions` the same way, and fields that you leave out keep their values:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d '{"display_name": "Support and billing tools"}'
+```
+
+## Add a credential
+
+A credential lets Claude call a service without seeing the secret. [Agent Proxy](/docs/claude-tag/concepts/agent-identity#agent-proxy) adds it to Claude's requests to the hosts that you list. This example sends an API key from the `BILLING_API_KEY` environment variable:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/credentials" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d @- <<EOF
+{
+  "display_name": "Billing API",
+  "allowed_hosts": ["billing.example.com"],
+  "auth": {
+    "type": "bearer",
+    "headers": [
+      {"name": "Authorization", "value": "Bearer $BILLING_API_KEY"}
+    ]
+  }
+}
+EOF
+```
+
+The response holds the credential's `id`, which you need to change it later, and never the secret. To limit the credential to some paths, also send `path_prefixes`, such as `["/v1/invoices/"]`.
+
+> [!WARNING]
+>
+> Anyone who can work with Claude where the bundle applies can have Claude use the credential. Give the secret only the access that Claude needs.
+
+### Credential types
+
+Set `auth.type` to one of these types, and put its fields beside it in `auth`:
+
+| Type | Use it for | Fields |
+| :- | :- | :- |
+| `bearer` | An API key or token in an HTTP header | `headers`, a list of objects with a `name` and a `value` |
+| `basic` | A username and password | `username`, `password` |
+| `gcp_service_account_key` | A Google Cloud service account | `key` (the JSON key file's text), `scope`, and optionally `subject` |
+| `oauth2_jwt_bearer` | A private key for the OAuth 2.0 JWT bearer flow | `private_key`, `token_endpoint`, `issuer`, `audience`, and optionally `subject`, `scope`, and `jwt_lifetime_seconds` |
+
+Send `key` and `private_key` as JSON strings. In a request like the one above, `"key": $(jq -Rs . key.json)` converts the file.
+
+For a service that uses another method, such as an OAuth sign-in, [add a connector to the bundle in claude.ai](/docs/claude-tag/admins/add-connections#create-a-bundle).
+
+### Rotate a secret
+
+Before you rotate a secret, read the credential and check its hosts and settings, because someone might have changed them. Then send the new secret with the credential's `id` as `CREDENTIAL_ID`. For a `bearer` credential, send every header that it needs, because the new list replaces the old one:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/credentials/$CREDENTIAL_ID" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d @- <<EOF
+{
+  "auth": {
+    "type": "bearer",
+    "headers": [
+      {"name": "Authorization", "value": "Bearer $NEW_BILLING_API_KEY"}
+    ]
+  }
+}
+EOF
+```
+
+Claude starts using the new secret within about a minute. Wait a few minutes before you revoke the old one at the service.
+
+## Allow or block a domain
+
+A domain entry lets Claude reach a service that needs no credential, or blocks requests to a host. This example allows a status page:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/domains" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d '{
+    "match": {"hosts": ["status.example.com"]},
+    "action": {"type": "allow"}
+  }'
+```
+
+To block the host instead, set `action.type` to `block`. These fields in `match` narrow or widen an entry:
+
+| Field | What it lists | Default for allow | Default for block |
+| :- | :- | :- | :- |
+| `hosts` | Hosts, such as `example.com`, or `*.example.com` for its subdomains | Required | Required |
+| `methods` | HTTP methods | `GET`, `HEAD`, `OPTIONS` | Every method |
+| `ports` | Port numbers | `443` | Every port |
+| `path_patterns` | Regular expressions for the path, such as `^/docs/` | Every path | Every path |
+
+> [!WARNING]
+>
+> * **An allow entry can take access away.** If the channel's environment already allows the host, the entry limits Claude to the entry's methods and paths. By default, that stops `POST` requests.
+> * **A block entry doesn't cover every request.** Claude's fetch tool and plain HTTP requests follow the [environment's network access](/docs/claude-tag/admins/add-connections#broad-web-access-through-the-environment) instead.
+
+## Attach the bundle to a channel
+
+Find the channel's `id` with the workspace and channel IDs that Slack shows:
+
+```bash theme={null}
+curl \
+  "https://api.anthropic.com/v1/organizations/claude_tag/slack_channels?slack_workspace_id=T01ABCD2EFG&slack_channel_id=C05HJKL6MNP" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21"
+```
+
+If `data` is empty in the response, [set up the channel](/docs/claude-tag/admins/manage-channels-api#set-up-a-channel) first. Then attach the bundle with the `id` from `data`:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/targets" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d '{
+    "type": "slack_channel",
+    "slack_channel_id": "slch_011CZkZmRt4vNq8sHbYw2KdX"
+  }'
+```
+
+To check the result, ask `@Claude what can you access from this channel?` in a new thread there.
+
+## Endpoints
+
+Each path starts with `https://api.anthropic.com/v1/organizations/claude_tag`. Lists return 20 items by default. To get the next page, send the response's `next_page` value as the `page` parameter.
+
+| Request | What it does |
+| :- | :- |
+| `GET /bundles` | Lists your bundles |
+| `POST /bundles` | Creates a bundle |
+| `GET /bundles/{bundle_id}` | Reads a bundle's name, description, and instructions |
+| `POST /bundles/{bundle_id}` | Changes a bundle's name, description, or instructions |
+| `GET /bundles/{bundle_id}/credentials` | Lists a bundle's credentials |
+| `POST /bundles/{bundle_id}/credentials` | Adds a credential |
+| `GET /bundles/{bundle_id}/credentials/{id}` | Reads a credential, without its secret |
+| `POST /bundles/{bundle_id}/credentials/{id}` | Updates a credential |
+| `DELETE /bundles/{bundle_id}/credentials/{id}` | Deletes a credential and its secret, which you can't undo |
+| `GET /bundles/{bundle_id}/domains` | Lists a bundle's domain entries |
+| `POST /bundles/{bundle_id}/domains` | Adds a domain entry |
+| `GET /bundles/{bundle_id}/domains/{id}` | Reads a domain entry |
+| `POST /bundles/{bundle_id}/domains/{id}` | Updates a domain entry |
+| `DELETE /bundles/{bundle_id}/domains/{id}` | Deletes a domain entry |
+| `GET /bundles/{bundle_id}/targets` | Lists the channels and workspaces that a bundle is attached to |
+| `POST /bundles/{bundle_id}/targets` | Attaches a bundle to a channel or workspace |
+| `DELETE /bundles/{bundle_id}/targets/{id}` | Detaches a bundle. The `id` is the one that attaching it returned. |
+
+You delete a bundle in claude.ai.
+
+## Errors
+
+Some errors have a code in `error.details.error_code`, and this table lists the common ones:
+
+| Error | What to do |
+| :- | :- |
+| `404` with no code | Check the IDs and the `anthropic-beta` header. Without that header, every endpoint returns `404`. |
+| `api_key_scope_missing` | Use a key with the scope that the request needs: `read:claude_tag` for `GET`, and `write:claude_tag` for `POST` and `DELETE`. |
+| `credential_auth_required` | Send the secret too. An update needs it when it adds a host or changes a setting in `auth`. |
+| `credential_host_restricted` | One of your bundles blocks the host. Leave the host out, or check why it's blocked before you change that entry. Some entries can be changed only in claude.ai. |
+| `credential_read_only`, `domain_read_only` | Make the change in claude.ai. |
+| `bundle_on_call`, `bundle_attachment_not_supported` | Change this bundle in claude.ai. |
+| `bundle_limit_exceeded` | Your organization has 400 or more bundles. Delete one in claude.ai. |
+
+Some organizations can't make all of these changes, such as ones that use customer-managed encryption keys or store their data outside the US. Ask your Anthropic account team what yours can change.
+
+## Related resources
+
+* [Claude Tag API guide](https://platform.claude.com/docs/en/manage-claude/claude-tag-api): repositories, plugins, rate limits, and Terraform
+* [Manage channels with the API](/docs/claude-tag/admins/manage-channels-api): turn Claude on or off in a channel, and change its settings
+* [Give Claude access](/docs/claude-tag/admins/add-connections): the same setup in claude.ai
+* [Attach bundles to workspaces and channels](/docs/claude-tag/admins/attach-to-scope): how bundles combine
+
+
+# Manage channels with the API
+Source: https://claude.com/docs/claude-tag/admins/manage-channels-api
+
+Turn Claude Tag on or off in a Slack channel, set its instructions and model, and check which settings apply, from your own systems.
+
+With the Claude Tag API, your own systems can set up Slack channels for Claude and change their settings. For example, an approval workflow can turn Claude on in each channel that it approves.
+
+The API is in beta and available to organizations on a Claude Enterprise plan. To give a channel tools and credentials, see [Manage bundles with the API](/docs/claude-tag/admins/manage-bundles-api).
+
+## Get an API key
+
+Only your organization's primary owner can create the key, in [**Organization settings > API**](https://claude.ai/admin-settings/api-access). Give it the `read:claude_tag` and `write:claude_tag` scopes, and save it in the `ANTHROPIC_API_KEY` environment variable, which the examples on this page read.
+
+> [!WARNING]
+>
+> A key with the `write:claude_tag` scope can also change credentials and network access, and delete a channel's data. Limit who holds one.
+
+## Set up a channel
+
+Send the workspace and channel IDs that Slack uses, with any [settings](#channel-settings) that you want. Both IDs are in the channel's address when you open Slack in a browser, such as `https://app.slack.com/client/T01ABCD2EFG/C05HJKL6MNP`. If the first ID there starts with `E`, open Slack with the workspace's own URL to see the one that starts with `T`.
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/slack_channels" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d '{
+    "slack": {
+      "workspace_id": "T01ABCD2EFG",
+      "channel_id": "C05HJKL6MNP"
+    },
+    "settings": {
+      "enabled": true,
+      "instructions": "Answer in the language of the question."
+    }
+  }'
+```
+
+The response holds the channel's `id`, which starts with `slch_`. Save it as `CHANNEL_ID` for the other examples. If the channel is already set up, the request applies your settings and returns the same channel, so it's safe to repeat.
+
+This request doesn't add Claude to the channel in Slack. Someone in the channel still does that. For a private channel, add Claude in Slack first.
+
+### Turn Claude on only in approved channels
+
+To turn Claude off in every other channel, start in claude.ai:
+
+1. An Owner opens the [**Slack** page](https://claude.ai/admin-settings/claude-tag/channels/slack) in Claude Tag settings and turns off the switch at the top of the **General** tab. The switch at the top of Claude Tag settings is different, and turns Claude off in approved channels too.
+2. They [reset each workspace and channel that has its own setting](/docs/claude-tag/admins/restrict-access#limit-claude-tag-to-specific-channels), because those stay on.
+3. Your approval system sets up each approved channel with `enabled` set to `true`.
+
+One-to-one DMs, channels with guests, and shared channels need more than these steps. See [Limit Claude Tag to specific channels](/docs/claude-tag/admins/restrict-access#limit-claude-tag-to-specific-channels) for each.
+
+## Change a channel's settings
+
+Send only the settings that you want to change. This example turns Claude off in the channel:
+
+```bash theme={null}
+curl -X POST \
+  "https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$CHANNEL_ID" \
+  -H "content-type: application/json" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
+  -d '{"settings": {"enabled": false}}'
+```
+
+In a channel shared across Enterprise Grid workspaces, [use other controls](/docs/claude-tag/admins/restrict-access#limit-claude-in-a-channel-shared-across-workspaces) to keep Claude out.
+
+### Channel settings
+
+You can send these in `settings`:
+
+| Setting | What it controls |
+| :- | :- |
+| `enabled` | Whether Claude is on: `true` or `false` |
+| `instructions` | Guidance that Claude reads in every session, up to 8,192 characters |
+| `model` | The [model](https://platform.claude.com/docs/en/models/overview) that new sessions start on |
+| `environment_id` | The [environment](/docs/claude-tag/admins/customize#configure-the-environment-for-a-scope) that sessions run in |
+| `guest_policy` | What Claude does [while a Slack guest is in the channel](/docs/claude-tag/admins/restrict-access#restrict-guest-channels), and in channels shared with another company: `{"type": "restrict"}`, `{"type": "channel_only"}`, or `{"type": "allow"}` |
+| `reply_mode` | [When Claude replies](/docs/claude-tag/users/when-claude-responds): `{"type": "automatic"}`, `{"type": "mention_only"}`, `{"type": "always_awake"}`, or `{"type": "thread"}` |
+
+To go back to the value from the workspace or the **Slack** page, send `null`. You can't clear `reply_mode`, so send `{"type": "automatic"}` instead. Some values aren't available in every channel or organization.
+
+## Check which settings apply
+
+A channel also gets settings from its workspace and from the **Slack** page. To see the result, add `include_inherited=true`:
+
+```bash theme={null}
+curl \
+  "https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$CHANNEL_ID?include_inherited=true" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21"
+```
+
+In the response, `settings` holds the values that apply, and `sources` shows where each one comes from.
+
+## Find a channel's ID
+
+If you didn't save a channel's `id`, look it up with the IDs that Slack uses:
+
+```bash theme={null}
+curl \
+  "https://api.anthropic.com/v1/organizations/claude_tag/slack_channels?slack_workspace_id=T01ABCD2EFG&slack_channel_id=C05HJKL6MNP" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21"
+```
+
+The channel is in `data`, which is empty if the channel isn't set up. To list every channel that's set up in the workspace, leave out `slack_channel_id`.
+
+## Remove a channel
+
+To keep Claude out of a channel, set `enabled` to `false` instead of removing it. A removed channel goes back to the workspace's settings, which can turn Claude on again.
+
+> [!WARNING]
+>
+> Removing a channel can't be undone. It deletes the channel's settings, bundle attachments, sessions, transcripts, memory, routines, and artifacts in Claude Tag. It doesn't change the channel in Slack.
+
+Turn Claude off in the channel first, and then remove it:
+
+```bash theme={null}
+curl -X DELETE \
+  "https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$CHANNEL_ID" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: experimental-claude-tag-2026-10-21"
+```
+
+## Endpoints
+
+Each path starts with `https://api.anthropic.com/v1/organizations/claude_tag`. Lists return 20 items by default. To get the next page, send the response's `next_page` value as the `page` parameter, until `next_page` is `null`.
+
+| Request | What it does |
+| :- | :- |
+| `GET /slack_channels` | Lists a workspace's channels, or finds one |
+| `POST /slack_channels` | Sets up a channel |
+| `GET /slack_channels/{id}` | Reads a channel's settings |
+| `POST /slack_channels/{id}` | Changes a channel's settings |
+| `DELETE /slack_channels/{id}` | Removes a channel, which you can't undo |
+| `GET /slack_workspaces` | Lists your workspaces |
+| `GET /slack_workspaces/{id}` | Reads a workspace's settings |
+| `POST /slack_workspaces/{id}` | Changes a workspace's settings, which its channels inherit |
+
+A workspace takes the same settings as a channel, except `reply_mode`.
+
+## Errors
+
+Some errors have a code in `error.details.error_code`, and this table lists the common ones:
+
+| Error | What to do |
+| :- | :- |
+| `404` with no code | Check the IDs and the `anthropic-beta` header. When you set up a channel, also check that Claude's Slack app is installed and can see the channel. |
+| `api_key_scope_missing` | Use a key with the scope that the request needs: `read:claude_tag` for `GET`, and `write:claude_tag` for `POST` and `DELETE`. |
+| A code that starts with `slack_channel_set_up_` | The channel was set up, but your settings weren't saved. Correct them and send the request again. |
+| `slack_channel_enabled` | Set `enabled` to `false` before you remove the channel. |
+| `compliance_configuration_restricted` | Your organization can't make this change, for example because it uses zero data retention. |
+
+## Related resources
+
+* [Claude Tag API guide](https://platform.claude.com/docs/en/manage-claude/claude-tag-api): every setting in detail, rate limits, and Terraform
+* [Manage bundles with the API](/docs/claude-tag/admins/manage-bundles-api): give a channel tools, credentials, and network access
+* [Customize Claude Tag](/docs/claude-tag/admins/customize): the same settings in claude.ai
 
 
 # Migrate from the earlier Claude in Slack
@@ -10787,8 +11250,8 @@ If you allow only some methods or paths on a domain, the environment's network a
 | When the destination | Result |
 | :- | :- |
 | Is a [blocked domain](/docs/claude-tag/admins/add-connections#block-a-domain) that applies to the channel, and no domain entry or connector at a [narrower scope](/docs/claude-tag/admins/attach-to-scope#allowed-and-blocked-domains) allows it | The proxy blocks the request. |
-| Matches a credential's rule, its [allowed websites](/docs/claude-tag/admins/add-connections#set-allowed-websites) | The proxy attaches that credential and forwards the request. The credential isn't placed in the sandbox. |
-| Is an [allowed domain](/docs/claude-tag/admins/add-connections#allow-a-host-without-a-credential) that applies to the channel, requested with an HTTP method and path its domain entry allows, but matches no credential | The proxy forwards the request without a credential. |
+| Matches a credential's rule, its [allowed websites](/docs/claude-tag/admins/add-connections#set-allowed-websites), and no allowed domain takes priority, [as one can over a federated connection](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token) | The proxy attaches that credential and forwards the request. The credential isn't placed in the sandbox. |
+| Is an [allowed domain](/docs/claude-tag/admins/add-connections#allow-a-host-without-a-credential) that applies to the channel, requested with an HTTP method and path its domain entry allows, and either matches no credential or [takes priority over one](/docs/claude-tag/admins/federated-access/troubleshooting#requests-from-claude-arrive-with-no-token) | The proxy forwards the request without a credential. |
 | Is allowed by the network access setting of the [environment](/docs/claude-tag/concepts/glossary#environment) the [scope](/docs/claude-tag/concepts/glossary#scope)'s sessions run on, and no domain entry limits that host | The proxy forwards the request without a credential. |
 | Matches none of these | The proxy blocks the request. |
 
@@ -11255,7 +11718,7 @@ Claude Code has a separate feature, [cloud scheduled tasks](https://code.claude.
 
 ## Rule
 
-The match conditions Agent Proxy checks against each outbound request. Each credential has a rule that decides when to inject it, and a request that matches the rule gets the credential attached at the boundary. A request that nothing allows (no rule, no domain entry, no [environment](#environment) network access setting) is blocked. See [Agent Proxy](/docs/claude-tag/concepts/agent-identity#agent-proxy).
+The match conditions Agent Proxy checks against each outbound request. Each credential has a rule that decides which requests it can be attached to. A request that nothing allows (no rule, no domain entry, no [environment](#environment) network access setting) is blocked. See [Agent Proxy](/docs/claude-tag/concepts/agent-identity#agent-proxy).
 
 ## Scope
 

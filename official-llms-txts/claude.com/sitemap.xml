@@ -8752,6 +8752,9 @@
     <loc>https://claude.com/marketplace/plugins/ai-adoption</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ai-crm-by-makebox</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/ai-firstify</loc>
   </url>
   <url>
@@ -8774,6 +8777,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/ai-search-visibility-by-markifact</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/ai-social-hub-by-makebox</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/ai-video-enhancer-studio</loc>
@@ -8872,6 +8878,9 @@
     <loc>https://claude.com/marketplace/plugins/amazon-ads-by-markifact</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/amazon-ads-optimizer-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/amazon-location-service</loc>
   </url>
   <url>
@@ -8896,6 +8905,9 @@
     <loc>https://claude.com/marketplace/plugins/amplitude-connector</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ampolletta</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/analytics-search-console-skills-automations-app</loc>
   </url>
   <url>
@@ -8909,6 +8921,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/angellist</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/anju-singapore-property-search</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/anrok</loc>
@@ -9403,9 +9418,6 @@
     <loc>https://claude.com/marketplace/plugins/branchline</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/brand-mark-studio</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/brand-voice</loc>
   </url>
   <url>
@@ -9428,6 +9440,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/brevo</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/brevo-skills-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/brex</loc>
@@ -9637,9 +9652,6 @@
     <loc>https://claude.com/marketplace/plugins/chembl-connector</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/chord-arranger</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/chrome-devtools-mcp</loc>
   </url>
   <url>
@@ -9770,9 +9782,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/clio</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/plugins/clip-editing-studio</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/close</loc>
@@ -10001,6 +10010,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/cortex-appsec-palo-alto-networks</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/cosens</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/cotality-mcp-server</loc>
@@ -10867,6 +10879,9 @@
     <loc>https://claude.com/marketplace/plugins/ga4-skills</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/gabbiere</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/gainsight-cs</loc>
   </url>
   <url>
@@ -10990,6 +11005,9 @@
     <loc>https://claude.com/marketplace/plugins/google-analytics-by-markifact</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/google-analytics-skills-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/google-analytics-skills-by-paidsync-ai</loc>
   </url>
   <url>
@@ -11017,6 +11035,9 @@
     <loc>https://claude.com/marketplace/plugins/google-merchant-center-by-markifact</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/google-search-console-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/google-search-console-by-markifact</loc>
   </url>
   <url>
@@ -11024,6 +11045,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/google-sheets</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/google-sheets-skills-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/google-slides</loc>
@@ -11257,6 +11281,9 @@
     <loc>https://claude.com/marketplace/plugins/human-resources</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/humantic-ai</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/hunter</loc>
   </url>
   <url>
@@ -11306,9 +11333,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/image-generator</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/plugins/image-generator-megascenes</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/image-upscaler</loc>
@@ -11399,9 +11423,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/interior-design-ai</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/plugins/interior-layout-studio</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/intralinks-dealcentre-ai</loc>
@@ -11600,6 +11621,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/klaviyo</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/klaviyo-skills-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/klue</loc>
@@ -11960,6 +11984,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/maia</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/mailchimp-skills-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/mailerlite</loc>
@@ -12901,6 +12928,9 @@
     <loc>https://claude.com/marketplace/plugins/pinterest-ads-by-markifact</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/pinterest-ads-optimizer-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/pipe17</loc>
   </url>
   <url>
@@ -12953,6 +12983,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/pliant</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/plintify</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/plotly-cloud</loc>
@@ -13097,6 +13130,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/propertyme</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/proposal-esign-proposals-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/propper</loc>
@@ -13244,6 +13280,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/quo</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/quora-ads-optimizer-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/quran-ai</loc>
@@ -13505,9 +13544,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/rome2rio</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/plugins/room-plan-studio</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/rootly</loc>
@@ -13882,6 +13918,9 @@
     <loc>https://claude.com/marketplace/plugins/snagajob</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/snapchat-ads-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/snapchat-ads-by-markifact</loc>
   </url>
   <url>
@@ -13925,9 +13964,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/song-generator</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/plugins/song-generator-megascenes</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/sonos-mcp</loc>
@@ -14294,6 +14330,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/thoughtspot-spottercode</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/threads-insights-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/threejs-3d-viewer</loc>
@@ -14683,9 +14722,6 @@
     <loc>https://claude.com/marketplace/plugins/video-editor-ai</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/video-generator</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/video-generator-megascenes-app</loc>
   </url>
   <url>
@@ -14933,6 +14969,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/wyndham-hotels</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/x-ads-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/x-ads-by-markifact</loc>
