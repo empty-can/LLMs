@@ -503,6 +503,7 @@ Claude Science in Claude adds tools for scientific research to Claude. Learn wha
 * **Team and Enterprise:** If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), select **Set up**, and follow the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
 * **HIPAA compliance enabled:** See [HIPAA organizations](#hipaa-organizations).
 * **Zero data retention for Claude Code:** See [Organizations with zero data retention](#organizations-with-zero-data-retention).
+* **Keeping Chat and Cowork unified off:** See [Organizations without Chat and Cowork unified](#organizations-without-chat-and-cowork-unified).
 
 ## What you can do with Claude Science in Claude
 
@@ -517,7 +518,7 @@ Claude can review the literature and draft your manuscript, too. To [work with y
 
 You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](/docs/claude-science-in-claude/connectors-and-skills#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
 
-In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones. To use a machine connected with remote control, start a chat outside the project.
+In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones.
 
 ## Who can use Claude Science in Claude
 
@@ -540,6 +541,8 @@ Where it's available, an Owner can still choose to turn on Claude Science, at yo
 3. An Owner checks that [**Skills**](https://claude.ai/admin-settings/skills?tab=policy) and [**Artifacts**](https://claude.ai/admin-settings/artifacts) are on in **Organization settings**, since applying the configuration can turn them off. Before turning them on, review [what your BAA covers](https://support.claude.com/en/articles/17318731#h_4ac1002022).
 4. An Owner selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), accepts the notice, and chooses who gets access.
 
+An Owner can also [let members run code on their own computers and over SSH](/docs/claude-science-in-claude/your-own-compute#hipaa-organizations).
+
 ## Organizations with zero data retention
 
 If your organization has zero data retention (ZDR) for Claude Code, you can't use Claude Science in chat. You can use it in Cowork on your own computer, unless your organization also has HIPAA compliance or customer-managed encryption keys enabled. Cowork sessions are [not covered by ZDR](https://code.claude.com/docs/en/zero-data-retention#what-zdr-does-not-cover).
@@ -548,9 +551,23 @@ If your organization has zero data retention (ZDR) for Claude Code, you can't us
 2. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
 3. Members start a Cowork task in the Claude desktop app, version 19.28495.1 or later.
 
-On Enterprise plans, you can also use a server or cluster from Cowork. Go to **Settings > Capabilities** in the desktop app and select **Add compute**. Pick or add a machine to [connect over SSH](/docs/claude-science-in-claude/your-own-compute#connect-over-ssh), select **Start new task**, then send the message.
+To use PubMed, UniProt, and other research sites in Cowork, an Owner turns on **Allow network egress** in **Organization settings > Capabilities**, then adds them from **Science sites** in **Organization settings > Claude Science**. This adds the sites to your organization's allowed domains. Claude can then send them data, and some can pass it on.
 
-The Reviewer isn't available in Cowork. [Interactive viewers](/docs/claude-science-in-claude/interactive-viewers) work there on Enterprise plans, but not yet on Team plans.
+You can also use a server or cluster from Cowork. Go to **Settings > Capabilities** in the desktop app and select **Add compute**. Pick or add a machine to [connect over SSH](/docs/claude-science-in-claude/your-own-compute#connect-over-ssh), select **Start new task**, then send the message.
+
+The Reviewer isn't available in Cowork. [Interactive viewers](/docs/claude-science-in-claude/interactive-viewers) work there.
+
+## Organizations without Chat and Cowork unified
+
+If your Team or Enterprise organization keeps **Chat and Cowork unified** off, you can still use Claude Science in Cowork tasks on your own computer. It doesn't run in Cowork tasks in the cloud. This option isn't available if your organization has HIPAA compliance or customer-managed encryption keys enabled.
+
+1. An Owner checks that [Cowork is on](/docs/cowork/team-enterprise-legacy#turn-cowork-on-or-off). If these settings appear, they also need to be on: **Local tasks** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities), and **Allow local MCP servers** in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors). **Allow local MCP servers** also lets members run local servers they add themselves, and a [device policy](/docs/desktop/enterprise-configuration) can override it.
+2. An Owner selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), then **Use Cowork instead** if it appears.
+3. After set-up, an Owner checks that [**Members' computers**](/docs/claude-science-in-claude/your-own-compute#team-and-enterprise-plans) is on. Custom roles also need **Local code execution**.
+4. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
+5. Members start a Cowork task on their computer in the Claude desktop app, version 19.28495.1 or later.
+
+Research sites, SSH, and interactive viewers work as they do for [organizations with zero data retention](#organizations-with-zero-data-retention).
 
 ## Compliance API coverage
 
@@ -597,7 +614,7 @@ Claude Science doesn't work in Incognito chats.
 
 ## Use a package mirror
 
-In the [virtual machine on your own computer](/docs/claude-science-in-claude/your-own-compute#on-your-own-computer), Claude can install Python and conda packages from your organization's mirror. This needs Claude desktop app version 19.9903.1 or later. For a mirror whose name ends in `.lan` or points to a private network address, use version 19.28495 or later. Names ending in `.internal`, `.local`, or `.home.arpa` aren't supported in the virtual machine. With version 19.39161 or later, code you [run directly on Windows](/docs/claude-science-in-claude/your-own-compute#run-code-directly-on-windows) can use a Python mirror that needs no login.
+In the [virtual machine on your own computer](/docs/claude-science-in-claude/your-own-compute#on-your-own-computer), Claude can install Python and conda packages from your organization's mirror. This needs Claude desktop app version 19.9903.1 or later. For a mirror whose name ends in `.lan`, `.internal`, `.local`, or `.home.arpa`, or points to a private network address, use version 19.28495 or later. With version 19.39161 or later, code you [run directly on Windows](/docs/claude-science-in-claude/your-own-compute#run-code-directly-on-windows) can use a Python mirror that needs no login.
 
 1. Save the mirror's addresses:
    * **Pro, Max, and Ultra**: in the Claude desktop app, go to **Settings > Capabilities** and fill in **Package mirror**.
@@ -605,6 +622,8 @@ In the [virtual machine on your own computer](/docs/claude-science-in-claude/you
 2. In **Settings > Capabilities**, turn on **Use the internet while making files** (in some accounts, **Allow network egress**). If allowed sites are set to **None**, add the mirror's host. On Team and Enterprise plans, an Owner does this in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities).
 3. If the mirror needs a login, each person adds their own. In the Claude desktop app, go to **Settings > Capabilities**. Under **Package mirror**, select **Add** next to **Your login**, and save your username and password or token. To use a file instead, add the line `machine MIRROR_HOST login USERNAME password TOKEN` to `.claude-science/conda/.netrc` in your home folder. Create the file if needed, and make it readable only by you.
 4. Restart the Claude desktop app on each computer.
+
+In the virtual machine, installs fail when the saved mirror can't be reached, for example when you're off your organization's VPN.
 
 On a [server, lab machine, or cluster](/docs/claude-science-in-claude/your-own-compute#on-a-server-lab-machine-or-cluster), Claude installs from the HTTPS mirror named in that machine's `PIP_INDEX_URL`, `pip.conf`, or `.condarc`. If the mirror needs a login, add it to `.netrc` in your home folder there.
 
@@ -710,7 +729,7 @@ Use a connector when the service has one, because it doesn't put a key where cod
 If Claude can't run code on your own computer, look for a notice above the message box:
 
 * **Can’t reach**, followed by your computer's name: check that the computer is awake and online, with the Claude desktop app open. A VPN or firewall can also block the connection. Then select **Try again**.
-* **Code can’t run on this computer yet**, in the desktop app: select **See how to fix**. Depending on the cause, reinstall the app, update your operating system, or, on Windows, turn on **Virtual Machine Platform** in **Windows Features** and restart your computer. Code runs in the cloud until you fix it.
+* **Code can’t run on this computer yet**, in the desktop app: select **See how to fix**. Depending on the cause, reinstall the app, update your operating system, or, on Windows, turn on **Virtual Machine Platform** in **Windows Features** and restart your computer. Code runs in the cloud until you fix it, if your organization allows that.
 
 If the desktop app asks whether Claude can use your computer, select **Allow for 30 days** to run code there. If you declined earlier, turn on **Allow Claude access to this computer** in **Settings > Desktop app**.
 
@@ -755,8 +774,8 @@ If you have a custom role on an Enterprise plan and a connector's approval promp
 
 If Claude switches models or pauses during a conversation, these Help Center articles say which kinds of requests can be flagged and what happens next:
 
-* [Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)
-* [Why Claude switched models in your conversation with Sonnet 5.5](https://support.claude.com/en/articles/17161993)
+* [Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)
+* [Why Claude switched models in your conversation with Sonnet models](https://support.claude.com/en/articles/17161993)
 * [Why Claude switched models in your conversation with Fable models](https://support.claude.com/en/articles/15363606)
 
 If your organization is in the [Life Sciences Verification Program](https://support.claude.com/en/articles/16975617) (beta) and your admin has assigned more than one use case for you, check that the use case selected matches your work. See [how to check or switch your use case](https://support.claude.com/en/articles/16975617).
@@ -1081,13 +1100,20 @@ To turn the sandbox back on, repeat these steps without `--dangerously-skip-sand
 
 ## Team and Enterprise plans
 
+> [!NOTE]
+>
+> If your organization has HIPAA compliance enabled, follow [the steps for HIPAA organizations](#hipaa-organizations).
+
 If you're an Owner, choose where members can run code in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). These settings appear after you set up Claude Science, and aren't available to every organization yet:
 
 | Setting | What members can do | Default |
 | - | - | - |
+| **Cloud** | Run code in Anthropic's cloud | On |
 | **Members' computers** | Run code in a [virtual machine on their own computer](#on-your-own-computer) | On for Team. On Enterprise, you choose during set-up. |
 | **Remote Control** | Connect a server or cluster with [remote control](#connect-with-remote-control). With **Members' computers** on, they can also run code directly on their own computer ([where supported](#on-your-own-computer)), with less protection for their files. | Off |
 | **SSH** | Connect a server or cluster [over SSH](#connect-over-ssh), where shell commands run with no sandbox | On |
+
+With **Cloud** off, Claude Science's tools run code only in the other places you allow. Claude can still run commands in the cloud, which **Cloud code execution and file creation** controls in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Keep that setting on, because Claude Science can't run analyses or skills in chats without it. **Cloud** also needs **Chat and Cowork unified** on.
 
 Under **Remote compute**, you can allow **SSH** and leave **Remote Control** off. To keep Claude Science off servers and clusters, turn off both. Blocking SSH needs desktop app version 18.57950.2 or later. Changing **Remote Control** also changes it in Claude Code, and **SSH** also applies to the standalone app.
 
@@ -1106,6 +1132,25 @@ If your Enterprise organization uses [custom roles](https://claude.ai/admin-sett
 By default, members who connect with remote control (Claude Code 2.1.347 or later) can [turn off the sandbox](#turn-off-the-sandbox) or allow Slurm jobs outside it. To block both, an Owner adds `"remoteTools": { "allowWithoutSandbox": false }` in [**Organization settings > Claude Code > Managed settings**](https://claude.ai/admin-settings/claude-code). Settings saved there [replace most Claude Code settings you deploy to devices](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources), so copy those in too. With the block in place, the command to turn off the sandbox stops with a message that begins "Your admin doesn't allow".
 
 To have members' computers install packages from your organization's mirror, see [Use a package mirror](/docs/claude-science-in-claude/tools-and-environments#use-a-package-mirror).
+
+### HIPAA organizations
+
+In a HIPAA organization, an Owner can let members run code in a [virtual machine on their Mac or Windows PC](#on-your-own-computer), and on a server or cluster [over SSH](#connect-over-ssh). Claude Science can't use remote control in these organizations.
+
+> [!WARNING]
+>
+> Claude Science is not HIPAA eligible and isn't covered under your Business Associate Agreement (BAA), including the code Claude runs on members' computers and on machines they connect to over SSH. You must keep protected health information (PHI) out of Claude Science.
+
+After you [set up Claude Science](/docs/claude-science-in-claude/overview#hipaa-organizations):
+
+1. In [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), turn on **Members' computers** and accept the notice. SSH needs this too, even for shell commands.
+2. On the same page, choose whether to allow **SSH**, where shell commands run with no sandbox. It starts off, unless it's already on for the standalone app.
+3. SSH needs access to Claude Code. Before you give it to members who don't have it yet, ask them to copy any work they need out of their Cowork task folders. Afterwards, their computers can [permanently delete Cowork tasks](/docs/cowork/hipaa-setup#when-claude-desktop-deletes-cowork-tasks) that have been inactive for more than 30 days, by default.
+4. For SSH, also turn on **Desktop** in [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code) and **Computer access** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). These two settings also apply outside Claude Science.
+5. If you use [custom roles](https://claude.ai/admin-settings/roles), turn on **Local code execution** for the roles that need it. For SSH, also turn on **Claude Code** and **Computer access**.
+6. Ask members to update the desktop app to version 19.39161 or later and turn on [**Let Claude Science run code on this computer**](#on-your-own-computer).
+
+In HIPAA organizations, Claude can't add files from these machines to the chat, and code in the virtual machine can't read files attached to the chat. To use their own data in the virtual machine, members select **+** in the message box, then **Add folder**.
 
 
 # Admin controls for the Claude Science desktop app
@@ -2075,7 +2120,7 @@ If your organization [manages the network allowlist](/docs/claude-science/admin-
 
 ## Environment variables
 
-`DO_NOT_TRACK`, set to any value other than `0` or `false`, turns usage analytics and error reports off. It is the same switch as `disable_telemetry = true` in the configuration file. `GITHUB_TOKEN` (or `GH_TOKEN`) is optional and is used only against `api.github.com`, to lift the rate limit when you install a skill from a GitHub repository. Claude Science also reads the standard proxy variables (`HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY`, and `ALL_PROXY`); see [Use Claude Science on a corporate network](/docs/claude-science/corporate-networks#connect-through-an-outbound-proxy). The proxy address variables are the one case where the environment overrides the configuration file, and `NO_PROXY` is merged with the `no_proxy` key rather than replacing it. Every other setting belongs in the configuration file.
+`DO_NOT_TRACK`, set to any value other than `0` or `false`, turns usage analytics and error reports off. It is the same switch as `disable_telemetry = true` at the top of the configuration file, above the first line in square brackets. `GITHUB_TOKEN` (or `GH_TOKEN`) is optional and is used only against `api.github.com`, to lift the rate limit when you install a skill from a GitHub repository. Claude Science also reads the standard proxy variables (`HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY`, and `ALL_PROXY`); see [Use Claude Science on a corporate network](/docs/claude-science/corporate-networks#connect-through-an-outbound-proxy). The proxy address variables are the one case where the environment overrides the configuration file, and `NO_PROXY` is merged with the `no_proxy` key rather than replacing it. Every other setting belongs in the configuration file.
 
 An app started from the macOS Dock or Finder, or from the Windows Start menu, does not see variables exported in a terminal.
 
@@ -2163,9 +2208,10 @@ The `[conda]` table configures where analysis environments fetch packages from a
 | - | - | - | - |
 | `channel_mirror` | string (URL) | unset | Base URL of an internal conda mirror. Channel names resolve beneath it, so `<channel_mirror>/conda-forge/noarch/repodata.json` must return the conda-forge index. Setting it removes the public conda hosts from the sandbox allowlist and admits the mirror host, which environment builds contact directly from the workstation, not through an outbound proxy. Must be `https://` on port 443 or 8443 (an `http://` URL is accepted only when `allow_insecure_mirror` is set), by DNS name, with no embedded credentials. A deployed value these rules reject prevents the app from starting. An [organization package mirror](/docs/claude-science/admin-controls#organization-package-mirror) set under **Organization settings** > **Claude Science** takes precedence over this key. |
 | `pip_index_url` | string (URL) | unset | A PEP 503 simple index for Python packages, for example an Artifactory or Nexus PyPI remote ending in `/simple`. Setting it removes the public Python hosts from the sandbox allowlist. Same URL rules as `channel_mirror`, including the startup failure on an invalid value, and the same precedence of an organization package mirror. |
-| `ca_bundle` | string (absolute path) | unset | A complete PEM bundle (public roots plus your corporate roots) that package downloads verify against, replacing the default trust list; in this release the bundle alone may not be sufficient for pip, which verifies against the operating system's trust store. On macOS and Linux this key affects package downloads only, and it never fixes sign-in; behind TLS inspection, set `[network] ca_bundle` as well. When unset, Linux uses your distribution's system certificate bundle. On Windows, package downloads verify against the Windows certificate store and do not read this key; leave it unset there unless you need a custom bundle, because a file set on Windows becomes the complete certificate list that code inside sessions trusts and turns off the app's automatic use of the Windows certificate store. Same path rules as `[network] ca_bundle`. |
+| `ca_bundle` | string (absolute path) | unset | A complete PEM bundle (public roots plus your corporate roots) that package downloads verify against, replacing the default trust list; in this release the bundle alone may not be sufficient for pip, which verifies against the operating system's trust store. On macOS and Linux this key affects package downloads only, and it never fixes sign-in; behind TLS inspection, set `[network] ca_bundle` as well. When unset, Linux uses your distribution's system certificate bundle. On Windows, package downloads do not read this key (see `win32_trust_bundle`); leave it unset there unless you need a custom bundle, because Python, pip, and curl in a session's kernels are then pointed at that file, and the app's own connections stop trusting the Windows certificate store automatically. Same path rules as `[network] ca_bundle`. |
 | `allow_insecure_mirror` | boolean | `false` | Allows `http://` mirror URLs in this file (the Settings page accepts `https://` only). Off by default because a plaintext mirror lets an on-path attacker substitute packages. |
 | `ssl_no_revoke` | boolean | `true` | Windows only. When `true`, conda package downloads skip the certificate-revocation check, which networks that inspect TLS usually cannot answer. Set it to `false` to require the check, so that a revoked or uncheckable certificate is rejected. pip downloads and the app's own connections are unaffected. |
+| `win32_trust_bundle` | boolean | `true` | Windows only. When `true`, package downloads verify against a list that Claude Science builds from its built-in public roots and the root certificates in the Windows certificate store, leaving out the certificate authorities that Claude Science doesn't trust. Environments a member registers from an existing project folder don't use the list. When `false`, package downloads verify certificates as they did before version 0.1.69, without leaving those authorities out. If Claude Science hasn't been able to build the list and has none from an earlier start, package downloads verify certificates as they do with `false`. If the list is too large to use, package downloads pause until a rebuilt list fits or the key is set to `false` and Claude Science restarts. With `false`, `python -m pip` in a Python kernel's conda environment uses the Windows certificate store, without leaving those authorities out. The kernel's connections that use Python's default certificate settings, such as `urllib`'s, do too. Before version 0.1.73, a kernel trusts the same certificates whichever way the key is set. Requires version 0.1.69 or later. |
 
 ### Sandbox network keys
 
@@ -2296,6 +2342,8 @@ The sandbox lets code write to these locations and, on macOS and Linux, nowhere 
 
 Granted folders aren't on this list. On macOS and Linux, code can only read them. On Windows, it can also write in a file or folder there whose own permissions let it, such as one that gives **ALL APPLICATION PACKAGES** write access. On Windows, a file or folder that code could write can keep that access when you move it into a granted folder or restore it with its old permissions. Make an ordinary copy in the granted folder instead of moving it. **Read & write** lets Claude Science save, change, and delete files there for Claude, outside the sandbox, under its own checks.
 
+Claude can't directly read or change files inside `.ssh`, `.aws`, or `.gcloud` folders, even in a folder you've granted, so it may say it can't find them. Code that Claude runs may still read them, depending on your platform and the access you granted.
+
 The sandbox is designed to block reading your home directory, except granted folders and those Claude Science needs to run code, such as the current session's workspace folder and saved tool results, [artifacts](/docs/claude-science/artifacts), and [conda environments](/docs/claude-science/tools-and-environments). Code can also read all projects' artifacts and, on Windows, all sessions' saved tool results, which can include copies of earlier messages from long conversations.
 
 These rules limit what code can read, but they aren't a guarantee. Don't rely on the sandbox alone to protect sensitive files on your computer, including in your home directory, and keep Claude Science up to date, because new versions include sandbox fixes.
@@ -2305,6 +2353,8 @@ Outside your home directory, code can read these locations without a grant:
 * **macOS**: most locations your account can read, such as `/Applications` and `/Users/Shared`, and the parts of other people's home folders that macOS lets your account read. Code isn't allowed to read external drives and network shares mounted under `/Volumes`, other than Claude Science's own folders if its data folder is on one. You can't grant folders there. Code can read a drive or network share that's mounted outside both `/Volumes` and your home directory, if your account can.
 * **Linux**: system directories such as `/usr`, `/opt`, and `/nix`, and a fixed set of configuration files and folders in `/etc`. By default, code can't read other locations, apart from Claude Science's own folders, unless you grant them.
 * **Windows**: locations that Windows makes readable to every sandboxed app, such as `C:\Windows` and `C:\Program Files`. Code can also read the environment variables saved for your Windows account, so don't store secrets such as API keys in them. Code may also be able to read and change files on some FAT and exFAT drives, even in folders you haven't granted, because such drives lack file permissions. **Settings > Permissions** lists the drives found. To protect files on one, move them to an NTFS drive (formatting a drive erases it) or, if you can, disconnect the FAT or exFAT drive before Claude works.
+
+When Claude runs git in the sandbox on a Mac or Linux, a repository's hooks (such as pre-commit, Husky, and Git LFS) are skipped, and git says nothing about it. If you rely on them, review what Claude changed, then run those checks from your own terminal in your own copy of the repository. For Git LFS, see [Git and GitHub](/docs/claude-science/troubleshooting#git-and-github).
 
 ## Delegation
 
@@ -2523,7 +2573,7 @@ On Windows, when neither `[network] ca_bundle` nor `[conda] ca_bundle` (the **CA
 
 ### Corporate root for package downloads
 
-Conda package downloads for the analysis sandbox use their own setting, `[conda] ca_bundle`, the complete list of roots those downloads trust, so it must contain the public roots your packages come from as well as your corporate root. On Linux, when the key is not set, Claude Science uses your distribution's system certificate bundle (maintained by `update-ca-certificates` or `update-ca-trust`), so a Linux image that already trusts your corporate root needs no setting at all. On Windows, leave `[conda] ca_bundle` unset unless Windows PowerShell is blocked or restricted for users (covered under [Corporate root for app connections](#corporate-root-for-app-connections)): package downloads there verify certificates through the Windows certificate store and do not read the key, so a corporate root installed for the whole computer is trusted with no setting. A `[conda] ca_bundle` file that exists on a Windows PC becomes the complete certificate list that code inside sessions trusts, in place of the store, and the app's own connections then stop trusting the Windows certificate store automatically, so set `[network] ca_bundle` as well.
+Conda package downloads for the analysis sandbox use their own setting, `[conda] ca_bundle`, the complete list of roots those downloads trust, so it must contain the public roots your packages come from as well as your corporate root. On Linux, when the key is not set, Claude Science uses your distribution's system certificate bundle (maintained by `update-ca-certificates` or `update-ca-trust`), so a Linux image that already trusts your corporate root needs no setting at all. On Windows, leave `[conda] ca_bundle` unset unless Windows PowerShell is blocked or restricted for users (covered under [Corporate root for app connections](#corporate-root-for-app-connections)): package downloads there do not read the key and build their trust from the Windows certificate store (see `[conda] win32_trust_bundle`), so a corporate root installed for the whole computer is trusted with no setting. With a `[conda] ca_bundle` file on a Windows PC, Python, pip, and curl in a session's kernels are pointed at that file, and the app's own connections then stop trusting the Windows certificate store automatically, so set `[network] ca_bundle` as well.
 
 On macOS and Linux, `[conda] ca_bundle` affects package downloads only, and it never fixes sign-in. The CA bundle path field on the Settings page sets this same `[conda]` key, so filling it in helps package downloads only, and on Windows leave the field empty. Behind TLS inspection you also need `[network] ca_bundle`, which has no Settings field and is set in `config.toml`.
 
@@ -2538,7 +2588,7 @@ The same path rules apply as for `[network] ca_bundle`; the [configuration file 
 
 > [!WARNING]
 >
-> Do not point `[conda] ca_bundle` at the single-root file you use for `[network] ca_bundle`: the package-download setting replaces the whole trust list, so a file containing only your corporate root breaks every package download (on Windows, every download made by code inside a session) on any network your proxy does not inspect, such as a laptop on home Wi-Fi. Build the `[conda]` bundle from your system's public roots plus the corporate root.
+> Do not point `[conda] ca_bundle` at the single-root file you use for `[network] ca_bundle`: the package-download setting replaces the whole trust list, so a file containing only your corporate root breaks every package download (on Windows, downloads that code in a session's kernels makes through `requests` or curl, among others) on any network your proxy does not inspect, such as a laptop on home Wi-Fi. Build the `[conda]` bundle from your system's public roots plus the corporate root.
 
 ### What the certificate settings do not cover
 
@@ -2548,7 +2598,15 @@ The local connectors (the bundled research tools) do not work behind TLS inspect
 
 Voice dictation always connects directly to `api.anthropic.com` over WebSocket and doesn't use the proxy settings, so your network must allow that direct connection. On a network that requires a proxy for every connection, dictation can't connect. Where TLS inspection covers that connection, dictation can connect only if the app itself trusts your corporate root (see [Corporate root for app connections](#corporate-root-for-app-connections)) and the inspection allows WebSocket connections. From version 0.1.75, dictation doesn't start if the connection can't open, in a browser tab or in Claude Science's own window (see [Dictation couldn't start](/docs/claude-science/troubleshooting#dictation-couldn%E2%80%99t-start)). Before that version, dictation in a browser tab fell back to the browser's own speech recognition when the connection couldn't open.
 
-Certificate environment variables set in a shell, such as `SSL_CERT_FILE`, `CURL_CA_BUNDLE`, or `PIP_CERT`, never reach package downloads, because those run in an isolated environment. Use the `ca_bundle` keys instead.
+On macOS and Linux, package downloads don't inherit certificate environment variables such as `SSL_CERT_FILE`, `CURL_CA_BUNDLE`, or `PIP_CERT` from Claude Science's environment while the sandbox is on (the default). Use the `ca_bundle` keys instead.
+
+For the connections that `[network] ca_bundle` covers, Claude Science doesn't trust a small number of certificate authorities, even when the operating system trusts them or a `[network] ca_bundle` file includes them. On macOS, Linux, and Windows, conda package downloads that verify against certificates Claude Science takes from the operating system also leave these authorities out. A proxy or package mirror whose certificate comes from one of these authorities therefore fails certificate verification on those connections and downloads, even with its root installed in the operating system's trust store. Give that proxy or mirror a certificate from another certificate authority.
+
+Conda package downloads don't leave these authorities out in cases such as these:
+
+* **macOS and Linux, with a `[conda] ca_bundle` file**: package downloads that use the file trust its certificates as they are.
+* **Windows**: `[conda] win32_trust_bundle` is `false`, or Claude Science hasn't been able to build its certificate list from the Windows certificate store and has none from an earlier start (for example where Windows PowerShell is blocked).
+* **Linux**: Claude Science can't use your distribution's system certificate bundle. **Settings > Network > Package mirror** then shows `In effect: none — system default trust`.
 
 ## Troubleshooting corporate network errors
 
@@ -2923,6 +2981,10 @@ On Pro and Max plans the [Consumer Terms of Service](https://www.anthropic.com/l
 
 This section applies if you've used Claude Science with your personal account and that account is on a Free, Pro, Max, or Ultra plan, or in a Team or Enterprise organization whose admin has turned on **Rate chats**. When you submit feedback by rating a reply in a chat on claude.ai or in Claude Desktop, the entire current conversation is sent to Anthropic for future improvements to its products and safety models. To learn how long Anthropic keeps it, see [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) For Team and Enterprise plans, see [How long do you store my organization's data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)
 
+### Claude Code feedback
+
+This section applies if you've used Claude Science with your personal account and that account is on a Pro, Max, or Ultra plan. When you submit feedback with `/feedback` or `/bug` at the Claude Code prompt, your report and the entire current conversation are sent to Anthropic for future improvements to its products and safety models. To learn how long Anthropic keeps your feedback, see [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)
+
 ## Where Claude Science data lives
 
 | Where | What |
@@ -3111,6 +3173,8 @@ To set configuration keys organization-wide, deploy the per-member config.toml (
 | `auto_update = false` under `[update]` | Turns off the background check for updates. On a Mac where Claude Science opens in its own window, the key requires version 0.1.69 or later. A member can still check for and install an update from inside Claude Science. |
 | `enabled = false` under `[sandbox.network]` | Blocks network access from the app's local code-execution sandbox. The similarly named `network_isolated` key under `[sandbox]` doesn't control this. |
 
+Put `disable_telemetry` and `data_dir` at the top of the file, above the first line in square brackets, such as `[update]`. Below such a line, Claude Science ignores them and shows no message. Moving a `data_dir` line up from below such a line doesn't move work already on the computer, so members can stop seeing it in Claude Science.
+
 The [configuration file reference](/docs/claude-science/configuration-file-reference) documents the network-related keys and their defaults, and [Use Claude Science on a corporate network](/docs/claude-science/corporate-networks) covers the proxy, TLS-inspection, and mirror settings.
 
 ## Macs where Claude Science opens in its own window
@@ -3138,7 +3202,7 @@ When the app runs into an error, it also sends an error report to the error-repo
 
 To turn telemetry and error reports off on managed devices, use either of:
 
-Set disable_telemetry = true in config.toml (deployable through MDM).\
+Set disable_telemetry = true at the top of config.toml, above the first line in square brackets (deployable through MDM).\
 Set the DO_NOT_TRACK environment variable (for example to 1) where the app reads it at launch. See [How the environment variables reach the app](/docs/claude-science/corporate-networks#how-the-environment-variables-reach-the-app).
 
 Both are device-level settings. There's no per-member or per-organization telemetry toggle in Organization settings.
@@ -3321,7 +3385,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > * **Remote control (recommended):** [Run one command on the machine](/docs/claude-science-in-claude/your-own-compute#connect-with-remote-control). Code runs in a [sandbox](/docs/claude-science-in-claude/your-own-compute#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach.
 > * **SSH:** [Connect from the Claude desktop app](/docs/claude-science-in-claude/your-own-compute#connect-over-ssh) with your existing SSH key. As in the standalone app, shell commands run without a sandbox.
 >
-> On Team and Enterprise, SSH is on by default, and your admin needs to turn on remote control. These options aren't available to every organization yet.
+> On Team and Enterprise, SSH is on by default, and your admin needs to turn on remote control. These options aren't available to every organization yet. HIPAA organizations can't use remote control, and have [their own steps for SSH](/docs/claude-science-in-claude/your-own-compute#hipaa-organizations).
 
 > [accordion] What if I can't use Claude Science in Claude, or add my work, yet?
 >
@@ -3413,11 +3477,11 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 >
 > Once Claude Science in Claude is available for your organization, follow these steps, even if member access to the standalone app has already ended:
 >
-> 1. If Chat and Cowork unified is off, go to **Organization settings > Capabilities**, make sure **Cloud code execution and file creation** is on, then turn on **Chat and Cowork unified**. If you see a list of custom roles, check that only the ones you want are selected.
+> 1. If Chat and Cowork unified is off, go to **Organization settings > Capabilities**, make sure **Cloud code execution and file creation** is on, then turn on **Chat and Cowork unified**. If you see a list of custom roles, check that only the ones you want are selected. To keep Chat and Cowork unified off, [set up Claude Science for Cowork](/docs/claude-science-in-claude/overview#organizations-without-chat-and-cowork-unified) in place of steps 1 and 2.
 > 2. Go to **Organization settings > Claude Science**, select **Set up**, and follow the steps to turn on Claude Science in Claude. Having the standalone Claude Science app turned on doesn't do this for you. Network access in **Set up** applies to your whole organization and usually starts on. If you use custom roles, members who should use Claude Science also need **Chat**, **Code execution and file creation**, and **Chat and Cowork unified** in **Organization settings > Roles**.
 > 3. If you see **Allow members to add previous Claude Science app work**, make sure it's on, so members can add their app work and keep working on it in Claude.
 > 4. On Enterprise, check that the right members have access. In set-up, if you limited the app by role, **Only certain groups** starts selected. If you keep it, no connectors are added, and no plugins turn on until you [add groups](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization) at the end of set-up. To add groups later, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science) and select **Set access** next to each set of plugins. For adding app work, go to **Organization settings > Roles** and, if you see **Add previous Claude Science app work**, turn it on in the [custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans) that need it.
-> 5. To let members [save their own API keys](/docs/claude-science-in-claude/connectors-and-skills#save-an-api-key-for-a-site) for sites that plugins list, turn on **API keys for plugins** in **Organization settings > Capabilities**.
+> 5. To let members [save their own API keys](/docs/claude-science-in-claude/connectors-and-skills#save-an-api-key-for-a-site) for sites that plugins list, turn on **API keys for plugins** in **Organization settings > Capabilities**. Saved keys work only for code that runs in the cloud.
 
 > [accordion] What if I don't turn it on, or it isn't available for my organization yet?
 >
@@ -3450,7 +3514,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] Do my organization's app settings carry over automatically?
 >
-> Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, and custom connector settings don't come over. Your organization's [package mirror](/docs/claude-science-in-claude/tools-and-environments#use-a-package-mirror) carries over to the virtual machine on members' computers, unless its name ends in `.internal`, `.local`, or `.home.arpa`.
+> Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, and custom connector settings don't come over. Your organization's [package mirror](/docs/claude-science-in-claude/tools-and-environments#use-a-package-mirror) carries over to the virtual machine on members' computers.
 >
 > Where SSH is available, your organization's **SSH** setting carries over, and members connect each machine again. **Remote Control** is a [separate setting](/docs/claude-science-in-claude/your-own-compute#team-and-enterprise-plans), so you can leave it off and still allow SSH.
 
@@ -4109,6 +4173,14 @@ These other retry messages can appear in the same place:
 
 An "Agent Failed" box ends a reply when Claude Science hits an error it has no specific explanation for. The box shows the error's own text, and the line under it can show an HTTP status and a request ID. If the box's text is one of the messages on this page, such as "No credentials available for Anthropic API", follow that section instead. If the box says your version "is older than the minimum supported version", see [Update Claude Science](/docs/claude-science/update-claude-science). To get help, contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) and include the request ID.
 
+## Claude Science won't start: full disk or database error
+
+Don't delete, move, rename, or replace anything in your data folder, even if the error tells you to remove a file or restore a backup. You could lose your work. Your data folder is `.claude-science` in your home folder, unless you or your IT team moved it. If it was moved, leave `.claude-science` alone too.
+
+On a full disk or quota, the error can include `ENOSPC`, `EDQUOT`, or `disk I/O error`, or say the disk is full. Quit Claude Science the way [Environments failed](#environments-failed) describes, because closing its window or tab leaves it running. Free up a few GB on that disk or quota, but not in your data folder. Then start Claude Science again.
+
+Stop and ask for help if the error says `The file is corrupt` or `The file looks damaged`, if Claude Science still won't start, or if you've already removed, moved, renamed, or replaced a file in your data folder. Quit Claude Science right away if it's running, the way [Environments failed](#environments-failed) describes. Copy your whole data folder somewhere safe, such as another disk of your own, then contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) with the exact words you see. Don't send them the folder, because it holds your conversations and can hold sign-in tokens.
+
 ## Python, R, and connectors
 
 Claude Science sets up Python and R environments on your computer so Claude can run code, and it starts the Featured connectors that run on your computer. The messages in this section appear when an environment can't be set up or one of those connectors can't start.
@@ -4238,6 +4310,14 @@ For a `github.com` repository that doesn't use Git LFS, follow these steps:
 Check GitHub for your commits, because git can print an error even when the push worked.
 
 These steps also apply to `could not read Username for 'https://github.com'`, and to the `/bin/false` error git printed before Claude Science 0.1.61.
+
+## A `.git/commondir` file appeared in a repository
+
+On Linux, Claude Science 0.1.72 can add a read-only `.git/commondir` file holding `./.` to a repository in a folder you've granted **Read & write**. Later versions leave that file in place, and you can leave it there.
+
+On Windows, Claude Science can add a file holding `./.` or `.`, mostly in versions before 0.1.73, and later versions leave it in place.
+
+If the file holds anything else, git there can run another folder's hooks and settings, so delete it without opening that repository in a terminal or editor.
 
 ## Dictation
 
@@ -8547,7 +8627,7 @@ Set `auth.type` to one of these types, and put its fields beside it in `auth`:
 
 Send `key` and `private_key` as JSON strings. In a request like the one above, `"key": $(jq -Rs . key.json)` converts the file.
 
-For a service that uses another method, such as an OAuth sign-in, [add a connector to the bundle in claude.ai](/docs/claude-tag/admins/add-connections#create-a-bundle).
+Other types, such as OAuth sign-ins, are read-only in the API. You can list them, but you [add, change, and delete them in claude.ai](/docs/claude-tag/admins/add-connections#create-a-bundle).
 
 ### Rotate a secret
 
@@ -24398,6 +24478,31 @@ Source: https://claude.com/docs/cowork/changelog
 
 Release notes for Claude Desktop
 
+**v19.39161.7**
+
+2026-12-21
+
+Bundled Claude Code version: 2.1.354.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Added support for Claude Opus 5.6 and Claude Sonnet 5.6. On third-party deployments, Claude Sonnet 5.6 works best with this version, so update before people choose it.
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.354. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.
+
+**3P**
+
+* Changed `opus` to mean Opus 5.6 and `sonnet` Sonnet 5.6 with all providers and most gateways. They keep older models with Amazon Bedrock in Europe, Japan and Australia where AWS has the new ones only as `global.`, and with Bedrock Mantle while it lacks them. To choose, set `anthropicFamilyTier` on an `inferenceModels` entry. A list of only older versions is unaffected.
+* Changed new Amazon Bedrock sessions in the US to start on Opus 5.6 where people sign in with AWS and `inferenceModels` is unset. To choose the models yourself, list them in `inferenceModels`.
+* Changed new sessions with no saved model where `inferenceModels` is unset and the provider gives no model list, as with Vertex AI, Bedrock Mantle, Foundry and some sign-in methods: they start on what `opus` now means, or `sonnet` with Foundry. To keep an older model, list it in `inferenceModels`.
+* Changed new Amazon Bedrock sessions with no saved model, where `inferenceModels` is unset and the app gets AWS's model list: they start on a current model with a geographic profile, such as `eu.`, before one with only `global.`. To start on a `global.` model, list it first in `inferenceModels`.
+* Fixed long replies on Foundry, Vertex AI and Claude Models on Google Cloud (Anthropic managed) being cut off after 5 minutes while the provider was still working on them.
+* Fixed switching models failing, and Auto mode blocking a command, when your provider's sign-in token had expired. Claude now renews the token first, if it can.
+
 **v19.39161.4**
 
 2026-12-18
@@ -24455,7 +24560,7 @@ These notes also cover 19.39161.0, which some computers got first. It had Claude
 * Added "Find missing sessions" to the page that lists all your Code sessions: it brings back sessions on this computer that disappeared from the list.
 * Added to SSH and WSL sessions: moving a session that has no worktree to another folder, with Change folder… or `/cd`, and answering questions that MCP servers ask you. WSL sessions also get Add folder and `/add-dir`.
 * Changed what SSH hosts need: Claude Code 2.1.352 and the SSH helper version that begins with b1ed95ffed62. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
-* Deprecated older SSH methods: as early as January 4, 2027, Claude may not connect to hosts that offer only `diffie-hellman-*` key exchanges or need a DSA key. Its built-in SSH client, used on some Windows computers, may also drop `ecdh-sha2-nistp256` and `curve25519-sha256`. The app warns you first.
+* Deprecated older SSH methods: from January 14, 2027, Claude may not connect to hosts that offer only `diffie-hellman-*` key exchanges or need a DSA key. From February 1, its built-in SSH client, used on some Windows computers, may drop `ecdh-sha2-nistp256` and `curve25519-sha256`. In this version, the app's warning names January 4 and ends that day.
 * Fixed some Code sessions staying stopped after the app quit or updated: the app no longer stops at four interrupted sessions, and scheduled runs and sessions started from another device now continue too.
 * Fixed a session's worktree being removed, or given to a new session, when you archived or deleted the session while Claude Code still ran there in a terminal. Archiving an SSH or WSL session also no longer deletes a repository in a Git-ignored folder of its worktree.
 
@@ -35159,6 +35264,7 @@ Claude.ai documentation
 [Teach Claude to do tasks my way Skills](/docs/skills/overview)
 [Give Claude a goal and check back Cowork](/docs/cowork/overview)
 [Put Claude to work in my Slack Claude Tag](/docs/claude-tag/overview)
+[Analyze literature and data Claude Science in Claude](/docs/claude-science-in-claude/overview)
 [Move your work to Claude Claude Science desktop app](/docs/claude-science/migration-faq)
 [Draft decks, emails, and docs Claude for M365](/docs/office-agents/overview)
 
@@ -35181,6 +35287,9 @@ Get Cowork ](/docs/cowork/overview)
 
 [Claude TagAdd Claude to Slack channels as a teammate your whole team can see, steer, and hand work to.
 Set up Claude Tag ](/docs/claude-tag/overview)
+
+[Claude Science in ClaudeRun literature reviews, data analyses, and computational workflows in Claude.
+Set up Claude Science ](/docs/claude-science-in-claude/overview)
 
 [Claude Science desktop appMove your work from the standalone app into Claude.
 Move your work ](/docs/claude-science/migration-faq)
@@ -54639,6 +54748,12 @@ Managed configuration keys by the Claude Desktop release they first shipped in
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v19.39161.7**
+
+2026-12-21
+
+No configuration changes in this release.
+
 **v19.39161.4**
 
 2026-12-18
@@ -65827,7 +65942,7 @@ Claude Code and the programs that it starts, such as MCP servers, can write else
 
 ## Hosts with restrictions
 
-If a host restricts SFTP, SSH sessions, or memory, check what changes for remote sessions on that host.
+If a host logs or restricts SFTP, or restricts SSH sessions or memory, check what changes for remote sessions on that host.
 
 ### Hosts without SFTP
 
@@ -65856,6 +65971,16 @@ With Claude Desktop 4.23118.0 or later, some connections from Windows devices do
 > * **"refused the second sign-in"**: the host refused the sign-in for file transfer, for example because the user entered the same one-time code twice. If this happens each time, use a sign-in method that needs no prompt, such as a key held by the SSH agent.
 >
 > Then have the user quit and reopen Claude Desktop and start a new session.
+
+### Hosts that log or limit SFTP
+
+To record which files a remote session reads or writes, audit file access on the host itself, for example with `auditd` on Linux. The host's SFTP log doesn't show every file, and options on the `Subsystem sftp` line in the host's `sshd_config`, such as `-R` for read-only access, don't limit all of a session's file access:
+
+* **Claude Code**: Claude Code reads and edits files on the host directly.
+* **Claude Desktop**: the app can list and read files on the host without the host's SFTP service.
+* **Claude Desktop 4.23118.0 or later on Windows devices**: if the device connects with its OpenSSH client and the login asks for a one-time code or a PIN, the app can also transfer files, such as attachments, without the host's SFTP service.
+
+If a Windows device connects with the app's [built-in SSH client](/docs/third-party/claude-desktop/ssh-windows#prepare-windows-devices-for-the-openssh-client) instead, those transfers go through the SFTP service. The built-in client supports [less of the user's SSH configuration](/docs/third-party/claude-desktop/ssh-clients#ssh-configuration-on-the-device).
 
 ### Hosts that allow one session per connection
 
