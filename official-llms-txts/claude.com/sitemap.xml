@@ -55,6 +55,9 @@
     <loc>https://claude.com/changelog/api-key-expiration</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/api-keys-view-telemetry-destinations</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/api-rate-limits-raised</loc>
   </url>
   <url>
@@ -140,6 +143,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/claude-certifications</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/claude-code-advisor-turns-off-by-default</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/claude-code-agent-view</loc>
@@ -706,6 +712,9 @@
     <loc>https://claude.com/changelog/enterprise-spend-analytics-and-alerts</loc>
   </url>
   <url>
+    <loc>https://claude.com/changelog/eval-builder-for-code-review-beta</loc>
+  </url>
+  <url>
     <loc>https://claude.com/changelog/everyday-connectors</loc>
   </url>
   <url>
@@ -986,6 +995,9 @@
   </url>
   <url>
     <loc>https://claude.com/changelog/project-tags-is-now-generally-available</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/changelog/projects-can-message-each-other</loc>
   </url>
   <url>
     <loc>https://claude.com/changelog/proxy-for-self-hosted-claude-code</loc>
@@ -8623,6 +8635,12 @@
     <loc>https://claude.com/marketplace/plugins/ableton-knowledge</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/abo-fles</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/abo-fles-pane</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/accessfy-accessibility-checker-wcag-2-2</loc>
   </url>
   <url>
@@ -8896,6 +8914,9 @@
     <loc>https://claude.com/marketplace/plugins/alpic</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/alteryx</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/altimate-code</loc>
   </url>
   <url>
@@ -9046,6 +9067,9 @@
     <loc>https://claude.com/marketplace/plugins/ask-analytics</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ask-vazen</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/asospy</loc>
   </url>
   <url>
@@ -9140,6 +9164,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/auxi</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/auxi-auxi-ai</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/avanquest-pdf-api-extension</loc>
@@ -9334,9 +9361,6 @@
     <loc>https://claude.com/marketplace/plugins/biorender-connector</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/biorxiv</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/biorxiv-connector</loc>
   </url>
   <url>
@@ -9430,6 +9454,9 @@
     <loc>https://claude.com/marketplace/plugins/boltz</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/bondery</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/bonsai</loc>
   </url>
   <url>
@@ -9520,6 +9547,9 @@
     <loc>https://claude.com/marketplace/plugins/browser-use</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/bruno</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/bubble-mcp</loc>
   </url>
   <url>
@@ -9556,6 +9586,12 @@
     <loc>https://claude.com/marketplace/plugins/calendly</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/call-me</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/callmemcp-phone</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/campaign-monitor</loc>
   </url>
   <url>
@@ -9572,6 +9608,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/canva-connector</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/canva-design-skills-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/capital-group</loc>
@@ -9689,9 +9728,6 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/checkout-com</loc>
-  </url>
-  <url>
-    <loc>https://claude.com/marketplace/plugins/chembl</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/chembl-connector</loc>
@@ -9823,9 +9859,6 @@
     <loc>https://claude.com/marketplace/plugins/clickup-2f35af</loc>
   </url>
   <url>
-    <loc>https://claude.com/marketplace/plugins/clinical-trials</loc>
-  </url>
-  <url>
     <loc>https://claude.com/marketplace/plugins/clinical-trials-connector</loc>
   </url>
   <url>
@@ -9874,6 +9907,9 @@
     <loc>https://claude.com/marketplace/plugins/clutch</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/cmo-studio</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/cms-coverage</loc>
   </url>
   <url>
@@ -9907,6 +9943,9 @@
     <loc>https://claude.com/marketplace/plugins/coderabbit</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/codetenet</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/codewords</loc>
   </url>
   <url>
@@ -9920,6 +9959,12 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/cognito-forms</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/coinbase</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/coinbase-coinbase</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/coindesk</loc>
@@ -10342,6 +10387,9 @@
     <loc>https://claude.com/marketplace/plugins/desktop-commander-connector</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/desktop-steward</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/devexpress-blazor-components</loc>
   </url>
   <url>
@@ -10379,6 +10427,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/display-video-360-by-markifact</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/display-video-360-skills-automations-app</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/dnb-risk-analytics</loc>
@@ -10852,6 +10903,9 @@
     <loc>https://claude.com/marketplace/plugins/flourish-studio</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/flume</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/flybest-hotels-ai-travel-booking</loc>
   </url>
   <url>
@@ -11159,6 +11213,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/govtribe</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/govtribe-govtribe</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/grafana-cloud</loc>
@@ -11698,6 +11755,9 @@
     <loc>https://claude.com/marketplace/plugins/keyword-research-by-markifact</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/keyword-research-skills-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/kick-co</loc>
   </url>
   <url>
@@ -12040,6 +12100,9 @@
     <loc>https://claude.com/marketplace/plugins/lumin-82219f</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/lumnia</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/lumonic</loc>
   </url>
   <url>
@@ -12301,7 +12364,13 @@
     <loc>https://claude.com/marketplace/plugins/metaview</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/methodseal</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/metricool-social-media-management</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/metricool-social-media-management-metricool</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/mgdb</loc>
@@ -12682,6 +12751,9 @@
     <loc>https://claude.com/marketplace/plugins/oak-national-academy-connector</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/og-ads-manager</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/oilpriceapi-oil-gas-commodity-prices</loc>
   </url>
   <url>
@@ -12692,6 +12764,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/omni-analytics</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/omnicasa</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/omnisend-mcp</loc>
@@ -12850,6 +12925,9 @@
     <loc>https://claude.com/marketplace/plugins/oxford-economics</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/oxylabs-web-api</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/paddle</loc>
   </url>
   <url>
@@ -12872,6 +12950,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/paidsync-ads-skills</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/palmate</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/pan-secure-ai-agents</loc>
@@ -13183,6 +13264,9 @@
     <loc>https://claude.com/marketplace/plugins/powerpoint-by-anthropic</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/ppc-paid-media-skills-automations-app</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/pr-review-toolkit</loc>
   </url>
   <url>
@@ -13409,6 +13493,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/quran-ai</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/radix-underwriting</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/railcore</loc>
@@ -13801,6 +13888,9 @@
     <loc>https://claude.com/marketplace/plugins/savri</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/saypage</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/sazabi</loc>
   </url>
   <url>
@@ -13808,6 +13898,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/scandit-sdk</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/scapegoat</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/scholar-gateway</loc>
@@ -14221,6 +14314,9 @@
     <loc>https://claude.com/marketplace/plugins/stewdio</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/storeconnect-agent-skills</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/strand-ai</loc>
   </url>
   <url>
@@ -14243,6 +14339,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/stubhub</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/studytote</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/stytch</loc>
@@ -15037,13 +15136,49 @@
     <loc>https://claude.com/marketplace/plugins/windsor-ai-connector</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-crm</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-crm-pipeline</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-e-commerce</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-finance</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-local-business</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-organic-traffic</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/windsor-ai-for-paid-media</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-paid-media-windsor-ai</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-search-ads</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-shopping-feeds</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-social-ads</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/windsor-ai-for-social-media</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/windsor-ai-for-social-media-connector</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-web-analytics</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/windsor-ai-for-youtube-video</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/wingify</loc>
@@ -15154,6 +15289,9 @@
     <loc>https://claude.com/marketplace/plugins/xo-medtech</loc>
   </url>
   <url>
+    <loc>https://claude.com/marketplace/plugins/xsolla-ai-toolkit</loc>
+  </url>
+  <url>
     <loc>https://claude.com/marketplace/plugins/xtiles</loc>
   </url>
   <url>
@@ -15203,6 +15341,9 @@
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/zapier-for-sales</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/marketplace/plugins/zebra-bi</loc>
   </url>
   <url>
     <loc>https://claude.com/marketplace/plugins/zeeg</loc>
@@ -17056,6 +17197,9 @@
     <loc>https://claude.com/resources/webinars/claude-code-level-1</loc>
   </url>
   <url>
+    <loc>https://claude.com/resources/webinars/claude-code-level-2</loc>
+  </url>
+  <url>
     <loc>https://claude.com/resources/webinars/claude-code-live</loc>
   </url>
   <url>
@@ -17111,6 +17255,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/claude-for-security-leaders-cyber-101-virtual-workshop-with-tenex</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/claude-for-security-leaders-level-2</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/claude-for-work-research-google-integration</loc>
@@ -17177,6 +17324,9 @@
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/cowork-workshop-foundations</loc>
+  </url>
+  <url>
+    <loc>https://claude.com/resources/webinars/cyber-at-the-frontier-level-1</loc>
   </url>
   <url>
     <loc>https://claude.com/resources/webinars/deloitte-code-modernization</loc>
