@@ -1044,6 +1044,12 @@ Claude can export an analysis, and copy files between the machine and the chat. 
 
 With version 19.28495 or later, new chats that run sandboxed code on the same machine share package environments, unless the machine uses Slurm or a network home folder.
 
+> [!NOTE]
+>
+> When SSH chats don't share environments, starting a chat can delete inactive chats' Python and R packages to free disk space. Your work files stay. If you return to one of those chats, Claude reinstalls the packages, except any added with shell commands.
+>
+> The cleanup can break a program you left running with those packages, such as in `tmux`. Before you start a long-running program, ask Claude to create a separate environment for it.
+
 ### Connect to WSL on Windows
 
 To use Ubuntu in Windows Subsystem for Linux (WSL 2) on your own PC, [connect with remote control](#connect-with-remote-control) and run the command in the Ubuntu terminal. Code runs in a sandbox. Leave that terminal open to stay connected, and run the command again after a restart.
@@ -46890,7 +46896,9 @@ Check for these cases, among others:
 
 * **The computer's managed settings**: in the terminal and in VS Code, the computer's hooks and your hooks both run. Your status line replaces the computer's status line. If you set none, the computer's status line shows. Before Claude Code 2.1.337, the computer's status line doesn't show, even if you set none.
 * **The developer's own settings**: the developer's hooks also run, unless you set `allowManagedHooksOnly`. The developer's `disableAllHooks` doesn't stop your hooks. Your status line shows in place of the developer's status line. The VS Code panel has no status line.
-* **The sandbox**: a hook can approve a tool call. Claude Code then runs the call without asking the developer, unless a deny or ask rule matches the call. A Bash command that your hook approves runs outside the sandbox if nothing turns the sandbox on. To turn the sandbox on, list hosts in **Allowed egress hosts**, with no `*` entry, or use the computer's managed settings. `sandbox.enabled` in your JSON doesn't turn the sandbox on. Whichever setting turns the sandbox on, the command still runs outside it on native Windows, or where the sandbox can't start. A command that the developer excludes from the sandbox also runs outside it.
+* **The sandbox**: a hook can approve a tool call. Claude Code then runs the call without asking the developer, unless a deny or ask rule matches the call. A Bash command that your hook approves runs outside the sandbox if nothing turns the sandbox on.
+  * To turn the sandbox on, list hosts in **Allowed egress hosts**, with no `*` entry, or use the computer's managed settings. `sandbox.enabled` in your JSON doesn't turn the sandbox on.
+  * Whichever setting turns the sandbox on, the command still runs outside it on native Windows, or where the sandbox can't start. A command that the developer excludes from the sandbox also runs outside it.
 * **A group's policy**: hooks in a policy add to the organization-wide ones. `disableAllHooks` set to `true` in a policy turns off your hooks and status line for that group. It also turns off the developers' own hooks and status lines. The computer's hooks and status line still run.
 
 ## Check your hooks on every computer
@@ -47063,7 +47071,9 @@ For precedence and the limits of the sandbox, see [How hooks and the status line
 While a terminal uses your connection, the developer's own Claude login or API key doesn't go to the gateway. Check these settings before developers sign in:
 
 * **Helper scripts**: Claude Code checks the **Helper script** on your **Connection** page and the **OTLP headers helper script** on your **Telemetry & updates** page before it runs them. To install them, see [Install the helper for Claude Code in the terminal](/docs/third-party/claude-desktop/credential-helper#install-the-helper-for-claude-code-in-the-terminal).
-* **A gateway or base URL that Claude Code can't use**: Claude Code in the terminal doesn't use your connection if, for example, the **Helper script** is missing from the computer, or the sign-in flow of your gateway or Amazon Bedrock proxy is `broker` and you haven't [allowed browser sign-in](/docs/third-party/claude-desktop/entra-broker#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker). `/status` in Claude Code names the setting. The session then uses the provider and the credentials that are set on the computer. These can be the developer's own Claude login or API key, even when `ANTHROPIC_BASE_URL` on the computer is your gateway's address. If nothing on the computer sets a provider, Claude Code doesn't start. In that case, it doesn't send prompts to the Anthropic API with the developer's own login or key.
+* **A gateway or base URL that Claude Code can't use**: Claude Code in the terminal doesn't use your connection if, for example, the **Helper script** is missing from the computer, or the sign-in flow of your gateway or Amazon Bedrock proxy is `broker` and you haven't [allowed browser sign-in](/docs/third-party/claude-desktop/entra-broker#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker). `/status` in Claude Code names the setting.
+  * The session then uses the provider and the credentials that are set on the computer. These can be the developer's own Claude login or API key, even when `ANTHROPIC_BASE_URL` on the computer is your gateway's address.
+  * If nothing on the computer sets a provider, Claude Code doesn't start. In that case, it doesn't send prompts to the Anthropic API with the developer's own login or key.
 * **In-app Workforce Identity or Entra ID sign-in with the `broker` flow**: Claude Code in the terminal can't use the OS identity broker. Until you [allow browser sign-in](/docs/third-party/claude-desktop/entra-broker#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker), Claude Code uses your connection, and the developer's own Google Cloud or Azure credentials sign model requests. To confirm this case, check the [`/status` rows](#status-rows-for-in-app-sign-in). After you allow browser sign-in, Claude Code 2.1.345 and later signs developers in with the browser, as described in [Prepare in-app sign-in to your cloud provider](/docs/third-party/claude-desktop/admin-console-claude-code#prepare-in-app-sign-in-to-your-cloud-provider).
 * **Gateway-managed Claude Code**: if the console doesn't show this switch, it's off. With an identity provider, the switch changes nothing in a terminal. If the switch is on with **Interactive sign-in** and no identity provider, a provider that the developer or the computer set stays in use until the developer runs `/login` in Claude Code. After that, the session follows the gateway's own settings, and none of your console settings apply. In that setup, on a computer whose `forceLoginOrgUUID` lists your organization, Claude Code doesn't sign in to the gateway. It refuses prompts there unless the developer or the computer set a provider or `ANTHROPIC_BASE_URL`.
 
@@ -47807,7 +47817,7 @@ For example, on a device with no other Claude Code managed settings, use this fi
 
 **3. Deploy the settings**
 
-Deploy to [Claude Code's policy locations](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy), not to [Claude Desktop's configuration locations](/docs/third-party/claude-desktop/configuration-format#where-claude-desktop-reads-configuration-on-a-device).
+Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings) on each device.
 
 * **In a macOS configuration profile for Claude Code**: use the same keys as in `managed-settings.json`, with nested settings as dictionaries and lists as arrays
 * **In a Windows registry policy**: put the file's JSON in the `Settings` value under `HKLM\SOFTWARE\Policies\ClaudeCode`
@@ -48247,7 +48257,9 @@ Set `inferenceModels` to a list of Amazon Bedrock inference-profile IDs, for exa
 
 Application-inference-profile ARNs and provisioned-throughput ARNs are also accepted; pair them with a [`labelOverride`](/docs/third-party/claude-desktop/configuration#inferencemodels) so the picker shows a readable name instead of the raw ARN. Also set [`behavesAs`](/docs/third-party/claude-desktop/models#map-an-unrecognized-model-id-to-a-claude-model) to the Claude model behind the ARN, so that `maxEffort` and `defaultModelEffort` apply to the model. Sessions on the ARN then also assume that model's context window. See the [Configuration reference](/docs/third-party/claude-desktop/configuration#inferencemodels).
 
-Without a list, the model picker can offer every Claude inference profile that your account lists, including `global.` profiles, and a new session can start on a `global.` profile. AWS can process a request to a `global.` profile in [any commercial AWS Region](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). A sub-agent that asks for a model by a tier alias, such as `opus`, can also change prefix: when your account lists no profile with the session's prefix for that model, the sub-agent uses another profile for the model. To limit the models that sessions and sub-agents run on to one prefix, such as `eu.`, set `inferenceModels` to IDs with that prefix only. A sub-agent then uses a listed ID or the session's own model.
+Without a list, the model picker can offer every Claude inference profile that your account lists, including `global.` profiles, and a new session can start on a `global.` profile. AWS can process a request to a `global.` profile in [any commercial AWS Region](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). A sub-agent that asks for a model by a tier alias, such as `opus`, can also change prefix: when your account lists no profile with the session's prefix for that model, the sub-agent uses another profile for the model.
+
+To limit the models that sessions and sub-agents run on to one prefix, such as `eu.`, set `inferenceModels` to IDs with that prefix only. A sub-agent then uses a listed ID or the session's own model.
 
 ### Keep Auto mode working after the built-in safety check ends
 
@@ -49625,7 +49637,7 @@ You can also configure Claude Code directly, in any of these ways:
 
 If a Code session has any of these, Claude Code treats it as the administrator policy. By default, Claude Code then ignores the [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies, except in a Code session that gets [`code` settings from a Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab). The [Always applied](/docs/third-party/claude-desktop/code-keys#always-applied) keys are unaffected.
 
-Without any of those four sources, Claude Desktop's policy applies automatically and you don't need to set `parentSettingsBehavior`.
+Without any of those four sources, Claude Desktop's policy applies automatically and you don't need to set `parentSettingsBehavior`. When a guide has you set a key in Claude Code managed settings, follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 ### Merge the two policies
 
@@ -49834,7 +49846,7 @@ In Claude Code's managed settings, name the launcher with `processWrapper`, or w
 * **On a macOS or Linux device**: in that device's Claude Code managed settings, not in server-managed settings or the user's own settings
 * **On a macOS or Linux host over SSH**, from any device, Windows included: in the host's Claude Code `managed-settings.json` file or `managed-settings.d` folder, not in a configuration profile
 
-If these are the first Claude Code managed settings on the device or host, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 **3. Have the launcher supply what Claude Code needs**
 
@@ -49968,6 +49980,70 @@ A session doesn't start if Claude Desktop can't use the launcher you named. Chec
 * **The checks on an SSH host**: see [The version check on an SSH host](#the-version-check-on-an-ssh-host) and [A launcher that runs its own copy of Claude Code](#a-launcher-that-runs-its-own-copy-of-claude-code)
 
 
+# Add a key to Claude Code managed settings
+Source: https://claude.com/docs/third-party/claude-desktop/code-managed-settings
+
+Deploy a Claude Code setting to devices or SSH hosts, keep your Claude Desktop policy in effect, and check the side effects before you deploy.
+
+Claude Code managed settings are an administrator policy for Claude Code, separate from your Claude Desktop configuration. Follow these steps when a guide for Claude Desktop on third-party (3P) has you put a key or an environment variable in those settings.
+
+## Deploy the key
+
+Deploy the key to the device, SSH host, or Windows Subsystem for Linux (WSL) distribution that the guide names.
+
+**1. Look for existing managed settings**
+
+Check [Claude Code's policy locations](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy), which differ from [Claude Desktop's](/docs/third-party/claude-desktop/configuration-format#where-claude-desktop-reads-configuration-on-a-device):
+
+* **macOS**: `/Library/Application Support/ClaudeCode/managed-settings.json`, or a configuration profile for Claude Code
+* **Windows**: `C:\Program Files\ClaudeCode\managed-settings.json`, or the `Settings` registry value under `HKLM\SOFTWARE\Policies\ClaudeCode`
+* **Linux and WSL**: `/etc/claude-code/managed-settings.json`
+
+Files in a `managed-settings.d` folder in the same directory also count. If the machine also has the profile or the registry value, Claude Code by default [ignores most keys](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources) in the files. In that case, use the profile or the registry value, unless the guide rules those out.
+
+**2. Add the key**
+
+* **If the machine had managed settings before this change**: add the key to them. Leave `parentSettingsBehavior` as it is (set or unset). Changing it changes [how the two policies combine](/docs/third-party/claude-desktop/code#merge-the-two-policies).
+* **If these are the machine's first managed settings**: put your key in them, and also set `parentSettingsBehavior` to `"merge"`
+
+For a machine's first settings, start from this example. Put your variable in place of the `HTTPS_PROXY` line, or your key in place of the `env` block:
+
+```json managed-settings.json theme={null}
+{
+  "parentSettingsBehavior": "merge",
+  "env": {
+    "HTTPS_PROXY": "http://proxy.example.com:8080"
+  }
+}
+```
+
+> [!WARNING]
+>
+> If you create managed settings without `"merge"`, Claude Code by default ignores the [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies, such as the sandbox limits and the allowed MCP servers. This happens even if the settings hold only one unrelated key.
+
+**3. Check the side effects**
+
+Before you deploy new managed settings, check for these cases:
+
+* **Developers sign in to the Enterprise Admin Console from Claude Code**: also [name your organization in the managed settings](/docs/third-party/claude-desktop/admin-console-claude-code-reference#keep-managed-settings-beside-the-console), or Claude Code in the terminal and in VS Code ignores your console settings
+* **You create `managed-settings.json` on a Windows device where users run WSL sessions**: the file blocks those sessions until you [allow them](https://code.claude.com/docs/en/admin-setup#wsl-sessions-in-claude-code-desktop) by setting Claude Desktop's [`disableWslSessions`](/docs/third-party/claude-desktop/configuration#disablewslsessions), an [app-behavior key](/docs/third-party/claude-desktop/mdm#update-keys-and-managed-precedence), to `false` in machine policy (`HKLM`). By default, the Windows file doesn't apply inside WSL, so your key doesn't apply to the sessions that you allow.
+* **You deploy a per-user policy under `HKCU\SOFTWARE\Policies\ClaudeCode` on Windows**: copy the keys that you still need into the new settings, which take the place of that policy
+* **Users applied their Claude Desktop configuration locally**: new settings on the device can [limit file downloads from SSH and WSL sessions](/docs/third-party/claude-desktop/ssh-access#downloads-when-remotefiledownloads-is-unset)
+
+**4. Deploy the settings and check your policy**
+
+Deploy the settings to a test machine first, and start a new Code session there. If the session shows a message that begins `Your organization's policy isn't fully applied`, see [Policy status on the device](/docs/third-party/claude-desktop/code-policy-status) or [Policy status on the remote host](/docs/third-party/claude-desktop/ssh-policy#policy-status-on-the-remote-host). Even with no message, Claude Code can still leave out part of your policy.
+
+## Server-managed and gateway settings
+
+By default, a Code session that gets server-managed settings or a Claude apps gateway's `code` settings ignores most keys in the device's managed settings. Add your key to the server-managed or gateway settings too, unless the guide rules those out. Those settings also apply to Claude Code outside Claude Desktop, such as in the terminal.
+
+Where you set `parentSettingsBehavior` also differs for these sessions:
+
+* **The Claude API is your provider**: see [Server-managed settings with the Claude API](/docs/third-party/claude-desktop/code#server-managed-settings-with-the-claude-api)
+* **A Claude apps gateway sends `code` settings**: see [Code settings from a Claude apps gateway](/docs/third-party/claude-desktop/code#code-settings-from-a-claude-apps-gateway)
+
+
 # Claude Code mods
 Source: https://claude.com/docs/third-party/claude-desktop/code-mods
 
@@ -49997,9 +50073,8 @@ To stop users' own mods from loading in local Code sessions, tasks, and Chat con
 
 Check these points as you deploy the file:
 
-* **Deploy it to [Claude Code's policy locations](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy)**, not to [Claude Desktop's configuration locations](/docs/third-party/claude-desktop/configuration-format#where-claude-desktop-reads-configuration-on-a-device). If you set these keys in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings) or in a Claude apps gateway's [`code` settings](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab) instead, they don't reach tasks or Chat conversations, and users' mods still load there.
-* **If the device already has Claude Code managed settings**, such as an [`autoMode` block](/docs/third-party/claude-desktop/auto-mode#set-auto-mode-rules-in-claude-code-managed-settings), add the `pluginConfigs` key to them and leave their `parentSettingsBehavior` as it is
-* **In new settings, keep `parentSettingsBehavior`.** Without it, Claude Code ignores the sandbox and the other [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies, except [in a Code session that gets `code` settings from a Claude apps gateway](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings). In tasks, without it, Claude doesn't ask for approval before a tool call that matches an argument-scoped [`builtinToolPolicy`](/docs/third-party/claude-desktop/configuration#builtintoolpolicy) rule such as `Read(//**/.env)` set to `"ask"`.
+* **Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings) on each device.** If you set these keys in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings) or in a Claude apps gateway's [`code` settings](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab) instead, they don't reach tasks or Chat conversations, and users' mods still load there.
+* **In new settings, keep `parentSettingsBehavior`.** Without it, the settings can replace Claude Desktop's policy, including the sandbox. In tasks, without it, Claude doesn't ask for approval before a tool call that matches an argument-scoped [`builtinToolPolicy`](/docs/third-party/claude-desktop/configuration#builtintoolpolicy) rule such as `Read(//**/.env)` set to `"ask"`.
 * **Leave out `disableSideloadFlags`**, which a longer sample in the Claude Code docs includes. With it, Code sessions start without the skills, organization plugins, and uploaded plugins that Claude Desktop delivers.
 * **Optionally, remove the `/plugin-authoring` command**, which has Claude write a mod. Add `"enabledPlugins": { "cc-plugin-plugin-authoring@builtin": false }` to the file.
 
@@ -50328,7 +50403,7 @@ Before you set `sandbox.autoAllowBashIfSandboxed` in Claude Code managed setting
 # Configuration reference
 Source: https://claude.com/docs/third-party/claude-desktop/configuration
 
-Every managed-configuration key Claude Desktop on 3P supports, what it controls, and recommended security profiles
+Every managed-configuration key Claude Desktop on 3P supports, and what each key controls
 
 | Key | Name in the app | Category | Works with (Unless a label in its entry says otherwise, a key can be set in an MDM profile or the local configuration file, or returned from a bootstrap server. A badge marks another kind of deployment that the key also works with.) |
 | - | - | - | - |
@@ -51647,7 +51722,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null} theme={null}
+> ```json theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
@@ -55015,6 +55090,7 @@ Unless a label in its entry says otherwise, a key can be set in an MDM profile o
 
 * [Configuration implementation](/docs/third-party/claude-desktop/configuration-format): how configuration differs between a device's own configuration and the Enterprise Admin Console, and how to write each value type.
 * [Configuration changelog](/docs/third-party/claude-desktop/configuration-changelog): the desktop release each key first appeared in.
+* [Recommended security profiles](/docs/third-party/claude-desktop/security-profiles): the Standard, Restricted, and Locked down example configurations.
 * [Models and effort levels](/docs/third-party/claude-desktop/models): how the keys under **Models** work together.
 * [Unified Claude](/docs/third-party/claude-desktop/unified-claude#how-unified-claude-interacts-with-other-settings): how `desktopHome` overrides `chatTabEnabled`, `chatAdvancedFileAnalysisEnabled`, and `coworkTabEnabled`.
 * [Automatic deletion of idle sessions](/docs/third-party/claude-desktop/data-storage#automatic-deletion-of-idle-sessions): which key under **Session retention** covers a conversation started from the home screen.
@@ -55038,73 +55114,14 @@ Before Claude Desktop 19.28495.0, use the earlier names of these six keys. Later
 * **Both names in one source**: Claude Desktop uses the newer name's value, unless that value is blank. A macOS or Windows export from the [in-app configuration window](/docs/third-party/claude-desktop/in-app-configuration) can hold a setting under both names. If you edit the exported file, keep both values the same.
 * **Claude apps gateway**: if a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) serves your Claude Desktop settings, use the earlier names there, because the gateway passes a newer name on without checking its value.
 
-### Recommended security profiles
-
-These profiles are examples, not built-in presets. Adjust them for your environment, and add the inference-provider keys for your cloud to the profile you choose.
-
-> [tab] Standard
->
-> Recommended for most enterprise deployments. Telemetry and auto-updates stay on so Anthropic can diagnose issues and ship fixes; users can extend Claude Desktop with their own connectors.
->
-> | Key | Value |
-> | - | - |
-> | [`deploymentOrganizationUuid`](#deploymentorganizationuuid) | `<your-org-uuid>` |
-> | [`autoUpdaterEnforcementHours`](#autoupdaterenforcementhours) | `24` |
-> | [`isDesktopExtensionSignatureRequired`](#isdesktopextensionsignaturerequired) | `true` |
-> | [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
-
-> [tab] Restricted
->
-> For regulated environments that need to control what users can connect Claude Desktop to, while keeping Anthropic supportability.
->
-> | Key | Value |
-> | - | - |
-> | [`deploymentOrganizationUuid`](#deploymentorganizationuuid) | `<your-org-uuid>` |
-> | [`deploymentMode`](#deploymentmode) | `3p` |
-> | [`disableDeploymentModeChooser`](#disabledeploymentmodechooser) | `true` |
-> | [`disableNonessentialTelemetry`](#disablenonessentialtelemetry) | `true` |
-> | [`disableNonessentialServices`](#disablenonessentialservices) | `true` |
-> | [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | `false` |
-> | [`isDesktopExtensionEnabled`](#isdesktopextensionenabled) | `false` |
-> | [`allowedWorkspaceFolders`](#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
-> | [`allowedEgressHosts`](#coworkegressallowedhosts) | `["*.example.corp"]` |
-> | [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
-
-> [tab] Locked down
->
-> For air-gapped or maximally restricted environments. **The app's own traffic goes only to your inference endpoint and OTLP collector**, plus `downloads.claude.ai` for the VM bundle and Claude CLI binary at session start unless you deploy the [offline installer](/docs/third-party/claude-desktop/offline-installation), plus GitHub and a repository's `origin` for Code sessions.
->
-> * **Code sessions**: the app reads pull request status from GitHub with the user's own `gh` sign-in, and fetches from `origin`.
-> * **Virtual machine**: Claude's virtual machine still [checks for its own updates](/docs/third-party/claude-desktop/telemetry#updates-inside-the-virtual-machine) directly.
-> * **Shell commands**: Code sessions on Windows, and on Linux without Claude Code's sandbox dependencies, [run shell commands unsandboxed](/docs/third-party/claude-desktop/code#applied-as-managed-policy), so those commands can reach any host your network allows. To prevent that, [turn off Code](/docs/third-party/claude-desktop/code#disabling-code) on those devices.
-> * **Logs and updates**: with this profile, Anthropic receives no telemetry or logs from the app and does not deliver updates, so your team owns log collection and update distribution.
-> * **Conversation content**: on Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](/docs/third-party/claude-desktop/overview#data-handling-by-provider). The same is true on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
->
-> | Key | Value |
-> | - | - |
-> | [`deploymentMode`](#deploymentmode) | `3p` |
-> | [`disableDeploymentModeChooser`](#disabledeploymentmodechooser) | `true` |
-> | [`disableEssentialTelemetry`](#disableessentialtelemetry) | `true` |
-> | [`disableNonessentialTelemetry`](#disablenonessentialtelemetry) | `true` |
-> | [`disableNonessentialServices`](#disablenonessentialservices) | `true` |
-> | [`disableAutoUpdates`](#disableautoupdates) | `true` |
-> | [`modelCatalogEnabled`](#modelcatalogenabled) | `false` |
-> | [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | `false` |
-> | [`isDesktopExtensionEnabled`](#isdesktopextensionenabled) | `false` |
-> | [`skillCreationEnabled`](#skillcreationenabled) | `false` |
-> | [`userPluginMarketplacesEnabled`](#userpluginmarketplacesenabled) | `false` |
-> | [`userPluginUploadsEnabled`](#userpluginuploadsenabled) | `false` |
-> | [`scheduledTasksEnabled`](#scheduledtasksenabled) | `false` |
-> | [`disabledBuiltinTools`](#disabledbuiltintools) | `["WebSearch","WebFetch"]` |
-> | [`allowedEgressHosts`](#coworkegressallowedhosts) | `[]` |
-> | [`allowedWorkspaceFolders`](#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
-> | [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
-
 ### Tool permissions for managed MCP servers
 
 Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` that sets the approval state per tool, by the tool's name as the server lists it. A `toolPolicy` takes these values:
 
-* `"allow"`: in tasks, the tool runs without an approval prompt, except that some of a built-in server's [irreversible actions](/docs/third-party/claude-desktop/built-in-connectors#approvals-for-built-in-tools) need an `"allow"` under the tool's exact name. In Claude Desktop 19.39161.1 or later, when a task runs in Auto mode, GitHub's irreversible actions don't need that entry: the safety classifier decides on them, and the user sees no prompt, as [Write tools in Auto mode](/docs/third-party/claude-desktop/built-in-connectors#write-tools-in-auto-mode) describes. In local Code sessions and Code sessions on an SSH host, `"allow"` doesn't pre-approve the tool, so the user can see an approval prompt for it. For a server that a plugin provides, see [Set tool permissions for a plugin server](/docs/third-party/claude-desktop/plugin-mcp-servers#set-tool-permissions-for-a-plugin-server).
+* `"allow"`: in tasks, the tool runs without an approval prompt, except that some of a built-in server's [irreversible actions](/docs/third-party/claude-desktop/built-in-connectors#approvals-for-built-in-tools) need an `"allow"` under the tool's exact name.
+  * In Claude Desktop 19.39161.1 or later, when a task runs in Auto mode, GitHub's irreversible actions don't need that entry: the safety classifier decides on them, and the user sees no prompt, as [Write tools in Auto mode](/docs/third-party/claude-desktop/built-in-connectors#write-tools-in-auto-mode) describes.
+  * In local Code sessions and Code sessions on an SSH host, `"allow"` doesn't pre-approve the tool, so the user can see an approval prompt for it.
+  * For a server that a plugin provides, see [Set tool permissions for a plugin server](/docs/third-party/claude-desktop/plugin-mcp-servers#set-tool-permissions-for-a-plugin-server).
 * `"ask"`: every call that Claude makes needs approval; the prompt offers no approval that lasts for the session or longer. A plugin's [hook](/docs/third-party/claude-desktop/extensions#plugin-hooks) can answer the approval prompt in the user's place. To run only the hooks that your Claude Code managed settings provide, see [Turn off user hooks](/docs/third-party/claude-desktop/extensions#turn-off-user-hooks).
 * `"blocked"`: the tool is removed from Claude's session; connector settings show it as blocked by your organization.
 
@@ -57396,7 +57413,11 @@ On Windows, write registry values as `REG_SZ`, directly under the policy key rat
 
 ### The Linux configuration file
 
-The managed source on Linux is a single JSON file, `/etc/claude-desktop/managed-settings.json`. To use a configuration built in the [in-app configuration window](/docs/third-party/claude-desktop/in-app-configuration#apply-locally-or-export-for-a-fleet), click **Export**, choose **JSON config**, and save that file at this path without editing it. One exception is the setup of `sshHostProgramsPreinstalled`, whose keys go at their nested places in the export, as [its instructions](/docs/third-party/claude-desktop/ssh-hosts#turn-on-sshhostprogramspreinstalled) describe. Earlier versions of Claude Desktop reject the exported file, so update the device first. To write the file yourself, put keys at the top level exactly as named in the [reference](/docs/third-party/claude-desktop/configuration), with no wrapper object and no nesting:
+The managed source on Linux is a single JSON file, `/etc/claude-desktop/managed-settings.json`.
+
+To use a configuration built in the [in-app configuration window](/docs/third-party/claude-desktop/in-app-configuration#apply-locally-or-export-for-a-fleet), click **Export**, choose **JSON config**, and save that file at this path without editing it. One exception is the setup of `sshHostProgramsPreinstalled`, whose keys go at their nested places in the export, as [its instructions](/docs/third-party/claude-desktop/ssh-hosts#turn-on-sshhostprogramspreinstalled) describe. Earlier versions of Claude Desktop reject the exported file, so update the device first.
+
+To write the file yourself, put keys at the top level exactly as named in the [reference](/docs/third-party/claude-desktop/configuration), with no wrapper object and no nesting:
 
 ```json theme={null}
 {
@@ -59009,7 +59030,7 @@ To keep some users' sessions, see [Keep sessions for some users](#keep-sessions-
 
 To [give Claude Code's own transcripts an age limit](https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically), set `cleanupPeriodDays` in [Claude Code managed settings](https://code.claude.com/docs/en/managed-settings) or [`desktopSessionCleanupPeriodDays`](https://code.claude.com/docs/en/settings-reference#desktopsessioncleanupperioddays) in Claude Code's user or managed settings, on each SSH host and in each WSL distribution.
 
-If a host or a distribution has no Claude Code managed settings yet, also set `parentSettingsBehavior` to `"merge"` in the managed settings that you create. Otherwise, the new managed settings replace the [policy that Claude Desktop supplies](/docs/third-party/claude-desktop/ssh-policy#managed-configuration-on-the-remote-host). Where managed settings exist already, leave `parentSettingsBehavior` as it is, set or unset.
+If you use managed settings, follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings), because new managed settings can replace Claude Desktop's policy, including the sandbox.
 
 ### Keep sessions for some users
 
@@ -59043,7 +59064,7 @@ Other deletions continue, such as these:
 For users whose sessions you must keep, also make these changes to Claude Code's settings, and deploy them together:
 
 * Set `cleanupPeriodDays` to `36500` in the Claude Code managed settings on their devices, in server-managed settings or a Claude apps gateway's `code` settings too if their Code sessions get them, and on each SSH host or WSL distribution where they run Code sessions.
-* Where a device, host, or distribution has no Claude Code managed settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that Claude Code still applies the [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) that Claude Desktop supplies.
+* Where a device, host, or distribution has no Claude Code managed settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that Claude Code still applies the [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) that Claude Desktop supplies. Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 * If developers on those devices sign in to the Enterprise Admin Console from Claude Code, also set `forceLoginOrgUUID` to your organization's ID in those settings, as described under [Keep managed settings beside the console](/docs/third-party/claude-desktop/admin-console-claude-code-reference#keep-managed-settings-beside-the-console), because otherwise Claude Code ignores your console settings on those devices.
 
 Claude Code then keeps the conversations, checkpoints, and large tool outputs of those users' sessions.
@@ -59659,7 +59680,7 @@ To restrict what users add, set any of these keys to `false` in your managed con
 * **[`userPluginUploadsEnabled`](/docs/third-party/claude-desktop/configuration#userpluginuploadsenabled)**: users can't upload plugins or create them with Claude. Your organization's plugins and earlier uploads stay in place. In Claude Desktop 19.39161.0 or later, users still see **Upload plugin** and **Create a plugin**, because they add skills with these menu items. To hide both items, also set `skillCreationEnabled` to `false`.
 * **[`userPluginMarketplacesEnabled`](/docs/third-party/claude-desktop/configuration#userpluginmarketplacesenabled)**: users can't add or use [their own marketplaces](#restrict-plugin-marketplaces) in the app
 
-Installed desktop extensions (`.mcpb`) don't load while [`isDesktopExtensionEnabled`](/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) is `false`, its default. For a complete example, see the [Locked down profile](/docs/third-party/claude-desktop/configuration#recommended-security-profiles).
+Installed desktop extensions (`.mcpb`) don't load while [`isDesktopExtensionEnabled`](/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) is `false`, its default. For a complete example, see the [Locked down profile](/docs/third-party/claude-desktop/security-profiles#locked-down-profile).
 
 ### Restrict MCP servers
 
@@ -59707,11 +59728,13 @@ To stop these updates, set one of the following keys. Each key also has another 
 * **[`disableNonessentialTelemetry`](/docs/third-party/claude-desktop/configuration#disablenonessentialtelemetry) set to `true`** also stops product analytics and Claude Code's other nonessential requests to Anthropic. With a bootstrap server, this key is `true` by default. With the Enterprise Admin Console, turn on the **Block nonessential telemetry** switch on the **Telemetry & updates** page.
 * **[`userPluginMarketplacesEnabled`](#controlling-user-extensions) set to `false`** also hides every marketplace that your organization didn't provision, and the app stops loading plugins from those marketplaces.
 
-The [Restricted and Locked down profiles](/docs/third-party/claude-desktop/configuration#recommended-security-profiles) each set at least one of these keys. A key applies to Code sessions that start after it reaches the device, and a Code session that started earlier can still update plugins. A user can turn the updates back on by setting [`FORCE_AUTOUPDATE_PLUGINS`](https://code.claude.com/docs/en/env-vars) in their own Claude Code settings.
+The [Restricted and Locked down profiles](/docs/third-party/claude-desktop/security-profiles) each set at least one of these keys. A key applies to Code sessions that start after it reaches the device, and a Code session that started earlier can still update plugins. A user can turn the updates back on by setting [`FORCE_AUTOUPDATE_PLUGINS`](https://code.claude.com/docs/en/env-vars) in their own Claude Code settings.
 
 > [accordion] Stop plugin updates without the other effects
 >
-> Set `DISABLE_AUTOUPDATER` to `1` in the `env` block of [Claude Code's managed settings](https://code.claude.com/docs/en/settings#settings-files). Where a user also runs Claude Code in a terminal on the device, this setting stops Claude Code's own updates and plugin updates in the terminal too. In the same managed settings, set `parentSettingsBehavior` to `"merge"`, because otherwise Claude Code [ignores the policy that Claude Desktop supplies](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings). A user's `FORCE_AUTOUPDATE_PLUGINS` also overrides `DISABLE_AUTOUPDATER`.
+> Set `DISABLE_AUTOUPDATER` to `1` in the `env` block of [Claude Code's managed settings](https://code.claude.com/docs/en/settings#settings-files). Where a user also runs Claude Code in a terminal on the device, this setting stops Claude Code's own updates and plugin updates in the terminal too. A user's `FORCE_AUTOUPDATE_PLUGINS` also overrides `DISABLE_AUTOUPDATER`.
+>
+> New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 >
 > If your organization uses the Enterprise Admin Console and lets developers sign in from Claude Code, these managed settings make Claude Code in the terminal and in VS Code ignore your console settings on the device. In that case, use one of the Claude Desktop keys instead, or follow [Keep managed settings beside the console](/docs/third-party/claude-desktop/admin-console-claude-code-reference#keep-managed-settings-beside-the-console).
 
@@ -60503,7 +60526,7 @@ Also [test Auto mode checks](/docs/third-party/claude-desktop/gateway-auto-mode#
 
 If your gateway requires a TLS client certificate (mutual TLS, or mTLS), each device needs a certificate in two places. The app uses the operating system's certificate store for its own requests, such as **Test connection**. Sessions run on Claude Code, which reads the certificate and its private key from files.
 
-For Code sessions over SSH or in Windows Subsystem for Linux (WSL), also [give Claude Code a certificate](https://code.claude.com/docs/en/network-config#mtls-authentication) on the SSH host or in the WSL distribution. Before you create Claude Code managed settings on either one, see how to [keep Claude Desktop's restrictions with `parentSettingsBehavior`](/docs/third-party/claude-desktop/code#merge-the-two-policies).
+For Code sessions over SSH or in Windows Subsystem for Linux (WSL), also [give Claude Code a certificate](https://code.claude.com/docs/en/network-config#mtls-authentication) on the SSH host or in the WSL distribution. If you use managed settings, follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings), because new managed settings can replace Claude Desktop's policy, including the sandbox.
 
 On each device:
 
@@ -60523,10 +60546,9 @@ On each device:
    }
    ```
 
-   * **The device has no Claude Code managed settings yet**: include `parentSettingsBehavior`, or Claude Code ignores the sandbox and the other [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies. On Windows, a new file also [blocks WSL sessions until you allow them](/docs/third-party/claude-desktop/ssh-access#add-a-key-to-claude-code-managed-settings).
-   * **The device already has Claude Code managed settings**: add the two variables to those settings, and leave `parentSettingsBehavior` as it is.
-   * **Developers sign in to the Enterprise Admin Console from Claude Code**: also [name your organization in the managed settings](/docs/third-party/claude-desktop/admin-console-claude-code-reference#keep-managed-settings-beside-the-console), or Claude Code in the terminal and in VS Code ignores your console settings.
-   * **The private key is encrypted**: also set `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE`. The settings hold the passphrase in plain text that the device's users can read.
+   In a device's first managed settings, include `parentSettingsBehavior`, or they can replace Claude Desktop's policy, including the sandbox. In existing settings, leave that key as it is. Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
+
+   If the private key is encrypted, also set `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE`. The settings hold the passphrase in plain text that the device's users can read.
 
 4. Configure the app for [an API key or a helper](#configure-the-app) or for [single sign-on](/docs/third-party/claude-desktop/gateway-sso#set-up-single-sign-on), then click **Apply Changes** and **Save & Restart**. The app presents the certificate only after you apply the gateway's address. If the app is already configured, quit and reopen it.
 
@@ -61224,8 +61246,7 @@ By default, a Code session compacts at an auto-compact window that Anthropic tun
 
 To let Code sessions use the full 1M tokens, add a `modelSettings` entry for each model version to [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) on each device. For the entry's format, see [Compaction near 400K on a 1M model](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model).
 
-* **The device already has Claude Code managed settings**: add the entries to those settings, and leave [`parentSettingsBehavior`](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) as it is, set or unset.
-* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 On Claude Desktop versions earlier than 18.19841.1, a Code session on these models compacts near the [context window that the session assumes](#the-context-window-that-a-session-assumes).
 
@@ -61239,8 +61260,7 @@ If the model behind the ID accepts 1M-token requests, follow [Use the 1M context
 
 On each device, set [`CLAUDE_CODE_MAX_CONTEXT_TOKENS`](https://code.claude.com/docs/en/model-config#which-ids-claude_code_max_context_tokens-applies-to) to the window in tokens, such as `500000`, in the `env` block of [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files). The variable changes the window only where a session would assume 200K tokens for an ID that the session doesn't recognize. The variable does that for every ID of that kind on the device, so use the smallest window among the models behind those IDs.
 
-* **The device already has Claude Code managed settings**: add the variable to those settings, and leave [`parentSettingsBehavior`](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) as it is, set or unset.
-* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 
 # LLM gateway requirements
@@ -61388,10 +61408,9 @@ To turn off tool search and the beta features, apart from the provider's [Auto m
 
 On Claude API, Google Cloud's Agent Platform, Amazon Bedrock, and Amazon Bedrock Mantle deployments with no custom base URL, tool search is on by default from Claude Desktop 1.49585.0 and `toolSearchEnabled` isn't needed. These versions leave Claude Code's experimental beta features on for those providers. On Google Cloud's Agent Platform, tool search applies to Claude 4.5 and later models. Tool search is also on by default on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
 
-To turn tool search off on these deployments, set `ENABLE_TOOL_SEARCH` to `false` in the `env` block of [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) on the device:
+To turn tool search off on these deployments, set `ENABLE_TOOL_SEARCH` to `false` in the `env` block of [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) on the device.
 
-* **The device already has Claude Code managed settings**: add the variable to those settings, and leave [`parentSettingsBehavior`](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) as it is, set or unset.
-* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 On earlier app versions, these providers also have tool search off by default, and `toolSearchEnabled` turns it on.
 
@@ -62089,9 +62108,9 @@ Deliver the hook in Claude Code managed settings or in a plugin. Either way, it 
 
 > [tab] Claude Code managed settings
 >
-> 1. Write the hooks under the [`hooks`](https://code.claude.com/docs/en/settings-reference#hooks) key of the Claude Code [managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) on each device.
+> 1. Write the hooks under the [`hooks`](https://code.claude.com/docs/en/settings-reference#hooks) key of the Claude Code [managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings).
 > 2. Put the hooks' scripts on the device, where users can't change them.
-> 3. If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies.
+> 3. Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings) to deploy the hooks to each device, because new managed settings can replace Claude Desktop's policy, including the sandbox.
 > 4. If Code sessions get server-managed settings or a Claude apps gateway's `code` settings, add the hooks to those settings too, because the sessions follow those settings by default.
 >
 > A user's `disableAllHooks` setting doesn't stop these hooks.
@@ -62162,14 +62181,14 @@ This example turns off users' hooks and keeps one plugin's hooks:
 
 Replace `acme-internal` with the `name` in your marketplace's `marketplace.json`, and `prompt-guard` with the plugin's name in that file. Keep the plugin's files in the marketplace repository, under a [relative `source` path](/docs/third-party/claude-desktop/plugin-marketplaces#create-the-marketplace-repository). For other marketplace source types, and for the git credentials that a private repository needs, see [Require a marketplace and its plugins](https://code.claude.com/docs/en/plugins/org#require-a-marketplace-and-its-plugins).
 
-* **Keep `parentSettingsBehavior` if these are the device's first Claude Code managed settings.** Without it, Claude Code ignores the sandbox and the other [managed policy](/docs/third-party/claude-desktop/code-keys#applied-as-managed-policy) values that Claude Desktop supplies, except in a Code session that gets [`code` settings from a Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab).
+* **Keep `parentSettingsBehavior` if these are the device's first Claude Code managed settings.** Without it, the settings can replace Claude Desktop's policy, including the sandbox.
 * **Keep `extraKnownMarketplaces` even if the marketplace is already in `allowedPluginMarketplaces`.** Claude Code [ignores the copy that Claude Desktop delivers](https://code.claude.com/docs/en/plugins/loading#name-conflicts) of a plugin named in `enabledPlugins`, so without the entry the plugin doesn't load. Claude Code's own clone follows a branch or tag, not the commit that you pinned for Claude Desktop.
 * **Keep `CLAUDE_CODE_SYNC_PLUGIN_INSTALL`.** Without it, a session can start without the plugin's hooks. With it, each new task and Chat conversation clones the marketplace before its first reply, so keep the repository small.
 * **If [`userPluginMarketplacesEnabled`](/docs/third-party/claude-desktop/extensions#controlling-user-extensions) is `false`**, or the managed settings already have a `strictKnownMarketplaces` list, also add the same `source` object to [`strictKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#strictknownmarketplaces) in this file, or Claude Code refuses the marketplace. That list [replaces the one that Claude Desktop supplies](https://code.claude.com/docs/en/managed-settings#let-an-embedding-host-add-policy).
 
 **2. Deploy the settings**
 
-Deploy the file to [Claude Code's policy locations](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy), not to [Claude Desktop's](/docs/third-party/claude-desktop/configuration-format#where-claude-desktop-reads-configuration-on-a-device). If the device or host already has Claude Code managed settings, add the keys to them and leave their `parentSettingsBehavior` as it is.
+Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings) on each device or host.
 
 If Code sessions get server-managed settings or a Claude apps gateway's `code` settings, add the keys to those settings too, and leave their `parentSettingsBehavior` as it is. By default, those sessions ignore the device's file, so the file doesn't stop users' hooks in them. Those settings also apply to Claude Code outside Claude Desktop, such as in the terminal.
 
@@ -63165,7 +63184,7 @@ A value of `1` or more also lets users save approvals in scheduled tasks [for ot
 
 In Claude Desktop 19.28495.1 or later, in a Code session, a tool of a remote server that Claude Desktop connects can run as a background job: Claude ends its turn, and starts a new turn by itself when the job ends.
 
-To turn these jobs off, set `CLAUDE_CODE_DISABLE_MCP_TASKS` to `1` under `env` in Claude Code [managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings). If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the policy that Claude Desktop supplies.
+To turn these jobs off, set `CLAUDE_CODE_DISABLE_MCP_TASKS` to `1` under `env` in Claude Code [managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings). New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 ## MCP Apps
 
@@ -63521,7 +63540,12 @@ If the entry fails any of these requirements, Claude Desktop doesn't load the en
 
 For Microsoft Entra ID, write the scope in full. That is the Application ID URI shown under **Expose an API** on the app registration that represents the server's API, a slash, and the scope name, for example `api://<api-app-id>/<scope-name> offline_access`. Microsoft Entra ID treats a scope with no such prefix as a [Microsoft Graph scope](https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc), so the server could receive a token for Microsoft Graph.
 
-To check that a device applies the setting, go to **Plugins > Your plugins > Show all** in Claude Desktop on a device where the server isn't connected yet, and click **Connect** for the server. When sign-in opens in the system browser, the `opening authorize URL` line of `main.log`, in the [logs directory](/docs/third-party/claude-desktop/data-storage#where-data-lives), records `resourceParameter: 'not sent: oauth.omitResource is true for this server'`. If the line records another value or has no `resourceParameter`, the device isn't applying the setting. Restart Claude Desktop so that it picks up the [configuration update](/docs/third-party/claude-desktop/admin-console#configuration-updates), and check its version against the release that the [configuration changelog](/docs/third-party/claude-desktop/configuration-changelog) lists for `omitResource`.
+To check that a device applies the setting:
+
+1. Go to **Plugins > Your plugins > Show all** in Claude Desktop on a device where the server isn't connected yet, and click **Connect** for the server.
+2. When sign-in opens in the system browser, check that the `opening authorize URL` line of `main.log`, in the [logs directory](/docs/third-party/claude-desktop/data-storage#where-data-lives), records `resourceParameter: 'not sent: oauth.omitResource is true for this server'`.
+
+If the line records another value or has no `resourceParameter`, the device isn't applying the setting. Restart Claude Desktop so that it picks up the [configuration update](/docs/third-party/claude-desktop/admin-console#configuration-updates), and check its version against the release that the [configuration changelog](/docs/third-party/claude-desktop/configuration-changelog) lists for `omitResource`.
 
 ## Settings for common servers
 
@@ -63606,7 +63630,7 @@ Before you start, install Claude Desktop on an admin workstation; see [Installat
 
 Launch Claude Desktop. **Do not sign in or create an Anthropic account**; stay on the login screen. From the macOS menu bar (or on Windows and Linux, the application menu ☰ in the top-left of the login screen), go to **Help → Troubleshooting → Enable Developer Mode**, then **Developer → Configure Third-Party Inference…** to open the [in-app configuration window](/docs/third-party/claude-desktop/in-app-configuration).
 
-The window is organized into sections in the left sidebar. Work through them in order; each maps to a group of [configuration keys](/docs/third-party/claude-desktop/configuration), and the window validates values as you enter them. For example sets of values, see [Recommended security profiles](/docs/third-party/claude-desktop/configuration#recommended-security-profiles).
+The window is organized into sections in the left sidebar. Work through them in order; each maps to a group of [configuration keys](/docs/third-party/claude-desktop/configuration), and the window validates values as you enter them. For example sets of values, see [Recommended security profiles](/docs/third-party/claude-desktop/security-profiles).
 
 [Unified Claude](/docs/third-party/claude-desktop/unified-claude#enabling-unified-claude) is on by default in current versions of Claude Desktop, even if your profile sets `chatTabEnabled`, `chatAdvancedFileAnalysisEnabled`, or `coworkTabEnabled` to `false`.
 
@@ -63787,7 +63811,10 @@ Claude Desktop on third-party (3P) builds the model picker in the Claude and Cod
 
 [`inferenceModels`](/docs/third-party/claude-desktop/configuration#inferencemodels) lists the models the picker offers. Write each entry with the exact model ID your provider expects, such as `us.anthropic.claude-sonnet-5` on Amazon Bedrock or `claude-sonnet-5` on Google Cloud's Agent Platform. The first entry is the default model. New chats, tasks, and Code sessions start on the default model until a user picks another model. To control whether a user's choice carries over to later conversations and sessions, see [Start every conversation on the default model](#start-every-conversation-on-the-default-model).
 
-If you leave `inferenceModels` unset and your provider and credential kind support [model discovery](/docs/third-party/claude-desktop/configuration#modeldiscoveryenabled), Claude Desktop fills the picker from the provider's model list at launch. The first discovered model is then the default model. The exceptions are the [Claude API](/docs/third-party/claude-desktop/claude-api), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On those providers, the default model is Claude Code's default model, and the picker lists that model first. Anthropic's [model catalog](/docs/third-party/claude-desktop/configuration#modelcatalogenabled) names that model, and where the catalog is turned off or the Enterprise Admin Console manages the device, the copy that ships with the app does. Before Claude Desktop 19.28495.1, a device that the Enterprise Admin Console managed used the first discovered model.
+If you leave `inferenceModels` unset and your provider and credential kind support [model discovery](/docs/third-party/claude-desktop/configuration#modeldiscoveryenabled), Claude Desktop fills the picker from the provider's model list at launch. The default model then differs by provider:
+
+* **The [Claude API](/docs/third-party/claude-desktop/claude-api), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed)**: the default model is Claude Code's default model, and the picker lists that model first. Anthropic's [model catalog](/docs/third-party/claude-desktop/configuration#modelcatalogenabled) names that model, and where the catalog is turned off or the Enterprise Admin Console manages the device, the copy that ships with the app does. Before Claude Desktop 19.28495.1, a device that the Enterprise Admin Console managed used the first discovered model.
+* **Other providers**: the first discovered model is the default model
 
 Each entry is either a model ID string or an object. In an object, `name` holds the model ID and every other field is optional. These optional fields change how the picker shows the model:
 
@@ -64757,10 +64784,7 @@ See Claude Code's [network configuration](https://code.claude.com/docs/en/networ
 }
 ```
 
-The example also sets `parentSettingsBehavior` to `"merge"`. Without `"merge"`, Claude Code managed settings make Claude Code ignore Claude Desktop's policy (network and filesystem sandbox, allowed MCP servers), except in a Code session that gets [`code` settings from a Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab). [Claude Code in Claude Desktop on 3P](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) explains the exception and the merge behavior. Find the case that fits the device:
-
-* **No Claude Code managed settings on the device yet**: set `parentSettingsBehavior` to `"merge"` in the settings that you create, as the example does, even if they only set proxy variables.
-* **Claude Code managed settings already on the device**: add the variables to those settings and leave `parentSettingsBehavior` as it is, set or unset. Changing it changes how those settings combine with the policy that Claude Desktop supplies.
+In a device's first managed settings, include `parentSettingsBehavior`, or they can replace Claude Desktop's policy, including the sandbox. In existing settings, leave that key as it is. Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 `NO_PROXY` matching in the agent follows these rules:
 
@@ -64800,7 +64824,7 @@ On macOS, if the agent's inference requests or remote MCP connections fail certi
 
 2. Put the file at a path that every user of the device can read and only administrators can change.
 
-3. Set `NODE_EXTRA_CA_CERTS` to that path in the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings). If the device already has Claude Code managed settings, add the entry to them.
+3. Set `NODE_EXTRA_CA_CERTS` to that path in the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings). Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
    ```json /Library/Application Support/ClaudeCode/managed-settings.json theme={null}
    {
@@ -64819,7 +64843,7 @@ On macOS, `curl` and `git` commands in a local Code session don't read `NODE_EXT
 
 1. Create a file that holds the contents of `/etc/ssl/cert.pem` followed by every private CA certificate that `curl`, `git`, `pip`, and Python's `requests` library need. After step 3, those tools use this file in place of a CA file named in git's `http.sslCAInfo` setting, in pip's own settings, or on a `requests` session.
 2. Store the file under `/Library/Application Support/ClaudeCode/`, where every user of the device can read it and only administrators can change it.
-3. In the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), set both `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the file's path. If the device has no such settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, as in the example above. Without it, Claude Code ignores Claude Desktop's sandbox limits and list of allowed MCP servers. If the settings exist already, leave `parentSettingsBehavior` as it is.
+3. In the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), set both `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the file's path. New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 4. Quit and reopen Claude Desktop.
 
 ## Troubleshoot
@@ -65518,7 +65542,7 @@ Anthropic's BAA doesn't cover Claude Desktop on Claude Platform on AWS or Claude
 
 > [card] [Configuration reference](/docs/third-party/claude-desktop/configuration)
 >
-> Every managed-configuration key, what it does, and recommended security profiles.
+> Every managed-configuration key and what it does.
 
 > [card] [Extensions](/docs/third-party/claude-desktop/extensions)
 >
@@ -66045,6 +66069,74 @@ These keys control scheduled tasks for your organization:
 * [`mcpScheduledTaskApprovalLifetimeDays`](/docs/third-party/claude-desktop/configuration#mcpscheduledtaskapprovallifetimedays): sets how many days a task's approvals of connector tools and file deletion last. For its values and the approvals that it doesn't cover, see [Tool approvals on scheduled tasks](/docs/third-party/claude-desktop/configuration#tool-approvals-on-scheduled-tasks).
 
 
+# Recommended security profiles
+Source: https://claude.com/docs/third-party/claude-desktop/security-profiles
+
+Start your Claude Desktop on 3P configuration from a Standard, Restricted, or Locked down example, and see which connections remain when locked down.
+
+A security profile is a set of [configuration keys](/docs/third-party/claude-desktop/configuration) that an administrator can start from for Claude Desktop on third-party (3P). These profiles are examples, not built-in presets. Adjust them for your environment, and add the inference-provider keys for your cloud to the profile you choose.
+
+On a Claude apps gateway, and before Claude Desktop 19.28495.0, write `allowedEgressHosts` under its [earlier name](/docs/third-party/claude-desktop/configuration#earlier-names-of-six-keys), `coworkEgressAllowedHosts`.
+
+## Standard profile
+
+Recommended for most enterprise deployments. Telemetry and auto-updates stay on so Anthropic can diagnose issues and ship fixes; users can extend Claude Desktop with their own connectors.
+
+| Key | Value |
+| - | - |
+| [`deploymentOrganizationUuid`](/docs/third-party/claude-desktop/configuration#deploymentorganizationuuid) | `<your-org-uuid>` |
+| [`autoUpdaterEnforcementHours`](/docs/third-party/claude-desktop/configuration#autoupdaterenforcementhours) | `24` |
+| [`isDesktopExtensionSignatureRequired`](/docs/third-party/claude-desktop/configuration#isdesktopextensionsignaturerequired) | `true` |
+| [`otlpEndpoint`](/docs/third-party/claude-desktop/configuration#otlpendpoint) | `<your-collector>` |
+
+## Restricted profile
+
+For regulated environments that need to control what users can connect Claude Desktop to, while keeping Anthropic supportability.
+
+| Key | Value |
+| - | - |
+| [`deploymentOrganizationUuid`](/docs/third-party/claude-desktop/configuration#deploymentorganizationuuid) | `<your-org-uuid>` |
+| [`deploymentMode`](/docs/third-party/claude-desktop/configuration#deploymentmode) | `3p` |
+| [`disableDeploymentModeChooser`](/docs/third-party/claude-desktop/configuration#disabledeploymentmodechooser) | `true` |
+| [`disableNonessentialTelemetry`](/docs/third-party/claude-desktop/configuration#disablenonessentialtelemetry) | `true` |
+| [`disableNonessentialServices`](/docs/third-party/claude-desktop/configuration#disablenonessentialservices) | `true` |
+| [`isLocalDevMcpEnabled`](/docs/third-party/claude-desktop/configuration#islocaldevmcpenabled) | `false` |
+| [`isDesktopExtensionEnabled`](/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) | `false` |
+| [`allowedWorkspaceFolders`](/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
+| [`allowedEgressHosts`](/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) | `["*.example.corp"]` |
+| [`otlpEndpoint`](/docs/third-party/claude-desktop/configuration#otlpendpoint) | `<your-collector>` |
+
+## Locked down profile
+
+For air-gapped or maximally restricted environments. **The app's own traffic goes only to your inference endpoint and OTLP collector**, plus `downloads.claude.ai` for the VM bundle and Claude CLI binary at session start unless you deploy the [offline installer](/docs/third-party/claude-desktop/offline-installation), plus GitHub and a repository's `origin` for Code sessions.
+
+* **Code sessions**: the app reads pull request status from GitHub with the user's own `gh` sign-in, and fetches from `origin`.
+* **Virtual machine**: Claude's virtual machine still [checks for its own updates](/docs/third-party/claude-desktop/firewall#updates-inside-the-virtual-machine) directly.
+* **Shell commands**: Code sessions on Windows, and on Linux without Claude Code's sandbox dependencies, [run shell commands unsandboxed](/docs/third-party/claude-desktop/code-sandbox#where-the-sandbox-runs), so those commands can reach any host your network allows. To prevent that, [turn off Code](/docs/third-party/claude-desktop/code#turn-off-code) on those devices.
+* **Logs and updates**: with this profile, Anthropic receives no telemetry or logs from the app and does not deliver updates, so your team owns log collection and update distribution.
+* **Conversation content**: on Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](/docs/third-party/claude-desktop/overview#data-handling-by-provider). The same is true on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
+
+| Key | Value |
+| - | - |
+| [`deploymentMode`](/docs/third-party/claude-desktop/configuration#deploymentmode) | `3p` |
+| [`disableDeploymentModeChooser`](/docs/third-party/claude-desktop/configuration#disabledeploymentmodechooser) | `true` |
+| [`disableEssentialTelemetry`](/docs/third-party/claude-desktop/configuration#disableessentialtelemetry) | `true` |
+| [`disableNonessentialTelemetry`](/docs/third-party/claude-desktop/configuration#disablenonessentialtelemetry) | `true` |
+| [`disableNonessentialServices`](/docs/third-party/claude-desktop/configuration#disablenonessentialservices) | `true` |
+| [`disableAutoUpdates`](/docs/third-party/claude-desktop/configuration#disableautoupdates) | `true` |
+| [`modelCatalogEnabled`](/docs/third-party/claude-desktop/configuration#modelcatalogenabled) | `false` |
+| [`isLocalDevMcpEnabled`](/docs/third-party/claude-desktop/configuration#islocaldevmcpenabled) | `false` |
+| [`isDesktopExtensionEnabled`](/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) | `false` |
+| [`skillCreationEnabled`](/docs/third-party/claude-desktop/configuration#skillcreationenabled) | `false` |
+| [`userPluginMarketplacesEnabled`](/docs/third-party/claude-desktop/configuration#userpluginmarketplacesenabled) | `false` |
+| [`userPluginUploadsEnabled`](/docs/third-party/claude-desktop/configuration#userpluginuploadsenabled) | `false` |
+| [`scheduledTasksEnabled`](/docs/third-party/claude-desktop/configuration#scheduledtasksenabled) | `false` |
+| [`disabledBuiltinTools`](/docs/third-party/claude-desktop/configuration#disabledbuiltintools) | `["WebSearch","WebFetch"]` |
+| [`allowedEgressHosts`](/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) | `[]` |
+| [`allowedWorkspaceFolders`](/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
+| [`otlpEndpoint`](/docs/third-party/claude-desktop/configuration#otlpendpoint) | `<your-collector>` |
+
+
 # Control SSH connections and file downloads
 Source: https://claude.com/docs/third-party/claude-desktop/ssh-access
 
@@ -66080,7 +66172,7 @@ For example, these keys in [Claude Desktop's Linux configuration file](/docs/thi
 
 ### Connections in Claude Code managed settings
 
-On devices where users applied the configuration locally, [add `sshConfigs` to Claude Code's managed settings](#add-a-key-to-claude-code-managed-settings). If you put the key in Claude Desktop's own profile, registry policy, or Linux file, the app [stops reading the configuration that users applied](/docs/third-party/claude-desktop/mdm#update-keys-and-managed-precedence).
+On devices where users applied the configuration locally, [add `sshConfigs` to Claude Code's managed settings](/docs/third-party/claude-desktop/code-managed-settings). If you put the key in Claude Desktop's own profile, registry policy, or Linux file, the app [stops reading the configuration that users applied](/docs/third-party/claude-desktop/mdm#update-keys-and-managed-precedence).
 
 * **Connections from both sources**: the environment picker shows Claude Code's connections and those in your Claude Desktop configuration. Where two have the same `id`, it shows the Claude Desktop one.
 * **Invalid entries**: one invalid entry makes Claude Code drop the whole [`sshConfigs`](https://code.claude.com/docs/en/settings-reference#sshconfigs) key from that file or policy, and the app shows no message. The other keys, including `disableDesktopLocalSessions`, still apply.
@@ -66094,22 +66186,15 @@ To turn off Code sessions that run on the device:
 3. Set [`disableDesktopLocalSessions`](/docs/third-party/claude-desktop/configuration#disabledesktoplocalsessions) to `true`. Choose the place by how devices get their configuration:
    * **Device management**: set the key alongside your other Claude Desktop settings.
    * **A bootstrap server or the Enterprise Admin Console**: set the key in the server's response or in the console. That configuration replaces the value from device management, even where it leaves the key out.
-   * **Applied locally by users**: add [Claude Code's key of the same name](https://code.claude.com/docs/en/settings-reference#disabledesktoplocalsessions) to [Claude Code's managed settings](#add-a-key-to-claude-code-managed-settings).
+   * **Applied locally by users**: add [Claude Code's key of the same name](https://code.claude.com/docs/en/settings-reference#disabledesktoplocalsessions) to [Claude Code's managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 If you set the key in both Claude Desktop's configuration and Claude Code's managed settings, `true` in either one turns local Code sessions off.
 
-### Add a key to Claude Code managed settings
-
-Put the key in a Claude Code [managed-settings file or OS policy](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy) on the device:
-
-* **If the device already has Claude Code managed settings**: add the key to those and leave `parentSettingsBehavior` as it is (set or unset).
-* **If the device has none yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create. Otherwise, they [replace the policy that Claude Desktop supplies](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) to Claude Code on the device.
-
-If you create a managed-settings file on Windows, users lose Windows Subsystem for Linux (WSL) sessions until you [allow them](https://code.claude.com/docs/en/admin-setup#wsl-sessions-in-claude-code-desktop) with the [`disableWslSessions`](/docs/third-party/claude-desktop/configuration#disablewslsessions) registry value, which is an [app-behavior key](/docs/third-party/claude-desktop/mdm#update-keys-and-managed-precedence).
+New Claude Code managed settings can replace Claude Desktop's policy, including the sandbox. To put a key in those settings, follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 ## Turn off scripts in HTML previews
 
-In Claude Desktop 19.56994.0 or later, most HTML files open as a preview by default, so a page's scripts run as soon as the user opens the file. To keep HTML previews in SSH remote sessions from running the scripts in the previewed file, set [`disableRemotePreviewScripts`](https://code.claude.com/docs/en/desktop#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) to `true` on the device. Follow [Add a key to Claude Code managed settings](#add-a-key-to-claude-code-managed-settings).
+In Claude Desktop 19.56994.0 or later, most HTML files open as a preview by default, so a page's scripts run as soon as the user opens the file. To keep HTML previews in SSH remote sessions from running the scripts in the previewed file, set [`disableRemotePreviewScripts`](https://code.claude.com/docs/en/desktop#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) to `true` on the device. Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 ## Change the allowlist
 
@@ -66713,12 +66798,11 @@ The `Notification` hook doesn't run for a [tool call that is waiting for Claude 
 
 To cover every user, put the alert hooks in the host's [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) (`/etc/claude-code/managed-settings.json` on Linux).
 
-* **If the host already has managed settings**: add the hooks to them. Leave [`parentSettingsBehavior`](https://code.claude.com/docs/en/settings-reference#parentsettingsbehavior) as it is (set or unset).
-* **If the host has none yet**: also set `parentSettingsBehavior` to `"merge"` in the managed settings that you create.
+Follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings) on the host.
 
 > [!WARNING]
 >
-> By default, Claude Code managed settings on the host replace [the policy that Claude Desktop supplies](/docs/third-party/claude-desktop/ssh-policy#managed-configuration-on-the-remote-host), even if they hold only hooks. With `"merge"`, Claude Desktop's policy still applies, layered under the host's own policy.
+> By default, Claude Code managed settings on the host replace [the policy that Claude Desktop supplies](/docs/third-party/claude-desktop/ssh-policy#managed-configuration-on-the-remote-host), even if they hold only hooks. With `parentSettingsBehavior` set to `"merge"`, Claude Desktop's policy still applies, layered under the host's own policy.
 
 ## Limit how long engines run with no connection
 
@@ -67203,7 +67287,7 @@ Set one of these keys to `true`. For a host where no hook from any part of a cop
 Before you deploy a key, check the following:
 
 * **Managed hooks**: `disableAllHooks` also stops the hooks in the managed settings of the device or host where you set it.
-* **Your Claude Desktop policy**: in a [device's](/docs/third-party/claude-desktop/ssh-access#add-a-key-to-claude-code-managed-settings) or a host's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](/docs/third-party/claude-desktop/ssh-policy#managed-configuration-on-the-remote-host). Where managed settings exist already, add the key to them and leave `parentSettingsBehavior` as it is.
+* **Your Claude Desktop policy**: new managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 * **Running sessions**: a change to one of these keys on a device, or to `disableSideloadFlags` on a host, applies only to sessions that start after it. To stop the hooks of a session that is already running, [end its engine on the host](/docs/third-party/claude-desktop/ssh-disconnects#when-an-idle-engine-ends).
 
 > [!WARNING]
@@ -67254,7 +67338,7 @@ When a user starts a remote session with **Worktree** turned on, Claude Desktop 
 The hook runs as the SSH user, outside the [sandbox](/docs/third-party/claude-desktop/ssh-policy#sandbox-status-on-the-remote-host), so check the [hooks](https://code.claude.com/docs/en/hooks#configuration) on your hosts before devices update. To turn the hook off:
 
 * **For every host**: add `EnterWorktree` to [`disabledBuiltinTools`](/docs/third-party/claude-desktop/configuration#disabledbuiltintools) in Claude Desktop's configuration.
-* **For one host**: set `disableAllHooks` in the host's Claude Code managed settings. If these are the host's first managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](/docs/third-party/claude-desktop/ssh-policy#managed-configuration-on-the-remote-host).
+* **For one host**: set `disableAllHooks` in the host's Claude Code managed settings. New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 
 Claude Desktop doesn't run the hook in cases such as these:
 
@@ -67278,7 +67362,7 @@ With Claude Desktop 19.9903.1 or later, in **Auto mode**, a hook in the header o
 >
 > 1. Check what the hook approves. After you move it, the hook runs in every session that loads it, not only after the skill or sub-agent starts.
 > 2. If the hook also denies or asks, split it and move only the part that approves, because [some sessions](#when-plugin-hooks-stay-on-the-device) run a plugin without its `hooks` directory.
-> 3. Move the hook to its plugin's `hooks` directory, within the [limits on plugin hooks](#plugin-hooks-on-the-remote-host), or to a [settings file on the host](/docs/third-party/claude-desktop/ssh-disconnects#alert-the-user-with-hooks-on-the-host). In a host's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](/docs/third-party/claude-desktop/ssh-policy#managed-configuration-on-the-remote-host).
+> 3. Move the hook to its plugin's `hooks` directory, within the [limits on plugin hooks](#plugin-hooks-on-the-remote-host), or to a [settings file on the host](/docs/third-party/claude-desktop/ssh-disconnects#alert-the-user-with-hooks-on-the-host). If you use managed settings, follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings), because new managed settings can replace Claude Desktop's policy, including the sandbox.
 > 4. Take the moved hook out of the header. Once the skill has started, a copy that stays in the header runs in place of the plugin's copy, and its approval doesn't count.
 
 
@@ -68508,7 +68592,7 @@ Data handling at the inference endpoint depends on the provider. For Google Clou
 
 ## Turn off connections to Anthropic
 
-Each of these connections has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device. Before you set the keys, check [where the telemetry keys apply](#where-the-telemetry-keys-apply) and the [effect on support](#essential-telemetry). For a complete configuration, see the [Locked down profile](/docs/third-party/claude-desktop/configuration#recommended-security-profiles).
+Each of these connections has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device. Before you set the keys, check [where the telemetry keys apply](#where-the-telemetry-keys-apply) and the [effect on support](#essential-telemetry). For a complete configuration, see the [Locked down profile](/docs/third-party/claude-desktop/security-profiles#locked-down-profile).
 
 | Connection | What it carries | Key that turns it off |
 | - | - | - |
@@ -68546,7 +68630,7 @@ An app that receives its configuration from the [Enterprise Admin Console](/docs
 * **Sign-in**: the app contacts `claude.ai` when the user signs in. For the other sign-in hosts, see [Required hosts](/docs/third-party/claude-desktop/admin-console#required-hosts).
 * **Usage analytics**: while the organization's **Report desktop usage to this organization** switch is on, the app also sends [usage analytics](/docs/third-party/claude-desktop/admin-console-analytics#usage-analytics) counts to `api.anthropic.com` every few minutes during use
 
-Some connections to other hosts also remain. The virtual machine of tasks [checks for its own updates](/docs/third-party/claude-desktop/firewall#updates-inside-the-virtual-machine) directly, and the [Locked down profile](/docs/third-party/claude-desktop/configuration#recommended-security-profiles) names the hosts that the app reaches for Code sessions.
+Some connections to other hosts also remain. The virtual machine of tasks [checks for its own updates](/docs/third-party/claude-desktop/firewall#updates-inside-the-virtual-machine) directly, and the [Locked down profile](/docs/third-party/claude-desktop/security-profiles#locked-down-profile) names the hosts that the app reaches for Code sessions.
 
 ### Connections that optional features add
 
@@ -68856,7 +68940,7 @@ To capture user prompts and redact model response text, set `OTEL_LOG_ASSISTANT_
 Check these points before you deploy the setting:
 
 * **Where to set it**: in the highest-priority Claude Code managed settings on the device, not in a per-user Windows registry policy. See **More detail** under [`otlpContentCapture`](/docs/third-party/claude-desktop/configuration#otlpcontentcapture).
-* **No Claude Code managed settings on the device yet**: also set `parentSettingsBehavior` to `"merge"` in the settings you create, or Claude Code can drop the restrictions that Claude Desktop passes to it
+* **Your Claude Desktop policy**: new managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings)
 * **Background agents in Code sessions**: when an agent that Claude runs in the background finishes, Claude Code passes the agent's final response back to the conversation as a prompt. With the variable set to `0`, the `user_prompt` event for that prompt holds `<REDACTED>` in place of the text. The prompt's trace span does the same when [traces](#traces-beta) are on. Before Claude Desktop 5.11492.5, your collector can receive the text in the event and on the span. Sessions in the Claude tab don't run agents in the background.
 * **Agents in Auto mode**: in [**Auto mode**](/docs/third-party/claude-desktop/configuration#automodeenabled), an agent passes its final response back as a tool input, whether it runs in the foreground or the background. With `toolDetails` listed, the [`tool_result`](/docs/cowork/monitoring#tool-result-event) event for that call holds the response, whole or in part, even with the variable set to `0`. New Code sessions start in **Auto mode** by default.
 * **Other text that Claude writes**: the variable doesn't redact other text from Claude. For example, with `toolDetails` listed, a `tool_result` event holds the input that Claude wrote for the tool, whole or in part. Some of Claude's text also arrives as a prompt in a `user_prompt` event, such as a message that Claude sends from one Code session to another.
@@ -69643,11 +69727,13 @@ To check each key's value and whether the provider settings are valid, see [Veri
 
 ### Credentials files that Claude refuses
 
-Claude Desktop 18.57950.2 and later check a credentials file before using it. Claude refuses a file whose `token_url` or `service_account_impersonation_url` is outside Google's own services, or whose `universe_domain` isn't `googleapis.com`. Requests then fail, and the error's details include `This Google credential was refused`. Claude accepts the files that Google's own tools write, and the address in `credential_source.url` can be your identity provider's. On macOS and Linux, Claude doesn't check a file that only root can change, in folders that only root can write.
+Claude Desktop 18.57950.2 and later check a credentials file before using it. Claude refuses a file whose `token_url` or `service_account_impersonation_url` is outside Google's own services, or whose `universe_domain` isn't `googleapis.com`. Requests then fail, and the error's details include `This Google credential was refused`.
+
+Claude accepts the files that Google's own tools write, and the address in `credential_source.url` can be your identity provider's. On macOS and Linux, Claude doesn't check a file that only root can change, in folders that only root can write.
 
 If your file's `token_url` or `service_account_impersonation_url` names your organization's own host, do one of the following:
 
-* **List the host**: add the host to `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`, in the `env` of the [Claude Code managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) on the device. Separate several hosts with commas, and write a port other than 443 as `host:port`. For another `universe_domain`, add `sts.` followed by the domain. If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them.
+* **List the host**: add the host to `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`, in the `env` of the [Claude Code managed settings](/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) on the device. Separate several hosts with commas, and write a port other than 443 as `host:port`. For another `universe_domain`, add `sts.` followed by the domain. New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](/docs/third-party/claude-desktop/code-managed-settings).
 * **Use a credential helper**: set [`inferenceCredentialHelper`](/docs/third-party/claude-desktop/configuration#inferencecredentialhelper) in place of the file. Where [`inferenceCredentialKind`](/docs/third-party/claude-desktop/configuration#inferencecredentialkind) is set, change it to `helper-script`.
 
 
@@ -69887,7 +69973,7 @@ To remove a web tool from one part of the app and keep it in the other, write th
 
 With the web tools removed and `allowedEgressHosts` empty, commands in the agent's sandboxed shell reach no host other than those a [plugin declares for its command-line tool](#web-fetch). In Code sessions where [Claude Code's sandbox doesn't run](#how-the-egress-allowlist-applies-in-code-sessions), shell commands can reach any host your network allows.
 
-The agent can still read and write local files, run code against them, and call any MCP servers you've provisioned. See the [Locked down profile](/docs/third-party/claude-desktop/configuration#recommended-security-profiles).
+The agent can still read and write local files, run code against them, and call any MCP servers you've provisioned. See the [Locked down profile](/docs/third-party/claude-desktop/security-profiles#locked-down-profile).
 
 ## User settings for web tools
 

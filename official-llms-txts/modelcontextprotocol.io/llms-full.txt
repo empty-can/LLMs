@@ -20,9 +20,9 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 > Before starting, ensure your system meets these requirements:
 >
 > * macOS, Windows, or Linux computer
-> * Latest Python version installed
+> * Python 3.11 or higher installed
 > * Latest version of `uv` installed
-> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/))
+> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.4.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/))
 >
 > ## Setting Up Your Environment
 >
@@ -42,9 +42,6 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 > # Install required packages
 > uv add mcp anthropic python-dotenv
 >
-> # Remove boilerplate files
-> rm main.py
->
 > # Create our main file
 > touch client.py
 > ```
@@ -63,16 +60,13 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 > # Install required packages
 > uv add mcp anthropic python-dotenv
 >
-> # Remove boilerplate files
-> del main.py
->
 > # Create our main file
 > new-item client.py
 > ```
 >
 > ## Setting Up Your API Key
 >
-> You'll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 >
 > Create a `.env` file to store it:
 >
@@ -94,190 +88,308 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ### Imports and Setup
 >
-> First, let's set up our imports and the pieces the rest of the file shares:
+> First, let's set up our imports and constants in `client.py`:
 >
 > ```python theme={null}
 > import asyncio
+> import json
+> import os
+> import signal
 > import sys
->
-> from mcp import Client, StdioServerParameters
-> from mcp.client.stdio import stdio_client
-> from mcp_types import TextContent
+> from contextlib import AsyncExitStack
 >
 > from anthropic import Anthropic
 > from dotenv import load_dotenv
+> from mcp import Client, MCPError, StdioServerParameters
+> from mcp_types import CallToolResult, EmbeddedResource, ImageContent, Implementation, TextContent, TextResourceContents
 >
 > load_dotenv()  # load environment variables from .env
 >
-> MODEL = "claude-haiku-5-5"
+> ANTHROPIC_MODEL = "claude-haiku-5-5"
 > # The model thinks adaptively unless told otherwise, and max_tokens caps thinking
 > # plus the reply, so leave room for both.
 > MAX_TOKENS = 10000
 > MAX_TOOL_TURNS = 10
-> anthropic = Anthropic()
+> SYSTEM_PROMPT = "You are a helpful assistant. Use the available tools when they help answer the question."
+> # Image types the Messages API accepts.
+> SUPPORTED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/gif", "image/webp"}
 > ```
 >
-> `Client` is the single object your program talks to the server through. Listing the tools, calling one, reading a resource: each of those is a method on it.
+> `mcp_types` holds the protocol's types. It is installed along with `mcp`.
+>
+> ### Basic Client Structure
+>
+> Next, let's create the class that holds the connection and the conversation:
+>
+> ```python theme={null}
+> class MCPClient:
+>     def __init__(self):
+>         # Initialize session and client objects
+>         self.client: Client | None = None
+>         self.exit_stack = AsyncExitStack()
+>         self._anthropic: Anthropic | None = None
+>         self.tools: list[dict] = []
+>         self.messages: list[dict] = []
+>
+>     @property
+>     def anthropic(self) -> Anthropic:
+>         """Lazy-initialize Anthropic client when needed"""
+>         if self._anthropic is None:
+>             self._anthropic = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+>         return self._anthropic
+> ```
+>
+> `Client` is the single object your program talks to the server through. Listing the tools and calling one are both methods on it. `messages` holds the conversation, so Claude can answer follow-up questions.
+>
+> The methods in the following sections go inside the `MCPClient` class, so indent them one level when you add them.
 >
 > ### Server Connection Management
 >
-> Next, we'll work out which process to launch for a given server script:
+> Next, we'll add the method that connects to a server:
 >
 > ```python theme={null}
-> def server_params(server_script_path: str) -> StdioServerParameters:
->     """Describe the subprocess that runs an MCP server
+> async def connect_to_server(self, server_command: list[str]):
+>     """Connect to an MCP server
 >
 >     Args:
->         server_script_path: Path to the server script (.py or .js)
+>         server_command: The command that starts the server, and its arguments
 >     """
->     if server_script_path.endswith(".py"):
->         command = "python"
->     elif server_script_path.endswith(".js"):
->         command = "node"
->     else:
->         raise ValueError("Server script must be a .py or .js file")
+>     server_params = StdioServerParameters(command=server_command[0], args=server_command[1:])
 >
->     return StdioServerParameters(command=command, args=[server_script_path])
+>     # Client launches the command itself when given StdioServerParameters.
+>     # "auto", the SDK's default, probes server/discover, falling back to the
+>     # 2025-11-25 handshake.
+>     self.client = await self.exit_stack.enter_async_context(
+>         Client(
+>             server_params,
+>             mode="auto",
+>             client_info=Implementation(name="mcp-client-python", version="1.0.0"),
+>         )
+>     )
+>
+>     # The tools are listed once, here; this client doesn't follow later changes.
+>     response = await self.client.list_tools()
+>     self.tools = [
+>         {"name": tool.name, "description": tool.description, "input_schema": tool.input_schema}
+>         for tool in response.tools
+>     ]
+>     print(
+>         f"\nConnected over protocol {self.client.protocol_version} with tools:",
+>         [tool.name for tool in response.tools],
+>     )
 > ```
 >
-> `StdioServerParameters` is configuration, not a connection. `stdio_client()` turns it into a stdio transport, and `Client` opens that transport when you enter its `async with` block. We'll do both in `main()`.
+> `StdioServerParameters` describes the command that starts the server. Given one, `Client` launches the server as a subprocess, talks to it over stdio, and agrees a protocol version with it. The `AsyncExitStack` keeps the connection open after this method returns, until `cleanup` closes it.
+>
+> ### Converting Tool Results
+>
+> MCP and the Messages API use different content blocks, so a tool result has to be converted before it goes to Claude. Add this function above the `MCPClient` class:
+>
+> ```python theme={null}
+> def tool_result_content(result: CallToolResult) -> list[dict]:
+>     """Translate an MCP tool result into content for an Anthropic tool_result.
+>
+>     MCP and Anthropic content blocks differ, so each kind is converted. A kind
+>     the model cannot take becomes a placeholder rather than vanishing, so the
+>     model knows something was there.
+>     """
+>     content: list[dict] = []
+>     for block in result.content:
+>         if isinstance(block, TextContent):
+>             content.append({"type": "text", "text": block.text})
+>         elif isinstance(block, ImageContent) and block.mime_type in SUPPORTED_IMAGE_TYPES:
+>             content.append(
+>                 {
+>                     "type": "image",
+>                     "source": {"type": "base64", "media_type": block.mime_type, "data": block.data},
+>                 }
+>             )
+>         elif isinstance(block, EmbeddedResource) and isinstance(block.resource, TextResourceContents):
+>             content.append({"type": "text", "text": block.resource.text})
+>         else:
+>             content.append({"type": "text", "text": f"[unsupported result type: {block.type}]"})
+>
+>     content = [block for block in content if block.get("text") != ""]
+>     has_text = any(isinstance(block, TextContent) and block.text for block in result.content)
+>     if result.structured_content is not None and not has_text:
+>         content.append({"type": "text", "text": json.dumps(result.structured_content)})
+>
+>     return content
+> ```
+>
+> Text and supported images are passed on, and a text resource becomes its text. Anything else, such as audio, becomes a placeholder. Empty text is dropped, because the Messages API rejects empty text blocks. If a result has structured content but no text, Claude gets the structured content as JSON.
 >
 > ### Query Processing Logic
 >
 > Now let's add the core functionality for processing queries and handling tool calls:
 >
 > ```python theme={null}
-> async def process_query(client: Client, query: str) -> str:
+> async def process_query(self, query: str) -> str:
 >     """Process a query using Claude and available tools"""
->     messages = [
->         {
->             "role": "user",
->             "content": query
->         }
->     ]
->
->     tool_list = await client.list_tools()
->     available_tools = [{
->         "name": tool.name,
->         "description": tool.description,
->         "input_schema": tool.input_schema
->     } for tool in tool_list.tools]
+>     history_length = len(self.messages)
+>     self.messages.append({"role": "user", "content": query})
 >
 >     final_text = []
 >
->     # Initial Claude API call
->     response = anthropic.messages.create(
->         model=MODEL,
->         max_tokens=MAX_TOKENS,
->         messages=messages,
->         tools=available_tools
->     )
->
->     for _ in range(MAX_TOOL_TURNS):
->         # Process response and collect tool calls
->         tool_uses = []
->         for content in response.content:
->             if content.type == 'text':
->                 final_text.append(content.text)
->             elif content.type == 'tool_use':
->                 tool_uses.append(content)
->
->         if not tool_uses:
->             return "\n".join(final_text)
->
->         tool_results = []
->         for tool_use in tool_uses:
->             # Execute tool call
->             result = await client.call_tool(tool_use.name, tool_use.input)
->             final_text.append(f"[Calling tool {tool_use.name} with args {tool_use.input}]")
->
->             tool_results.append({
->                 "type": "tool_result",
->                 "tool_use_id": tool_use.id,
->                 "content": "\n".join(
->                     block.text
->                     for block in result.content
->                     if isinstance(block, TextContent)
->                 ),
->                 "is_error": result.is_error
->             })
->
->         # Replay the assistant turn as returned, then answer all of its
->         # tool calls in a single user message
->         messages.append({"role": "assistant", "content": response.content})
->         messages.append({"role": "user", "content": tool_results})
->
->         # Get next response from Claude
->         response = anthropic.messages.create(
->             model=MODEL,
+>     for turn in range(MAX_TOOL_TURNS + 1):
+>         response = self.anthropic.messages.create(
+>             model=ANTHROPIC_MODEL,
 >             max_tokens=MAX_TOKENS,
->             messages=messages,
->             tools=available_tools
+>             system=SYSTEM_PROMPT,
+>             messages=self.messages,
+>             tools=self.tools,
 >         )
 >
->     # The turn cap was hit. Keep the last response's text. If it asked for
->     # more tools, say they were not run.
->     final_text.extend(content.text for content in response.content if content.type == 'text')
->     if any(content.type == 'tool_use' for content in response.content):
->         final_text.append(f"[Stopped after {MAX_TOOL_TURNS} tool-use turns]")
+>         if response.stop_reason == "refusal":
+>             # Drop the refused query so a follow-up doesn't send it again.
+>             del self.messages[history_length:]
+>             final_text.append("[The model declined to answer; the query is not kept in history]")
+>             break
+>
+>         final_text.extend(content.text for content in response.content if content.type == "text")
+>
+>         if response.stop_reason == "max_tokens":
+>             final_text.append("[Reply cut off at the max_tokens limit]")
+>             break
+>         if response.stop_reason != "tool_use":
+>             # The API rejects an empty assistant message, so an empty reply isn't kept.
+>             if response.content:
+>                 self.messages.append({"role": "assistant", "content": response.content})
+>             break
+>         if turn == MAX_TOOL_TURNS:
+>             final_text.append(f"[Stopped after {MAX_TOOL_TURNS} tool-use turns]")
+>             break
+>
+>         tool_results = []
+>         for tool_use in (content for content in response.content if content.type == "tool_use"):
+>             final_text.append(f"[Calling tool {tool_use.name} with args {tool_use.input}]")
+>             try:
+>                 # call_tool validates the result against the declared schema.
+>                 result = await self.client.call_tool(tool_use.name, tool_use.input)
+>             except MCPError as error:
+>                 # A rejected call is the model's mistake to correct, so it goes
+>                 # back as a failed tool_result rather than ending the query.
+>                 # Every tool_use still needs a matching result.
+>                 final_text.append(f"[{tool_use.name} failed: {error}]")
+>                 tool_results.append(
+>                     {
+>                         "type": "tool_result",
+>                         "tool_use_id": tool_use.id,
+>                         "content": f"Tool call {tool_use.name} failed: {error}",
+>                         "is_error": True,
+>                     }
+>                 )
+>                 continue
+>
+>             # structured_content is data the application can use directly.
+>             if isinstance(result.structured_content, list):
+>                 final_text.append(f"[{tool_use.name} returned {len(result.structured_content)} items]")
+>
+>             tool_results.append(
+>                 {
+>                     "type": "tool_result",
+>                     "tool_use_id": tool_use.id,
+>                     "content": tool_result_content(result),
+>                     "is_error": bool(result.is_error),
+>                 }
+>             )
+>
+>         self.messages.append({"role": "assistant", "content": response.content})
+>         self.messages.append({"role": "user", "content": tool_results})
+>
 >     return "\n".join(final_text)
 > ```
 >
-> `call_tool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why we narrow to `TextContent` before reading `.text`. A tool that raises does not raise here: it answers with `is_error` set, and passing that flag on lets Claude read the message and try something else.
+> The method sends the conversation to Claude and loops while Claude asks for tools. Each turn replays the assistant message exactly as Claude returned it, thinking blocks included, and answers all of its `tool_use` blocks in a single user message. The Messages API rejects a conversation where those two do not line up.
 >
-> Each turn replays the assistant message exactly as Claude returned it, thinking blocks included, and answers every `tool_use` block of that turn in one user message. The Messages API rejects a conversation where those two do not line up. `tools` goes on every call so Claude can keep calling tools, and the loop runs until Claude answers without one or `MAX_TOOL_TURNS` is reached, at which point the client reports that it stopped.
+> `stop_reason` says why Claude stopped, and the client handles each case:
+>
+> * `tool_use`: Claude wants to call tools. The client runs them and continues the loop, for up to `MAX_TOOL_TURNS` rounds.
+> * `max_tokens`: the reply was cut off. The client shows the partial reply, says that it is incomplete, and doesn't keep it in the conversation.
+> * `refusal`: Claude declined to answer. The client says so, and removes the query from the conversation.
+> * Anything else, usually `end_turn`: the client treats the reply as complete.
+>
+> Without these checks, a refused or cut-off reply could look like an empty answer.
+>
+> A tool call can fail in two ways. If the tool itself fails, `call_tool` returns a result with `is_error` set. If the call doesn't go through, for example because the server rejects it or the connection closes, `call_tool` raises an `MCPError`. Both go back to Claude as a failed tool result, so it can correct itself and try again. If a result doesn't match the tool's output schema, `call_tool` raises a different error, which ends the query and is shown to the user.
 >
 > ### Interactive Chat Interface
 >
-> Now we'll add the chat loop:
+> Now we'll add the chat loop and cleanup functionality:
 >
 > ```python theme={null}
-> async def chat_loop(client: Client) -> None:
+> async def chat_loop(self):
 >     """Run an interactive chat loop"""
 >     print("\nMCP Client Started!")
->     print("Type your queries or 'quit' to exit.")
+>     print("Type your queries, 'clear' to forget the conversation, or 'quit' to exit.")
 >
 >     while True:
+>         # input() blocks, so keep it off the event loop.
 >         try:
 >             query = (await asyncio.to_thread(input, "\nQuery: ")).strip()
 >         except EOFError:
 >             break
 >
->         if query.lower() == 'quit':
+>         if query.lower() == "quit":
 >             break
+>         if not query:
+>             continue
+>         if query.lower() == "clear":
+>             self.messages.clear()
+>             print("\nConversation cleared.")
+>             continue
 >
+>         history_length = len(self.messages)
 >         try:
->             response = await process_query(client, query)
+>             response = await self.process_query(query)
 >             print("\n" + response)
 >         except Exception as e:
->             print(f"\nError: {e}")
+>             # Drop the failed query so a follow-up doesn't send it again.
+>             del self.messages[history_length:]
+>             print(f"\nError: {str(e)}")
+> ```
+>
+> ```python theme={null}
+> async def cleanup(self):
+>     """Clean up resources"""
+>     await self.exit_stack.aclose()
 > ```
 >
 > `input()` blocks, so it runs on a worker thread. That keeps the event loop free to service the connection while you type.
 >
 > ### Main Entry Point
 >
-> Finally, we'll add the main execution logic:
+> Finally, we'll add the main execution logic, outside the class:
 >
 > ```python theme={null}
-> async def main() -> None:
+> async def main():
 >     if len(sys.argv) < 2:
->         print("Usage: uv run client.py <path_to_server_script>")
+>         print("Usage: uv run client.py <server_command> [args...]", file=sys.stderr)
 >         sys.exit(1)
 >
->     async with Client(stdio_client(server_params(sys.argv[1]))) as client:
->         tool_list = await client.list_tools()
->         tool_names = [tool.name for tool in tool_list.tools]
->         print("\nConnected to server with tools:", tool_names)
+>     client = MCPClient()
+>     try:
+>         await client.connect_to_server(sys.argv[1:])
 >
->         await chat_loop(client)
+>         # Check if we have a valid API key to continue
+>         api_key = os.getenv("ANTHROPIC_API_KEY")
+>         if not api_key:
+>             print("\nNo ANTHROPIC_API_KEY found. To query these tools with Claude, set your API key:")
+>             print("  export ANTHROPIC_API_KEY=your-api-key-here")
+>             return
+>
+>         await client.chat_loop()
+>     finally:
+>         await client.cleanup()
 >
 >
 > if __name__ == "__main__":
+>     # Ctrl-C exits at once; otherwise Python waits for the thread blocked in input().
+>     signal.signal(signal.SIGINT, signal.SIG_DFL)
 >     asyncio.run(main())
 > ```
 >
-> That `async with` is the entire connection lifecycle. Entering it launches the server and agrees a protocol version with it; leaving it disconnects and shuts the subprocess down. There is nothing to close by hand.
+> Without an API key, the client still connects and lists the server's tools, so you can check the connection first.
 >
 > You can find the complete `client.py` file [here](https://github.com/modelcontextprotocol/quickstart-resources/blob/main/mcp-client-python/client.py).
 >
@@ -285,37 +397,34 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ### 1. Client Initialization
 >
-> * A single `Client` carries the connection, and `async with` is its whole lifecycle
-> * There is no connect/close pair to call and nothing to clean up afterwards
-> * Configures the Anthropic client for Claude interactions
+> * The `MCPClient` class holds the connection, the tool list and the conversation
+> * The Anthropic client is created only when it is first needed, so the MCP connection works without an API key
 >
 > ### 2. Server Connection
 >
-> * Supports both Python and Node.js servers
-> * Validates server script type
-> * Launches the server as a subprocess and speaks stdio to it
+> * Accepts any command that starts a stdio server, with its arguments
+> * Launches the server as a subprocess
+> * Uses the newest protocol version that both sides support, falling back to the `2025-11-25` handshake for older servers
 > * Lists the available tools once the connection is open
 >
 > ### 3. Query Processing
 >
-> * Starts a new conversation for each query
-> * Handles Claude's responses and tool calls
+> * Keeps the conversation, so follow-up questions work
 > * Runs every tool call of a turn, then answers them all in one message
 > * Keeps looping while Claude asks for tools, up to `MAX_TOOL_TURNS`
-> * Combines results into a coherent response
+> * Checks `stop_reason` to report cut-off and refused replies
 >
 > ### 4. Interactive Interface
 >
 > * Provides a simple command-line interface
-> * Handles user input and displays responses
-> * Includes basic error handling
-> * Allows graceful exit
+> * `clear` starts a new conversation, and `quit` exits
+> * A failing query is reported without ending the session
 >
 > ### 5. Resource Management
 >
-> * Leaving the `async with` block disconnects and shuts the server subprocess down
-> * A failing query is reported without ending the session
-> * Typing `quit`, or closing standard input, exits cleanly
+> * `cleanup` closes the connection and shuts the server subprocess down
+> * `main` calls it in a `finally` block, so it also runs after an error
+> * Ctrl-C stops the client at once
 >
 > ## Common Customization Points
 >
@@ -335,20 +444,20 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Running the Client
 >
-> To run your client with any MCP server:
+> To run your client, pass it the command that starts the server:
 >
 > ```bash theme={null}
-> uv run client.py path/to/server.py # python server
-> uv run client.py path/to/build/index.js # node server
+> uv run client.py uv --directory /path/to/server run server.py # Python server
+> uv run client.py node /path/to/build/index.js # Node.js server
 > ```
 >
 > > [!NOTE]
 > >
-> > If you're continuing [the weather tutorial from the server quickstart](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python), your command might look something like this: `uv run client.py .../quickstart-resources/weather-server-python/weather.py`
+> > If you're continuing [the weather tutorial from the server quickstart](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python), your command might look something like this: `uv run client.py uv --directory .../quickstart-resources/weather-server-python run weather.py`
 >
 > The client will:
 >
-> 1. Connect to the specified server
+> 1. Start the server and connect to it
 > 2. List available tools
 > 3. Start an interactive chat session where you can:
 >    * Enter queries
@@ -363,8 +472,8 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > When you submit a query:
 >
-> 1. The client gets the list of available tools from the server
-> 2. Your query is sent to Claude along with tool descriptions
+> 1. The client adds your query to the conversation
+> 2. The conversation is sent to Claude along with the tool descriptions
 > 3. Claude decides which tools (if any) to use
 > 4. The client executes any requested tool calls through the server
 > 5. Results are sent back to Claude, and steps 3 to 5 repeat while Claude keeps asking for tools, up to `MAX_TOOL_TURNS`
@@ -374,12 +483,13 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 > ## Best practices
 >
 > 1. **Error Handling**
->    * Check `result.is_error` rather than expecting a failing tool to raise
+>    * Check `result.is_error`, because a failing tool returns a result rather than raising
+>    * Check `stop_reason`, so a cut-off or refused reply is not mistaken for a complete one
 >    * Keep the tool loop capped so a query that never settles still returns
 >    * Provide meaningful error messages
 >    * Gracefully handle connection issues
 > 2. **Resource Management**
->    * Let the `async with` block own the connection
+>    * Always close the connection, for example in a `finally` block
 >    * Keep it open for as long as you need the server
 >    * Handle server disconnections
 > 3. **Security**
@@ -392,25 +502,25 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Troubleshooting
 >
-> ### Server Path Issues
+> ### Server Command Issues
 >
-> * Double-check the path to your server script is correct
-> * Use the absolute path if the relative path isn't working
+> * Run the server command on its own first, to check that it starts
+> * Use absolute paths if relative paths aren't working
+> * For a Python server that is a `uv` project, use `uv --directory <folder> run <file>`, so that it runs with its own dependencies
 > * For Windows users, make sure to use forward slashes (/) or escaped backslashes (\\) in the path
-> * Verify the server file has the correct extension (.py for Python or .js for Node.js)
 >
-> Example of correct path usage:
+> Example of correct usage:
 >
 > ```bash theme={null}
 > # Relative path
-> uv run client.py ./server/weather.py
+> uv run client.py uv --directory ./weather run weather.py
 >
 > # Absolute path
-> uv run client.py /Users/username/projects/mcp-server/weather.py
+> uv run client.py uv --directory /Users/username/projects/weather run weather.py
 >
 > # Windows path (either format works)
-> uv run client.py C:/projects/mcp-server/weather.py
-> uv run client.py C:\\projects\\mcp-server\\weather.py
+> uv run client.py uv --directory C:/projects/weather run weather.py
+> uv run client.py uv --directory C:\\projects\\weather run weather.py
 > ```
 >
 > ### Response Timing
@@ -427,7 +537,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > If you see:
 >
-> * `FileNotFoundError`: Ensure the command (`python`, `node`) is available
+> * `FileNotFoundError`: Ensure the command (`uv`, `node`) is available
 > * `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 > * `Tool execution failed`: Verify the tool's required environment variables are set
 > * `Timeout error`: Consider raising `read_timeout_seconds` on the `Client`
@@ -519,7 +629,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Setting Up Your API Key
 >
-> You'll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 >
 > Create a `.env` file to store it:
 >
@@ -1170,7 +1280,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Setting up your API key
 >
-> You'll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 >
 > Set up your API key:
 >
@@ -1586,7 +1696,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Setting up your API key
 >
-> You'll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 >
 > ```bash theme={null}
 > dotnet user-secrets init
@@ -1797,7 +1907,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Setting Up Your API Key
 >
-> You'll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 >
 > Create a `.env` file to store it:
 >
@@ -2231,7 +2341,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 >
 > ## Setting Up Your API Key
 >
-> You'll need an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 >
 > Create a `.env` file to store it:
 >
@@ -5981,17 +6091,7 @@ This tutorial will primarily focus on tools.
 
 ### Test with commands
 
-Let's make sure Claude for Desktop is picking up the two tools we've exposed in our `weather` server. You can do this by looking for the "Add files, connectors, and more /" ![](https://mintcdn.com/mcp/cpXzQjUOzyH0mCNH/images/claude-add-files-connectors-and-more.png?fit=max\&auto=format\&n=cpXzQjUOzyH0mCNH\&q=85\&s=53acf21f6807dd5323b70b84b5d98d8a) icon:
-
-![](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/visual-indicator-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=1bf23a2cfc5f6dd3dac1c7574cceebc9)
-
-After clicking on the plus icon, hover over the "Connectors" menu. You should see your weather server listed:
-
-![](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/available-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=e2ace1ac88895a5fe30ebd8d01456bc3)
-
-If your server isn't being picked up by Claude for Desktop, proceed to the [Troubleshooting](#troubleshooting) section for debugging tips.
-
-If the server has shown up in the "Connectors" menu, you can now test your server by running the following commands in Claude for Desktop:
+Ask Claude for Desktop these questions. It should call the tools in your `weather` server:
 
 * What's the weather in Sacramento?
 * What are the active weather alerts in Texas?
@@ -5999,6 +6099,8 @@ If the server has shown up in the "Connectors" menu, you can now test your serve
 ![](https://mintcdn.com/mcp/4ZXF1PrDkEaJvXpn/images/current-weather.png?fit=max\&auto=format\&n=4ZXF1PrDkEaJvXpn\&q=85\&s=dce7b2f8a06c20ba358e4bd2e75fa4c7)
 
 ![](https://mintcdn.com/mcp/4ZXF1PrDkEaJvXpn/images/weather-alerts.png?fit=max\&auto=format\&n=4ZXF1PrDkEaJvXpn\&q=85\&s=c4762bf2bd84a8781846d2965af3e4a4)
+
+If it doesn't, see [Troubleshooting](#troubleshooting).
 
 > [!NOTE]
 >
@@ -7739,6 +7841,12 @@ The server completes the booking and returns a `CallToolResult`. Its `resultType
 }
 ```
 
+#### When to Use Elicitation
+
+Use tool parameters for input that the model can take from the conversation. Use elicitation when the user has to decide or provide something while the server processes a request, such as confirming a deletion or choosing between two matching customers.
+
+If the client didn't declare the mode that the server needs, return a [`MissingRequiredClientCapabilityError`](/specification/2026-07-28/schema#missingrequiredclientcapabilityerror). If the user declines, cancels, or answers no, don't carry out the action.
+
 #### Example: Holiday Booking Approval
 
 A travel booking server demonstrates elicitation's power through the final booking confirmation process. When a user has selected their ideal vacation package to Barcelona, the server needs to gather final approval and any missing details before proceeding.
@@ -7782,7 +7890,7 @@ Servers provide functionality through three building blocks:
 
 | Feature | Explanation | Examples | Who controls it |
 | - | - | - | - |
-| **Tools** | Functions that your LLM can actively call, and decides when to use them based on user requests. Tools can write to databases, call external APIs, modify files, or trigger other logic. | Search flights Send messages Create calendar events | Model |
+| **Tools** | Functions that the model calls, based on the user's request, and the server runs. Tools can write to databases, call external APIs, modify files, or trigger other logic. | Search flights Send messages Create calendar events | Model |
 | **Resources** | Passive data sources that provide read-only access to information for context, such as file contents, database schemas, or API documentation. | Retrieve documents Access knowledge bases Read calendars | Application |
 | **Prompts** | Pre-built instruction templates that tell the model to work with specific tools and resources. | Plan a vacation Summarize my meetings Draft an email | User |
 
@@ -7796,7 +7904,7 @@ Tools enable AI models to perform actions. Each tool defines a specific operatio
 
 #### How Tools Work
 
-Tools are schema-defined interfaces that LLMs can invoke. MCP uses JSON Schema for validation. Each tool performs a single operation with clearly defined inputs and outputs. Tools may require user consent prior to execution, helping to ensure users maintain control over actions taken by a model.
+Tools are schema-defined interfaces that models can call. MCP uses JSON Schema for validation. Each tool performs a single operation with clearly defined inputs and outputs. Tools may require user consent prior to execution, helping to ensure users maintain control over actions taken by a model.
 
 **Protocol operations:**
 
@@ -7938,7 +8046,7 @@ Sends an automated out-of-office message to colleagues.
 
 #### User Interaction Model
 
-Tools are model-controlled, meaning AI models can discover and invoke them automatically. However, MCP emphasizes human oversight through several mechanisms.
+Tools are model-controlled: the model decides when to call them. The AI application sends the calls to the server. However, MCP emphasizes human oversight through several mechanisms.
 
 For trust and safety, applications can implement user control through various mechanisms, such as:
 
@@ -8233,6 +8341,18 @@ Applications typically expose prompts through various UI patterns such as:
 * Command palettes for searchable access
 * Dedicated UI buttons for frequently used prompts
 * Context menus that suggest relevant prompts
+
+## Server Instructions
+
+A server can return `instructions` in its [`server/discover`](/specification/2026-07-28/server/discover) result to tell the model how to use the server as a whole, such as the order in which to call its tools. The AI application can add them to the model's context.
+
+```json theme={null}
+{
+  "instructions": "Call searchFlights and searchHotels before bookVacation. Search results expire after 10 minutes."
+}
+```
+
+The model might not see or follow the instructions, so enforce permissions and limits in the server's code. The `description` in `serverInfo` is for display and logging, not for the model.
 
 ## Bringing Servers Together
 
@@ -8656,11 +8776,8 @@ macOS, Windows, and Linux.
 
 ### Checking server status
 
-Click the "Add files, connectors, and more" plus icon in the chat input, then
-hover over the **Connectors** menu to see connected servers and available
-tools.
-
-![Available MCP tools](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/available-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=e2ace1ac88895a5fe30ebd8d01456bc3)
+Click the plus icon in the chat input, then find your server under
+**Connectors** or **Plugins**.
 
 ### Viewing logs
 
@@ -9103,7 +9220,7 @@ Answer **y** to continue. Piped input works (`echo y | ...`), as long as it's ne
 
 ## DPoP (sender-constrained tokens)
 
-The Inspector can request [DPoP](https://datatracker.ietf.org/doc/html/rfc9449)-bound tokens, as adopted for MCP by [SEP-1932](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1932). It is off by default and set per server:
+The Inspector can request [DPoP](https://datatracker.ietf.org/doc/html/rfc9449)-bound tokens, as defined for MCP by the experimental [DPoP extension](https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx). It is off by default and set per server:
 
 | Client | How to turn it on |
 | - | - |
@@ -10844,9 +10961,9 @@ One JSON line on stdout; exit `0` if the tool has an app, `2` if not, so an `&&`
   "toolName": "get_pros",
   "resourceUri": "ui://pros/view.html",
   "csp": { "connectDomains": ["https://api.example.com"] },
-  "permissions": { "clipboard": false },
+  "permissions": { "clipboardWrite": {} },
   "prefersBorder": true,
-  "resourceMimeType": "text/html"
+  "resourceMimeType": "text/html;profile=mcp-app"
 }
 ```
 
@@ -15474,7 +15591,8 @@ MCP supports JSON Schema with the following rules:
 ### `$ref` Resolution
 
 JSON Schema 2020-12 permits `$ref` to point at an absolute URI. Implementations **MUST NOT**
-automatically dereference `$ref` values that resolve to a network URI.
+automatically dereference `$ref` values that resolve to a network URI, including a relative `$ref`
+such as `address.json` under an `https:` `$id`.
 
 Implementations **MAY** offer an opt-in mode that fetches non-local `$ref`s but it
 **MUST** be disabled by default and **SHOULD** enforce an allowlist of hosts or at
@@ -17318,6 +17436,11 @@ Validation failure conditions include:
 > version is older or the header is absent, the intermediary **SHOULD** reject
 > the request rather than trusting unvalidated header values.
 
+> [!NOTE]
+>
+> An \[MRTR]\[mrtr] retry has the same `Mcp-Method` and `Mcp-Name` as the original
+> request. Only `inputResponses` or `requestState` in the body identifies it as a retry.
+
 ## Backward Compatibility
 
 A client that supports both modern (per-request-metadata) MCP versions and a
@@ -17953,6 +18076,8 @@ Clients can use this schema to:
 All of these types support optional default values to provide sensible starting points. Clients that support defaults SHOULD pre-populate form fields with these values.
 
 Note that complex nested structures, arrays other than multi-select enums, and other advanced JSON Schema features are intentionally not supported to simplify client user experience.
+
+To ask only for approval, use `"properties": {}`. The accepted response then has `"content": {}`.
 
 #### Example: Simple Text Request
 
@@ -19691,7 +19816,7 @@ interface InvalidParamsError \{\
   [message](#invalidparamserror-message): string;\
   [data](#invalidparamserror-data)?: unknown;\
   [code](#invalidparamserror-code): -32602;\
-}A JSON-RPC error indicating that the method parameters are invalid or malformed. In MCP, this error is returned in various contexts when request parameters fail validation: <ul> <li>**Tools**: Unknown tool name, or a request that does not satisfy the `CallToolRequest` schema. Invalid tool arguments are instead reported as tool execution errors, with `isError` set to true</li> <li>**Prompts**: Unknown prompt name or missing required arguments</li> <li>**Pagination**: Invalid or expired cursor values</li> <li>**Logging** (deprecated): Invalid log level</li> <li>**Elicitation**: Server requests an elicitation mode not declared in client capabilities</li> <li>**Sampling** (deprecated): Missing tool result or tool results mixed with other content</li> </ul>   See[JSON-RPC 2.0 Error Object](https://www.jsonrpc.org/specification#error_object)  <details> <summary>Example: Unknown tool[Permalink](#invalidparamserror-example-unknown-tool)</summary><pre>`{  "code": -32602,  "message": "Unknown tool: invalid_tool_name"} `Copy</pre> </details> <details> <summary>Example: Malformed tool call[Permalink](#invalidparamserror-example-malformed-tool-call)</summary><pre>`{  "code": -32602,  "message": "Invalid params for tools/call: 'arguments' must be an object"} `Copy</pre> </details> <details> <summary>Example: Unknown prompt[Permalink](#invalidparamserror-example-unknown-prompt)</summary><pre>`{  "code": -32602,  "message": "Unknown prompt: invalid_prompt_name"} `Copy</pre> </details> <details> <summary>Example: Invalid cursor[Permalink](#invalidparamserror-example-invalid-cursor)</summary><pre>`{  "code": -32602,  "message": "Invalid cursor"} `Copy</pre> </details> message: string[Permalink](#invalidparamserror-message) A short description of the error. The message SHOULD be limited to a concise single sentence.  Inherited from [Error](#error).[message](#error-message) data?: unknown[Permalink](#invalidparamserror-data) Additional information about the error. The value of this member is defined by the sender (e.g. detailed error information, nested errors etc.).  Inherited from [Error](#error).[data](#error-data) code: -32602[Permalink](#invalidparamserror-code) The error type that occurred.  Overrides [Error](#error).[code](#error-code)
+}A JSON-RPC error indicating that the method parameters are invalid or malformed. In MCP, this error is returned in various contexts when request parameters fail validation: <ul> <li>**Tools**: Unknown tool name, or a request that does not satisfy the `CallToolRequest` schema. Invalid tool arguments are instead reported as tool execution errors, with `isError` set to true</li> <li>**Prompts**: Unknown prompt name or missing required arguments</li> <li>**Pagination**: Invalid or expired cursor values</li> <li>**Logging** (deprecated): Invalid log level</li> <li>**Sampling** (deprecated): Missing tool result or tool results mixed with other content</li> </ul>   See[JSON-RPC 2.0 Error Object](https://www.jsonrpc.org/specification#error_object)  <details> <summary>Example: Unknown tool[Permalink](#invalidparamserror-example-unknown-tool)</summary><pre>`{  "code": -32602,  "message": "Unknown tool: invalid_tool_name"} `Copy</pre> </details> <details> <summary>Example: Malformed tool call[Permalink](#invalidparamserror-example-malformed-tool-call)</summary><pre>`{  "code": -32602,  "message": "Invalid params for tools/call: 'arguments' must be an object"} `Copy</pre> </details> <details> <summary>Example: Unknown prompt[Permalink](#invalidparamserror-example-unknown-prompt)</summary><pre>`{  "code": -32602,  "message": "Unknown prompt: invalid_prompt_name"} `Copy</pre> </details> <details> <summary>Example: Invalid cursor[Permalink](#invalidparamserror-example-invalid-cursor)</summary><pre>`{  "code": -32602,  "message": "Invalid cursor"} `Copy</pre> </details> message: string[Permalink](#invalidparamserror-message) A short description of the error. The message SHOULD be limited to a concise single sentence.  Inherited from [Error](#error).[message](#error-message) data?: unknown[Permalink](#invalidparamserror-data) Additional information about the error. The value of this member is defined by the sender (e.g. detailed error information, nested errors etc.).  Inherited from [Error](#error).[data](#error-data) code: -32602[Permalink](#invalidparamserror-code) The error type that occurred.  Overrides [Error](#error).[code](#error-code)
 
 ### `InvalidRequestError`
 
@@ -23524,8 +23649,8 @@ The server registers the tool and serves the UI resource. The UI resource will e
 **2. Install dependencies**
 
 ```bash theme={null}
-npm install @modelcontextprotocol/ext-apps @modelcontextprotocol/sdk
-npm install -D typescript vite vite-plugin-singlefile express cors @types/express @types/cors tsx
+npm install @modelcontextprotocol/ext-apps @modelcontextprotocol/server @modelcontextprotocol/node @modelcontextprotocol/express express cors
+npm install -D typescript vite vite-plugin-singlefile @types/express @types/cors tsx
 ```
 
 The `ext-apps` package provides helpers for both the server side (registering tools and resources) and the client side (the `App` class for UI-to-host communication). Vite with the `vite-plugin-singlefile` plugin is used here to bundle your UI and assets into a single HTML file for convenience, but this is optional — you can use any bundler or serve unbundled files if you [configure CSP](https://apps.extensions.modelcontextprotocol.io/api/documents/Patterns.html#configuring-csp-and-cors).
@@ -23534,13 +23659,13 @@ The `ext-apps` package provides helpers for both the server side (registering to
 
 > [tab] package.json
 >
-> The `"type": "module"` setting enables ES module syntax. The `build` script uses the `INPUT` environment variable to tell Vite which HTML file to bundle. The `serve` script runs your server using `tsx` for TypeScript execution.
+> The `"type": "module"` setting enables ES module syntax. The `serve` script runs your server using `tsx` for TypeScript execution.
 >
 > ```json theme={null}
 > {
 >   "type": "module",
 >   "scripts": {
->     "build": "INPUT=mcp-app.html vite build",
+>     "build": "vite build",
 >     "serve": "npx tsx server.ts"
 >   }
 > }
@@ -23576,7 +23701,7 @@ The `ext-apps` package provides helpers for both the server side (registering to
 >   build: {
 >     outDir: "dist",
 >     rollupOptions: {
->       input: process.env.INPUT,
+>       input: "mcp-app.html",
 >     },
 >   },
 > });
@@ -23602,8 +23727,9 @@ bundled HTML. Here's the complete server file:
 // server.ts
 console.log("Starting MCP App server...");
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { originValidation } from "@modelcontextprotocol/express";
+import { toNodeHandler } from "@modelcontextprotocol/node";
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import {
   registerAppTool,
   registerAppResource,
@@ -23614,66 +23740,65 @@ import express from "express";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const server = new McpServer({
-  name: "My MCP App Server",
-  version: "1.0.0",
-});
-
 // The ui:// scheme tells hosts this is an MCP App resource.
 // The path structure is arbitrary; organize it however makes sense for your app.
 const resourceUri = "ui://get-time/mcp-app.html";
 
-// Register the tool that returns the current time
-registerAppTool(
-  server,
-  "get-time",
-  {
-    title: "Get Time",
-    description: "Returns the current server time.",
-    inputSchema: {},
-    _meta: { ui: { resourceUri } },
-  },
-  async () => {
-    const time = new Date().toISOString();
-    return {
-      content: [{ type: "text", text: time }],
-    };
-  },
-);
+// Called once per request, so concurrent requests don't share a server
+function createServer() {
+  const server = new McpServer({
+    name: "My MCP App Server",
+    version: "1.0.0",
+  });
 
-// Register the resource that serves the bundled HTML
-registerAppResource(
-  server,
-  resourceUri,
-  resourceUri,
-  { mimeType: RESOURCE_MIME_TYPE },
-  async () => {
-    const html = await fs.readFile(
-      path.join(import.meta.dirname, "dist", "mcp-app.html"),
-      "utf-8",
-    );
-    return {
-      contents: [
-        { uri: resourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
-      ],
-    };
-  },
-);
+  // Register the tool that returns the current time
+  registerAppTool(
+    server,
+    "get-time",
+    {
+      title: "Get Time",
+      description: "Returns the current server time.",
+      _meta: { ui: { resourceUri } },
+    },
+    async () => {
+      const time = new Date().toISOString();
+      return {
+        content: [{ type: "text", text: time }],
+      };
+    },
+  );
+
+  // Register the resource that serves the bundled HTML
+  registerAppResource(
+    server,
+    resourceUri,
+    resourceUri,
+    { mimeType: RESOURCE_MIME_TYPE },
+    async () => {
+      const html = await fs.readFile(
+        path.join(import.meta.dirname, "dist", "mcp-app.html"),
+        "utf-8",
+      );
+      return {
+        contents: [
+          { uri: resourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
+        ],
+      };
+    },
+  );
+
+  return server;
+}
 
 // Expose the MCP server over HTTP
 const expressApp = express();
 expressApp.use(cors());
+// Reject browser requests from any other site
+expressApp.use(originValidation(["localhost", "claude.ai"]));
 expressApp.use(express.json());
 
-expressApp.post("/mcp", async (req, res) => {
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-    enableJsonResponse: true,
-  });
-  res.on("close", () => transport.close());
-  await server.connect(transport);
-  await transport.handleRequest(req, res, req.body);
-});
+const handler = toNodeHandler(createMcpHandler(createServer));
+expressApp.all("/mcp", (req, res) => void handler(req, res, req.body));
 
 expressApp.listen(3001, (err) => {
   if (err) {
@@ -23791,14 +23916,14 @@ In a separate terminal, run:
 npx cloudflared tunnel --url http://localhost:3001
 ```
 
-Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it
+Copy the generated URL, append `/mcp` (e.g., `https://random-name.trycloudflare.com/mcp`), and add it
 as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
 in Claude - click on your profile, go to **Settings**, **Connectors**, and
 finally **Add custom connector**.
 
 > [!NOTE]
 >
-> Custom connectors are available on paid Claude plans (Pro, Max, or Team).
+> Custom connectors are available on all Claude plans. The Free plan allows one.
 
 ![Adding a custom connector in Claude](https://mintcdn.com/mcp/GU_E-622SLWFdCrP/images/quickstart-apps/add-custom-connector.gif?s=c4ec0750413ff7575c7f9492e2713212)
 
@@ -23852,7 +23977,7 @@ Testing the QR code MCP App with the basic host
 >
 > Source code, examples, and issue tracker
 
-> [card] [Specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx)
+> [card] [Specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)
 >
 > Technical specification for implementers
 
@@ -24037,10 +24162,7 @@ best for your use case.
 >
 > MCP Apps is an extension to the [core MCP specification](/specification/latest). Host support varies by client.
 
-MCP Apps are currently supported by [Claude](https://claude.ai),
-[Claude Desktop](https://claude.ai/download),
-[VS Code GitHub Copilot](https://code.visualstudio.com/), [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot), [Goose](https://block.github.io/goose/), [Postman](https://postman.com), [MCPJam](https://www.mcpjam.com/), and [Archestra.AI](https://www.archestra.ai/). See the
-[client matrix](/extensions/client-matrix) for the full list of extension support across clients.
+See the [client matrix](/extensions/client-matrix) for the clients that support MCP Apps.
 
 If you're building an MCP client and want to support MCP Apps, you have two options:
 
@@ -24179,7 +24301,7 @@ Key aspects of the flow:
 
 3. **Policy enforcement**: The IdP evaluates access policies (group membership, role assignments, conditional access rules) before issuing tokens. Employees who lack authorization receive an appropriate error — the MCP client never receives a token for unauthorized servers.
 
-4. **Centralized revocation**: Revoking an employee's access to MCP servers happens at the IdP level, taking effect immediately across all MCP clients. No per-client, per-server revocation needed.
+4. **Centralized revocation**: When an administrator revokes an employee's access, the IdP stops issuing ID-JAGs for that employee to any MCP client. Access tokens already issued keep working until they expire or are revoked.
 
 ## Implementation guide
 
@@ -24210,7 +24332,7 @@ To support Enterprise-Managed Authorization, your client must:
 
 2. **Support SSO** — users should authenticate to the MCP Client using the enterprise IdP. Save the Identity Assertion (either an OpenID ID Token or SAML assertion) issued during login for later use.
 
-3. **Handle ID-JAGs** — when the server indicates that enterprise-managed auth is required, request an ID-JAG from the enterprise IdP's token endpoint using the previously obtained Identity Assertion. This is a Token Exchange ([RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693)) request with these parameters:
+3. **Handle ID-JAGs** — request an ID-JAG from the enterprise IdP's token endpoint using the previously obtained Identity Assertion. This is a Token Exchange ([RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693)) request with these parameters:
 
    * `requested_token_type`: `urn:ietf:params:oauth:token-type:id-jag`
    * `subject_token` and `subject_token_type`: the Identity Assertion and its type. SAML clients can instead exchange the assertion for a Refresh Token and send that.
@@ -24225,19 +24347,21 @@ To support Enterprise-Managed Authorization, your client must:
 
 ### For MCP servers
 
-To require enterprise-managed authorization:
+To support enterprise-managed authorization:
 
-1. **Declare the extension** in your server's authorization metadata, indicating that clients must use the enterprise-managed flow.
+1. **Use an authorization server that accepts ID-JAGs**. See [Implementation support](#implementation-support).
 
 2. **Integrate with IdP admin APIs** (optional) — publish your server's resource descriptor so enterprise administrators can configure access policies in their IdP admin console.
 
 ### For MCP Authorization Servers
 
-1. **Validate ID-JAGs** issued by the enterprise IdP. This typically means validating JWT signatures against the IdP's JWKS endpoint and checking the token's audience, issuer, and expiration.
+1. **Advertise support**: add `urn:ietf:params:oauth:grant-profile:id-jag` to `authorization_grant_profiles_supported` and `urn:ietf:params:oauth:grant-type:jwt-bearer` to `grant_types_supported` in your metadata.
 
-2. **Map IdP claims to permissions** — ID-JAG tokens carry claims (scope and resource information) that your server uses to determine who the employee is and what the employee can access. Define your authorization logic based on these claims.
+2. **Validate ID-JAGs** issued by the enterprise IdP. This typically means validating JWT signatures against the IdP's JWKS endpoint and checking the token's audience, issuer, and expiration.
 
-3. **Handle Account Linking** - ID-JAG tokens will always contain a subject claim and may additionally contain an email claim that can be used to link the enterprise identity to an existing account in your system. Use the subject claim as the primary stable identifier for the user, and fall back to the email claim for matching against pre-existing accounts that were created before enterprise-managed authorization was configured.
+3. **Map IdP claims to permissions** — ID-JAG tokens carry claims (scope and resource information) that your server uses to determine who the employee is and what the employee can access. Define your authorization logic based on these claims.
+
+4. **Handle Account Linking** - ID-JAG tokens will always contain a subject claim and may additionally contain an email claim that can be used to link the enterprise identity to an existing account in your system. Use the subject claim as the primary stable identifier for the user, and fall back to the email claim for matching against pre-existing accounts that were created before enterprise-managed authorization was configured.
 
 ## Client support
 
@@ -24437,7 +24561,7 @@ To accept client credentials tokens, your server must:
 
 **1. Validate the token**
 
-On each request, verify the JWT signature and claims against your authorization server's public keys (usually via a JWKS endpoint).
+On each request, validate the access token and its audience as described in [Token Handling](/specification/latest/basic/authorization#token-handling).
 
 **2. Check scopes**
 
@@ -24795,6 +24919,7 @@ This matrix shows which MCP clients support each [official extension](/extension
 | [OAuth Client Credentials](/extensions/auth/oauth-client-credentials) | `io.modelcontextprotocol/oauth-client-credentials` | Machine-to-machine auth without interactive user login |
 | [Enterprise-Managed Authorization](/extensions/auth/enterprise-managed-authorization) | `io.modelcontextprotocol/enterprise-managed-authorization` | Centralized access control via enterprise IdP |
 | [Skills over MCP](/extensions/skills/overview) | `io.modelcontextprotocol/skills` | Discover skills and read their instructions and supporting files |
+| [Tasks](/extensions/tasks/overview) | `io.modelcontextprotocol/tasks` | Asynchronous task execution for long-running operations |
 | [Events](/extensions/events/overview) | `io.modelcontextprotocol/events` | Subscribe to upstream events and receive them by poll, push or webhook |
 
 ## Support matrix
@@ -29818,7 +29943,7 @@ A prototype implementation is available [here](https://github.com/modelcontextpr
 * [draft-parecki-oauth-client-id-metadata-document-03](https://www.ietf.org/archive/id/draft-parecki-oauth-client-id-metadata-document-03.txt)
 * [OAuth 2.1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)
 * [RFC 7591 - OAuth 2.0 Dynamic Client Registration](https://www.rfc-editor.org/rfc/rfc7591.html)
-* [MCP Specification - Authorization](https://modelcontextprotocol.org/docs/spec/authorization)
+* [MCP Specification - Authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)
 * [Evolving OAuth Client Registration in the Model Context Protocol](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1027/)
 
 
@@ -30035,6 +30160,65 @@ Each SEP is reachable by number at `/seps/<number>` (for example, [/seps/1850](/
 | Dormant | SEP without a sponsor, closed after 6 months |
 
 
+# AI Contribution Policy
+Source: https://modelcontextprotocol.io/community/ai-policy
+
+How AI assistance must be disclosed in contributions to the MCP project, and which uses of AI are not allowed.
+
+> [!WARNING]
+>
+> If you are using **any kind of AI assistance** to contribute to Model Context
+> Protocol, it must be disclosed.
+
+We welcome and encourage the use of AI tools to help improve Model Context Protocol. Many valuable contributions have been enhanced with AI assistance for code generation, bug fixes, and feature evolution.
+
+That being said, if you are using any kind of AI assistance (e.g., agents such as Claude Code, Codex) while contributing to Model Context Protocol, **this must be disclosed**, along with the extent to which AI assistance was used (e.g., documentation comments vs. code generation).
+
+Trivial changes, like spacing or typo fixes, do not need disclosure.
+
+An example disclosure:
+
+> This PR was written primarily by Claude Code.
+
+Or a more detailed disclosure:
+
+> I consulted ChatGPT to understand the codebase but the solution was fully authored manually by myself.
+
+Failing to disclose AI assistance is disrespectful of the time of the people who review your contribution, and it makes it difficult to determine how much scrutiny to apply to it.
+
+## What we're looking for
+
+When submitting AI-assisted contributions, please ensure they include:
+
+* **Clear disclosure of AI use** - You are transparent about AI use and the degree to which you're using it for the contribution
+* **Human understanding** - You personally understand what the changes do
+* **Clear rationale** - You can explain why the change is needed and how it fits within Model Context Protocol goals
+* **Concrete evidence** - Where applicable, include test cases, scenarios, or examples that demonstrate the improvement
+* **Your own analysis** - Tell us in your own words what you tested and what you are unsure about
+
+## What we'll act on
+
+We reserve the right to close submissions that appear not to follow the disclosure policy, or whose author does not clearly understand the changes they are proposing.
+
+The following are prohibited, whether or not AI use is disclosed. They can result in a ban from the `modelcontextprotocol` organization and its community spaces, up to and including a permanent action:
+
+* **Opening overly-verbose (not human-edited) AI-generated issues.** We treat them as spam.
+* **Posting AI-generated messages in our contributor Discord server.** We have some of the most productive human-to-human discussions in this space and have zero-tolerance for AI-generated messages here.
+* **Posting AI-generated comments or replies in public issues, pull requests, or discussions.** We're looking at getting good, high-signal feedback, not someone pointing their agent at a PR and asking for a response.
+* **Posting AI-generated multimedia, including but not limited to images, audio, and videos.** This is simply not the right place for it.
+
+This prohibition is about *taking part in conversations* - we all benefit from engaging with and learning from humans where it matters most,
+and we do not want AI use in direct human-to-human communication.
+
+[Maintainers and trusted collaborators](/community/contributor-ladder) may make use of AI in contributing to MCP projects, as they have been vetted to both deeply understand the project and have domain expertise to steer AI agents in the right direction. The same disclosure policy applies to them.
+
+Drive-by AI-generated comments will be deleted, and the people who post them banned.
+
+## Scope
+
+This policy applies to all repositories in the [modelcontextprotocol](https://github.com/modelcontextprotocol) organization, including the specification, SDKs, reference servers, and tooling.
+
+
 # Antitrust Policy
 Source: https://modelcontextprotocol.io/community/antitrust
 
@@ -30096,14 +30280,14 @@ To contact the Project regarding matters addressed by this Antitrust Policy, ple
 # Group Charter Template
 Source: https://modelcontextprotocol.io/community/charter-template
 
-The charter template for MCP working groups and interest groups, and how to submit a charter.
+How to submit a charter for an MCP working group or interest group, with a link to the template.
 
-This page gives the charter template that every working group and interest group must follow and explains how to submit a charter. The template was adopted by [SEP-2149](/seps/2149), a Specification Enhancement Proposal (SEP), and is changed, together with the rules in [Working Groups and Interest Groups](/community/working-interest-groups), by a Process SEP. Each charter lives at `docs/community/working-groups/<name>.mdx` or `docs/community/interest-groups/<name>.mdx` in the [modelcontextprotocol repository](https://github.com/modelcontextprotocol/modelcontextprotocol), records only the group's mission, scope, leadership, membership and operations, and does not restate those rules, which apply to every group. Sections marked **(WG only)** are required for working groups and optional for interest groups. To start a group, see [Forming a group](/community/working-interest-groups#forming-a-group).
+This page links to the charter template that every working group and interest group must follow and explains how to submit a charter. The template was adopted by [SEP-2149](/seps/2149), a Specification Enhancement Proposal (SEP), and is changed, together with the rules in [Working Groups and Interest Groups](/community/working-interest-groups), by a Process SEP. Each charter lives at `docs/community/working-groups/<name>.mdx` or `docs/community/interest-groups/<name>.mdx` in the [modelcontextprotocol repository](https://github.com/modelcontextprotocol/modelcontextprotocol), records only the group's mission, scope, leadership, membership and operations, and does not restate those rules, which apply to every group. Sections marked **(WG only)** are required for working groups and optional for interest groups. To start a group, see [Forming a group](/community/working-interest-groups#forming-a-group).
 
 ## Submitting a charter
 
 * The group must already be sponsored under [Forming a group](/community/working-interest-groups#forming-a-group).
-* Copy the template below into the charter file and replace the placeholders. Delete the `{/* */}` guidance comments or leave them as written: HTML comments break the MDX build, and `npm run format` corrupts a `{/* */}` comment that spans lines.
+* Copy [`.github/CHARTER_TEMPLATE.mdx`](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/.github/CHARTER_TEMPLATE.mdx) into the charter file and replace the placeholders. Delete the `{/* */}` guidance comments or leave them as written: HTML comments break the MDX build, and `npm run format` corrupts a `{/* */}` comment that spans lines.
 * Run `npm run prep`, then push.
 * Open a pull request that adds the charter file, a navigation entry under Working Groups or Interest Groups in `docs/docs.json`, and a line under [Current groups](/community/working-interest-groups#current-groups).
 * A Core Maintainer will review the pull request, as outlined in the [Amending or retiring a group](/community/working-interest-groups#amending-or-retiring-a-group) requirements.
@@ -30114,105 +30298,6 @@ This page gives the charter template that every working group and interest group
 > [Transports](/community/working-groups/transports) and
 > [Security](/community/interest-groups/security) are filled-in examples, for a
 > working group and an interest group respectively.
-
-## Template
-
-```mdx theme={null}
----
-title: <Group Name> Charter
-description: Charter for the MCP <Group Name> <Working Group | Interest Group>.
----
-
-## Group Type
-
-{/* Keep one, delete the other. */}
-
-**Working Group** | **Interest Group**
-
-## Mission Statement
-
-{/* Two or three sentences: the problem space, why it needs collaboration across groups, and the deliverables the WG will produce or the discussions the IG will host. */}
-{/* Example opening: "The <Group Name> Working Group exists to <deliverable> so that <outcome>." */}
-
-## Scope
-
-### In Scope
-
-{/* WG: Specification Work (spec sections or SEPs the group owns), Reference Implementations (SDK components or reference implementations), Cross-Cutting Concerns (areas needing coordination with other groups), and Documentation responsibilities. */}
-{/* IG: topic areas for discussion, and the kinds of output (problem statements, use cases, recommendations). */}
-
-### Out of Scope
-
-{/* Explicit statements of what is not within the group's purview, to prevent mission creep. */}
-
-### Related Groups
-
-{/* Other WGs or IGs with intersecting work and the nature of the overlap. */}
-
-## Leadership
-
-{/* List current Leads (WG) or Facilitators (IG). Requirements and duties are defined at /community/working-interest-groups#leadership. */}
-
-| Role | Name | Organization | GitHub | Term |
-| ---- | ---- | ------------ | ------ | ---- |
-|      |      |              |        |      |
-
-## Authority & Decision Rights (WG only)
-
-{/* The progression from lazy consensus to vote to escalation is defined at /community/working-interest-groups#making-decisions, not here. */}
-{/* The rows below record the level at which this WG takes each kind of decision. They are the usual allocation and are approved with the charter. A change to any row follows /community/working-interest-groups#amending-or-retiring-a-group and gets a Changelog row. */}
-{/* IGs do not make binding decisions and omit this section. */}
-
-| Decision Type                       | Authority Level                                        |
-| ----------------------------------- | ------------------------------------------------------ |
-| Meeting logistics & scheduling      | WG Leads (autonomous)                                  |
-| Proposal prioritization within WG   | WG Leads (autonomous)                                  |
-| SEP triage & closure (in scope)     | WG Leads (autonomous, with documented rationale)       |
-| Technical design within scope       | WG consensus                                           |
-| Spec changes (additive)             | WG consensus → Core Maintainer approval                |
-| Spec changes (breaking/fundamental) | WG consensus → Core Maintainer approval + wider review |
-| Scope expansion                     | Core Maintainer approval required                      |
-| WG Member approval                  | WG Member sponsors                                     |
-
-## Membership
-
-{/* List current members and their participation level. Omit this section until the group has members. */}
-{/* Participation tiers and membership criteria are defined at /community/working-interest-groups#participation-levels. */}
-
-| Name | Organization | GitHub | Discord | Level |
-| ---- | ------------ | ------ | ------- | ----- |
-|      |              |        |         |       |
-
-## Operations
-
-{/* List the group's regular meetings. Meeting and channel rules are defined at /community/working-interest-groups#meetings-and-channels. */}
-{/* External repositories, proposal documents or meeting notes may be listed below the table. */}
-
-| Meeting         | Frequency | Duration | Purpose                               |
-| --------------- | --------- | -------- | ------------------------------------- |
-| Working Session |           |          | Technical discussion, proposal review |
-| Office Hours    |           |          | Open Q&A for newcomers and observers  |
-
-## Deliverables & Success Metrics (WG only)
-
-{/* IGs may list current discussion topics or planned outputs here instead. */}
-
-### Active Work Items
-
-| Item           | Status                       | Target Date | Champion |
-| -------------- | ---------------------------- | ----------- | -------- |
-| SEP-XXXX: Name | draft / in-review / accepted |             |          |
-
-### Success Criteria
-
-{/* State measurable outcomes. */}
-
-## Changelog
-
-| Date | Change |
-| ---- | ------ |
-|      |        |
-```
 
 
 # Communication
@@ -30366,7 +30451,7 @@ To take on a bigger role, see the [Contributor Ladder](/community/contributor-la
 ## Ground rules
 
 * The [Code of Conduct](/community/policies#code-of-conduct) applies in every repository, channel and meeting.
-* [Disclose](/community/policies#ai-assisted-contributions) any AI assistance in the pull request or issue.
+* [Disclose](/community/ai-policy) any AI assistance.
 * AI agents must follow [AGENTS.md](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AGENTS.md), which limits when they can open issues and pull requests.
 * Contributions are [licensed](/community/policies#licensing-and-intellectual-property) under Apache-2.0 for code and specifications and CC-BY-4.0 for other documentation.
 
@@ -31708,7 +31793,7 @@ Code and specification contributions are made under the Apache License 2.0 and o
 
 ## AI-assisted contributions
 
-Any AI assistance used for a contribution must be disclosed in the pull request or issue, together with its extent. This includes AI-written review responses and comments; trivial spacing or typo fixes are the only exception. The full policy is [AI_POLICY.md](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md), which applies to every repository in the organization.
+The [AI Contribution Policy](/community/ai-policy) sets out the rules for using AI when contributing to the project.
 
 ## Reporting a vulnerability
 
@@ -32625,7 +32710,7 @@ The Governance Working Group exists to refine, document, and steward MCP's gover
 
 ### In Scope
 
-* **Governance Documentation Stewardship**: Content under `docs/community/` covering governance, contributor-ladder, sep-guidelines, working-interest-groups, communication, antitrust, and project policies. Editorial revisions land autonomously; substantive revisions go through WG consensus and Core Maintainer approval (see Authority & Decision Rights below). Pages with an owner assigned outside this WG, and the WG and IG charter pages gated to Core Maintainers by CODEOWNERS, are subject to tighter collaboration with the owner: the WG proposes changes to those; it does not land them.
+* **Governance Documentation Stewardship**: Content under `docs/community/` covering governance, contributor-ladder, sep-guidelines, working-interest-groups, communication, antitrust, and project policies. Editorial revisions land autonomously; substantive revisions start with WG consensus and then follow the route in Authority & Decision Rights below. Pages with an owner assigned outside this WG, and the WG and IG charter pages gated to Core Maintainers by CODEOWNERS, are subject to tighter collaboration with the owner: the WG proposes changes to those; it does not land them.
 * **Decision Recording**: Defining what counts as a project decision, who ratifies it, and how it is recorded across meeting notes, GitHub Discussions, and the SEP record.
 * **Code of Conduct Stewardship**: Drafting, revising, and maintaining the Code of Conduct text and adjacent reporting/escalation documentation. Content revisions go through WG consensus → Core Maintainer approval.
 * **Community Values**: Stewardship of MCP's stated community values, including landing the in-progress values workshop as a public artefact under `docs/community/`.
@@ -32644,7 +32729,7 @@ The Governance Working Group exists to refine, document, and steward MCP's gover
 
 ### Related Groups
 
-* **Core Maintainers** — material governance changes, Code of Conduct content revisions, and contributor ladder structural changes require Core Maintainer approval. The Lead represents the WG at the monthly Core Maintainer plus WG/IG leads meeting and surfaces community concerns there in an advisory capacity.
+* **Core Maintainers** — material governance changes, Code of Conduct content revisions, and contributor ladder structural changes require Core Maintainer approval, by the route in Authority & Decision Rights below. The Lead represents the WG at the monthly Core Maintainer plus WG/IG leads meeting and surfaces community concerns there in an advisory capacity.
 * **All other Working Groups and Interest Groups** — the WG sets the governance framework that all groups inherit ([charter template](/seps/2149-working-group-charter-template), decision rights, meeting requirements). Per-group operations remain with the groups themselves. Interest groups route governance questions here.
 * **SDK Working Group** — coordination on the boundary between project-wide governance and per-SDK governance, which lives there.
 * **Future Code of Conduct handling body** — once the CoC reporting/handling path is formalised, the body that handles individual incidents will share aggregated, anonymised trend reports with the WG to inform policy revision.
@@ -32681,12 +32766,14 @@ the WG agrees to add a seat — the WG selects future Leads as follows:
 | WG roadmap and review-queue submissions | WG Leads (autonomous) |
 | Proposal prioritisation within WG | WG Leads (autonomous) |
 | Editorial revisions to existing governance docs (typos, clarifications, link fixes) | WG Leads (autonomous, with documented rationale) |
-| Substantive revisions to existing governance docs | WG consensus → Core Maintainer approval |
-| New governance policy or new doc under `docs/community/` | WG consensus → Core Maintainer approval |
+| Amendments to [Governance](/community/governance) | WG consensus to recommend → Lead Maintainer proposes → [amendment procedure](/community/governance#amendments) |
+| Substantive revisions to other governance docs | WG consensus to sponsor → [Process SEP](/community/sep-guidelines#sep-types) → Core Maintainer vote |
+| New governance policy | WG consensus to sponsor → [Process SEP](/community/sep-guidelines#sep-types) → Core Maintainer vote |
+| New doc under `docs/community/` that sets no policy | WG consensus → Core Maintainer approval |
 | Changes to a page owned outside this WG | Proposed to that owner; owner decides |
 | Code of Conduct content revision | WG consensus → Core Maintainer approval |
 | Code of Conduct individual incident handling | Out of scope (handled elsewhere) |
-| Contributor ladder structural changes | WG consensus → Core Maintainer approval + community comment period |
+| Contributor ladder structural changes | WG consensus to sponsor → [Process SEP](/community/sep-guidelines#sep-types) → Core Maintainer vote + community comment period |
 | Onboarding & mentorship culture and practice docs | WG consensus (autonomous) |
 | Surfacing community concerns to Core Maintainers | WG consensus (advisory; non-binding) |
 | Scope expansion | Core Maintainer approval required |
@@ -32695,9 +32782,10 @@ the WG agrees to add a seat — the WG selects future Leads as follows:
 
 The "editorial vs. substantive" line is intentionally narrow: typos, clarifications, broken-link fixes, and rewordings that do not change meaning are editorial. Anything that changes the meaning, scope, or applicability of an existing rule is substantive.
 
-Pull request creation on the specification repository is limited to maintainers. WG Members who are
-not maintainers draft governance doc changes from a fork or a WG-owned repository; a maintainer in
-the WG opens the pull request and names the author.
+Pull request creation on the specification repository is limited to
+[members](/community/contributor-ladder#member) of the `modelcontextprotocol` GitHub organization.
+WG Members who are not organization members draft governance doc changes from a fork or a WG-owned
+repository; an organization member in the WG opens the pull request and names the author.
 
 ## Membership
 
@@ -32779,8 +32867,7 @@ This charter is a v0.1 document and is expected to be revised as the group coale
 follow the
 [charter amendment](/community/working-interest-groups#amending-or-retiring-a-group) process defined for
 all groups: proposal by a Lead or Core Maintainer, approval by Core Maintainers. Within the WG,
-amendment proposals are treated like any other substantive governance change — WG consensus
-first, then Core Maintainer approval. Editorial fixes (typos, broken links, rewordings that do
+amendment proposals need WG consensus first, then Core Maintainer approval. Editorial fixes (typos, broken links, rewordings that do
 not change meaning) may land autonomously per the editorial/substantive distinction above. All
 amendments are recorded in the Changelog below.
 
@@ -32790,7 +32877,8 @@ amendments are recorded in the Changelog below.
 | - | - |
 | 2026-05-06 | Initial charter |
 | 2026-10-08 | Aligned with the WG/IG model from 2026-09 |
-| TBD | Charter approved by Core Maintainers |
+| 2026-10-11 | Charter approved by Core Maintainers |
+| 2026-12-17 | Matched change routes and PR access to current policy |
 
 
 # Infrastructure Charter
@@ -33138,7 +33226,7 @@ Working groups deliver concrete outcomes such as SEPs, extensions, and code. Eac
 | [Server Card](/community/working-groups/server-card) | [David Soria Parra](https://github.com/dsp-ant), [Sam Morrow Drums](https://github.com/SamMorrowDrums) | `#server-card-wg` | Discovery of MCP servers through a standardized Server Card document |
 | [Skills Over MCP](/community/working-groups/skills-over-mcp) | [Ola Hungerford](https://github.com/olaservo), [Peter Alexander](https://github.com/poita), [Sambhav Kothari](https://github.com/sambhav) | `#skills-over-mcp-wg` | How agent skills are discovered, distributed, and consumed through MCP |
 | [Tasks and Events](/community/working-groups/tasks-events) | [Clare Liguori](https://github.com/clareliguori), [Peter Alexander](https://github.com/poita), [Luca Chang](https://github.com/LucaButBoring), [Caitie McCaffrey](https://github.com/CaitieM20) | Not listed yet | Continuing Tasks development and defining how servers push state change notifications |
-| [Transports](/community/working-groups/transports) | [Kurtis Van Gent](https://github.com/kurtisvg) | `#transports-wg` | Evolving transport bindings and transport-adjacent protocol architecture |
+| [Transports](/community/working-groups/transports) | [Kurtis Van Gent](https://github.com/kurtisvg), [Shaun Smith](https://github.com/evalstate) | `#transports-wg` | Evolving transport bindings and transport-adjacent protocol architecture |
 
 
 # Progressive Disclosure Charter
@@ -33932,8 +34020,8 @@ provides supporting context but cannot expand the boundaries in this charter.
 
 ## Leadership
 
-The current WG Lead is
-[Kurtis Van Gent](https://github.com/kurtisvg).
+The current WG Leads are [Kurtis Van Gent](https://github.com/kurtisvg) and
+[Shaun Smith](https://github.com/evalstate).
 
 ## Authority & Decision Rights
 
@@ -33998,6 +34086,7 @@ and the [`roadmaps/` directory](https://github.com/modelcontextprotocol/transpor
 
 | Date | Change |
 | - | - |
+| 2026-11-06 | The [WG roster](https://github.com/modelcontextprotocol/transports-wg/pull/71) lists Shaun Smith and Kurtis Van Gent as WG Leads. |
 | 2026-08-23 | Initial charter |
 
 
@@ -34223,7 +34312,7 @@ MCP authorization assumes a person with a browser at consent time. Increasingly 
 **This roadmap period:**
 
 * **DPoP**: Agent Identity WG (forming during this roadmap period). Finalize the specification for Demonstrating Proof of Possession (DPoP) and focus on getting widespread adoption.
-* **Agent identity and delegation**: Agent Identity WG. We want an opinionated way for MCP servers to be reached by agents through their own identity or a user-delegated identity. The work will focus on Workload Identity Federation ([SEP-1933](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1933)), the Identity Assertion JWT Authorization Grant (ID-JAG) used by [Enterprise-Managed Authorization](/extensions/auth/enterprise-managed-authorization), and [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693) token exchange, coordinated with the IETF OAuth and [WIMSE](https://datatracker.ietf.org/wg/wimse/about/) working groups.
+* **Agent identity and delegation**: Agent Identity WG. We want an opinionated way for MCP servers to be reached by agents through their own identity or a user-delegated identity. The work will focus on [Workload Identity Federation](https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx), the Identity Assertion JWT Authorization Grant (ID-JAG) used by [Enterprise-Managed Authorization](/extensions/auth/enterprise-managed-authorization), and [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693) token exchange, coordinated with the IETF OAuth and [WIMSE](https://datatracker.ietf.org/wg/wimse/about/) working groups.
 
 Beyond these, several other topics are under discussion and may come into scope as the Working Group forms, including human-presence attestation for distinguishing interactive clients from headless agents and other agent identity concerns.
 
