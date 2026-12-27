@@ -1,11 +1,11 @@
 ---
 作成日: 2026-12-28
-対象週: Week 51（2026年12月13日〜2026年12月19日）
-対象リリース: '[v2.1.347](https://code.claude.com/docs/en/changelog#2-1-347) 〜 [v2.1.353](https://code.claude.com/docs/en/changelog#2-1-353)'
+対象週: Week 52（2026年12月20日〜2026年12月26日）
+対象リリース: '[v2.1.354](https://code.claude.com/docs/en/changelog#2-1-354) 〜 [v2.1.358](https://code.claude.com/docs/en/changelog#2-1-358)'
 出典: '[Claude Code changelog](https://code.claude.com/docs/en/changelog)'
 ---
 
-# Claude Code 週次サマリ: Week 51（2026年12月13日〜2026年12月19日）
+# Claude Code 週次サマリ: Week 52（2026年12月20日〜2026年12月26日）
 
 > [!NOTE]
 > 本サマリは、[Claude Code changelog](https://code.claude.com/docs/en/changelog) から独自にまとめたものです。
@@ -13,52 +13,52 @@
 
 ## 主要な変更
 
+> [!IMPORTANT]
+> **Claude Opus 5.6・Claude Sonnet 5.6** が加わり、ほとんどのプランとプロバイダーで、それぞれ既定の Opus モデルと既定の Sonnet モデルになる。
+>
+> - Claude Opus 5.6（`claude-opus-5-6`）: コンテキストは 1M、価格は 100 万トークンあたり 4 ドル／20 ドル
+> - Claude Sonnet 5.6（`claude-sonnet-5-6`）: コンテキストは 1M、価格は 100 万トークンあたり 2 ドル／10 ドル
+
 ### 追加
 
-- [Auto mode, Permissions] auto モードがブロックした操作を許可する新しい確認のプロンプト
-  - auto モードがブロックした操作を、確認のプロンプトから許可できる。プロンプトは、Claude がその操作をせずに止まったときに出る。
-    - ターミナルでコマンドを許可するキー
-      - 常に許可: `ctrl+x y`
-      - 1 回だけ許可: `ctrl+x o`
-  - （改善）パイプや `&&` を含むコマンドを、1 回だけでなくセッションの間も許可できる。
-  - （改善）サブエージェントでブロックしたコマンドも、そのサブエージェントの終了後に確認する。
-    - 対象は Anthropic に直接接続している場合
-  - （改善）Claude によるコマンドの説明を表示する。プロンプトは、auto モードがブロックの理由を示したときだけ出る。
-- [MCP] MCP サーバーのイベントの購読（β版）
-  - MCP サーバーのイベントを購読できる。
-    - 利用にはオプトインが必要
-    - 対象のプラン
-      - Pro
-      - Max
-      - Ultra
-  - （仕様変更）以下のセッションでは、購読が 30 分で終了しなくなる。
-    - Remote Control
-    - VS Code
-    - Claude Desktop
-- [Code review] 新しいコマンド `/eval-builder`（β版）
-  - 過去の pull request で `/code-review` をテストし、`REVIEW.md` の変更が役立つかどうかを確かめられる。
-    - 対象は有料プラン
+- [MCP] コネクタとのファイル転送機能の追加
+  - ローカルのファイルを、ファイル転送に対応するコネクタへ送信できる。
+    - コネクタごとに、最初のファイルを送る前に Claude が確認する。
+  - コネクタが提供するファイルを保存できる。
+    - 保存先は `~/.claude/projects` の下の `connector-downloads`
+  - 送信と保存に共通の条件
+    - 使える環境（`-p` は対象外）
+      - ターミナル
+      - VS Code
+      - デスクトップアプリ
+    - Team・Enterprise プランでは、オーナーが File transfers を有効にする必要がある。
+- [Sandbox, Permissions] 新しい設定 `sandbox.filesystem.ask`
+  - サンドボックス内のコマンドが、確認のプロンプトで許可されるまで開けないパスを指定できる。
+- [Terminal UI] フルスクリーン表示でのマウスによる横スクロールの追加
+  - フルスクリーン表示で、次のものをマウスで横にスクロールできる。
+    - 幅の広い表
+    - 幅の広いコードブロック
+  - サードパーティーのプロバイダーは対象外
+  - 横スクロールの代わりに折り返して表示する設定は `CLAUDE_CODE_HORIZONTAL_SCROLL=0`
 
 ### 仕様変更
 
-- [Skills, MCP] MCP サーバーの skill のβ版から一般提供への移行
-  - MCP サーバーの skill が一般提供に。
-  - （追加）一般提供に先立つ、β版の提供先の拡大
-    - 新しい提供先
-      - Bedrock
-      - Vertex
-      - Foundry
-      - そのほかのクラウド
-    - β版の時点での条件
-      - 管理者が managed settings で `disableDirectMcpSkills` を `false` に設定していること
-      - `claude -p` は対象外
-- [Subagents] 同時に実行できるサブエージェント数の既定の上限
-  - 1 つのセッションで同時に実行できるサブエージェント数の既定の上限が、20 から 64 に。
-    - メモリが 4 GB 以下の場合は 32
-    - 別の上限を指定する環境変数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`
+- [Models] Opus 5.6・Sonnet 5.6 への移行に伴う、保存済みのモデルの選択・effort レベル・データ保持の扱いの変更
+  - アカウントに保存した Opus 5.5・Sonnet 5.5 の選択が、5.6 に移る。
+    - 設定に書いたモデル ID は変更なし
+    - Opus 5.5 に戻すコマンドは `/model claude-opus-5-5`
+    - Enterprise プランでは、Opus 5.6・Sonnet 5.6 は最初は無効で、管理者が有効にしてから移る。
+  - Opus 5.6・Sonnet 5.6 の effort レベルは medium から始まる。
+    - Opus 5.5・Sonnet 5.5 で保存した次の値は引き継がれない。
+      - effort レベル（再設定は `/effort`）
+      - 自動コンパクションのウィンドウ（再設定は `/autocompact`）
+  - 既定の Opus モデルが、データ保持を必要とするモデルに変わる。
+    - そのモデルでのゼロデータ保持が確認されている組織は対象外
+    - Opus 5.5 のままにするための設定は `ANTHROPIC_DEFAULT_OPUS_MODEL`
 
 ## 過去の週
 
+- [Week 51（2026年12月13日〜2026年12月19日）](./archives/weekly/Week51-2026-12-13.md)（独自作成） — 5 件: Auto mode, Permissions, MCP, Code review, Skills ほか
 - [Week 50（2026年12月6日〜2026年12月12日）](./archives/weekly/Week50-2026-12-06.md)（独自作成） — 5 件: Workflows, Code Mode, Sandbox, Auto mode, Computer use
 - [Week 49（2026年11月29日〜2026年12月5日）](./archives/weekly/Week49-2026-11-29.md)（独自作成） — 5 件: Plugins, MCP, CLI, Hooks, Code review ほか
 - [Week 48（2026年11月22日〜2026年11月28日）](./archives/weekly/Week48-2026-11-22.md)（独自作成） — 1 件: Code Mode
@@ -98,23 +98,23 @@
 - [Week 13（2026年3月22日〜2026年3月28日）](./archives/weekly/Week13-2026-03-22.md)（公式の翻訳） — auto モード
 
 <!--
-week: 51
+week: 52
 iso_year: 2026
-week_start: 2026-12-13
-week_end: 2026-12-19
+week_start: 2026-12-20
+week_end: 2026-12-26
 source: changelog
-base_commit: 6225ed6646283667c30e077acf4dd17d9c6bb30f
-head_commit: 9cc27f0f376e7a9356340779bf43bba03236efda
-generated_at: 2026-12-28T06:05:00+09:00
-covered_versions: 2.1.347 2.1.348 2.1.349 2.1.350 2.1.351 2.1.352 2.1.353
-evidence: 2.1.347 | prompt to allow an action that auto mode blocked
-evidence: 2.1.348 | allow piped or && commands for the session after an auto mode block
-evidence: 2.1.349 | auto mode asks about a command it blocked in a subagent
-evidence: 2.1.353 | auto mode block prompt shows the command description and needs a reason
-evidence: 2.1.349 | subscribing to events from MCP servers (beta)
-evidence: 2.1.352 | MCP event subscriptions no longer end after 30 minutes
-evidence: 2.1.347 | /eval-builder (beta)
-evidence: 2.1.353 | skills from MCP servers generally available
-evidence: 2.1.347 | skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds
-evidence: 2.1.349 | default concurrent subagent limit from 20 to 64
+base_commit: 9cc27f0f376e7a9356340779bf43bba03236efda
+head_commit: 9b42beb9787438b41ae9d45b9417a7cee70df499
+generated_at: 2026-12-28T06:13:41+09:00
+covered_versions: 2.1.354 2.1.355 2.1.356 2.1.357 2.1.358
+evidence: 2.1.354 | Claude Opus 5.6
+evidence: 2.1.354 | Claude Sonnet 5.6
+evidence: 2.1.354 | sending local files to connectors
+evidence: 2.1.354 | saving files that connectors offer
+evidence: 2.1.354 | sandbox.filesystem.ask
+evidence: 2.1.354 | horizontal scrolling with the mouse in fullscreen
+evidence: 2.1.354 | saved Opus 5.5 and Sonnet 5.5 picks move to 5.6
+evidence: 2.1.354 | effort starts at medium on Opus 5.6 and Sonnet 5.6
+evidence: 2.1.354 | Opus 5.6 and Sonnet 5.6 are off at first on Enterprise plans
+evidence: 2.1.354 | the default Opus requires data retention
 -->
