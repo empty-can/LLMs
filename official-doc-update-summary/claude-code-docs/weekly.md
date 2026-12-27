@@ -1,11 +1,11 @@
 ---
-作成日: 2026-12-14
-対象週: Week 50（2026年12月6日〜2026年12月12日）
-対象リリース: '[v2.1.339](https://code.claude.com/docs/en/changelog#2-1-339) 〜 [v2.1.346](https://code.claude.com/docs/en/changelog#2-1-346)'
+作成日: 2026-12-28
+対象週: Week 51（2026年12月13日〜2026年12月19日）
+対象リリース: '[v2.1.347](https://code.claude.com/docs/en/changelog#2-1-347) 〜 [v2.1.353](https://code.claude.com/docs/en/changelog#2-1-353)'
 出典: '[Claude Code changelog](https://code.claude.com/docs/en/changelog)'
 ---
 
-# Claude Code 週次サマリ: Week 50（2026年12月6日〜2026年12月12日）
+# Claude Code 週次サマリ: Week 51（2026年12月13日〜2026年12月19日）
 
 > [!NOTE]
 > 本サマリは、[Claude Code changelog](https://code.claude.com/docs/en/changelog) から独自にまとめたものです。
@@ -15,38 +15,51 @@
 
 ### 追加
 
-- [Workflows] 失敗・停止した workflow を `/workflows` から再開する新しい操作
-  - `/workflows` で `p` を押すと、失敗した workflow や止めた workflow を再開できる。
-    - 完了済みの agent は再実行しない。
-- [Code Mode] 既存の機能の Code Mode への提供の拡大
-  - 次の機能が Code Mode でも使用可能に。
+- [Auto mode, Permissions] auto モードがブロックした操作を許可する新しい確認のプロンプト
+  - auto モードがブロックした操作を、確認のプロンプトから許可できる。プロンプトは、Claude がその操作をせずに止まったときに出る。
+    - ターミナルでコマンドを許可するキー
+      - 常に許可: `ctrl+x y`
+      - 1 回だけ許可: `ctrl+x o`
+  - （改善）パイプや `&&` を含むコマンドを、1 回だけでなくセッションの間も許可できる。
+  - （改善）サブエージェントでブロックしたコマンドも、そのサブエージェントの終了後に確認する。
+    - 対象は Anthropic に直接接続している場合
+  - （改善）Claude によるコマンドの説明を表示する。プロンプトは、auto モードがブロックの理由を示したときだけ出る。
+- [MCP] MCP サーバーのイベントの購読（β版）
+  - MCP サーバーのイベントを購読できる。
+    - 利用にはオプトインが必要
+    - 対象のプラン
+      - Pro
+      - Max
+      - Ultra
+  - （仕様変更）以下のセッションでは、購読が 30 分で終了しなくなる。
     - Remote Control
-    - `/background`
-    - `/fork`
+    - VS Code
+    - Claude Desktop
+- [Code review] 新しいコマンド `/eval-builder`（β版）
+  - 過去の pull request で `/code-review` をテストし、`REVIEW.md` の変更が役立つかどうかを確かめられる。
+    - 対象は有料プラン
 
 ### 仕様変更
 
-- [Sandbox] サンドボックス内のコマンドによる保存済みのログイン情報の読み取りの既定
-  - サンドボックス内のコマンドが、次のような保存済みのログイン情報を既定で読まないように変わる。
-    - SSH
-    - クラウド
-  - 読ませる方法
-    - 1 つずつ許可: `sandbox.filesystem.allowRead`
-    - すべて許可: `sandbox.credentials.preset` を `"none"` に設定
-- [Auto mode] auto モードのチェックの対象の拡大
-  - 次の操作も auto モードがチェックするように変わる。
-    - MCP サーバーのブラウザーとシミュレーターの操作（Playwright のクリックなど）
-      - 安全チェックが問題を示したときは、ルールで許可していてもブロックする。
-    - サンドボックス内の Bash のコマンド
-      - ほかのコマンドと同じくチェックし、`sandbox.autoAllowBashIfSandboxed` では承認しない。
-      - `Bash` 全体への ask のルールがあれば、これらのコマンドも確認を求める。
-    - `PreToolUse` と `PermissionRequest` の hook が実行するスクリプトへの、Claude による編集
-- [Computer use] macOS 15 以降での computer use のバックグラウンドでの動作
-  - macOS 15 以降では、computer use がバックグラウンドで動作するように変わる。Mac を使い続けられる。
-  - 元の動作に戻すには、`/config` の「How Claude uses the apps you allow」を変える。
+- [Skills, MCP] MCP サーバーの skill のβ版から一般提供への移行
+  - MCP サーバーの skill が一般提供に。
+  - （追加）一般提供に先立つ、β版の提供先の拡大
+    - 新しい提供先
+      - Bedrock
+      - Vertex
+      - Foundry
+      - そのほかのクラウド
+    - β版の時点での条件
+      - 管理者が managed settings で `disableDirectMcpSkills` を `false` に設定していること
+      - `claude -p` は対象外
+- [Subagents] 同時に実行できるサブエージェント数の既定の上限
+  - 1 つのセッションで同時に実行できるサブエージェント数の既定の上限が、20 から 64 に。
+    - メモリが 4 GB 以下の場合は 32
+    - 別の上限を指定する環境変数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`
 
 ## 過去の週
 
+- [Week 50（2026年12月6日〜2026年12月12日）](./archives/weekly/Week50-2026-12-06.md)（独自作成） — 5 件: Workflows, Code Mode, Sandbox, Auto mode, Computer use
 - [Week 49（2026年11月29日〜2026年12月5日）](./archives/weekly/Week49-2026-11-29.md)（独自作成） — 5 件: Plugins, MCP, CLI, Hooks, Code review ほか
 - [Week 48（2026年11月22日〜2026年11月28日）](./archives/weekly/Week48-2026-11-22.md)（独自作成） — 1 件: Code Mode
 - [Week 47（2026年11月15日〜2026年11月21日）](./archives/weekly/Week47-2026-11-15.md)（独自作成） — 2 件: Scheduled tasks, Code review
@@ -85,20 +98,23 @@
 - [Week 13（2026年3月22日〜2026年3月28日）](./archives/weekly/Week13-2026-03-22.md)（公式の翻訳） — auto モード
 
 <!--
-week: 50
+week: 51
 iso_year: 2026
-week_start: 2026-12-06
-week_end: 2026-12-12
+week_start: 2026-12-13
+week_end: 2026-12-19
 source: changelog
-base_commit: 2b4d5eb1114728d989eb7ac32a2a7b1d54636105
-head_commit: 6225ed6646283667c30e077acf4dd17d9c6bb30f
-generated_at: 2026-12-14T06:05:03+09:00
-covered_versions: 2.1.339 2.1.340 2.1.341 2.1.345 2.1.346
-evidence: 2.1.345 | resume failed or stopped workflows with p in /workflows
-evidence: 2.1.339 | Remote Control, /background and /fork in Code Mode
-evidence: 2.1.341 | sandboxed commands no longer read saved logins by default
-evidence: 2.1.340 | auto mode blocks flagged MCP browser and simulator actions
-evidence: 2.1.345 | auto mode checks sandboxed Bash commands like any other
-evidence: 2.1.346 | auto mode checks edits to scripts run by hooks
-evidence: 2.1.340 | computer use in the background on macOS 15 or later
+base_commit: 6225ed6646283667c30e077acf4dd17d9c6bb30f
+head_commit: 9cc27f0f376e7a9356340779bf43bba03236efda
+generated_at: 2026-12-28T06:05:00+09:00
+covered_versions: 2.1.347 2.1.348 2.1.349 2.1.350 2.1.351 2.1.352 2.1.353
+evidence: 2.1.347 | prompt to allow an action that auto mode blocked
+evidence: 2.1.348 | allow piped or && commands for the session after an auto mode block
+evidence: 2.1.349 | auto mode asks about a command it blocked in a subagent
+evidence: 2.1.353 | auto mode block prompt shows the command description and needs a reason
+evidence: 2.1.349 | subscribing to events from MCP servers (beta)
+evidence: 2.1.352 | MCP event subscriptions no longer end after 30 minutes
+evidence: 2.1.347 | /eval-builder (beta)
+evidence: 2.1.353 | skills from MCP servers generally available
+evidence: 2.1.347 | skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds
+evidence: 2.1.349 | default concurrent subagent limit from 20 to 64
 -->
