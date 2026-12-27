@@ -49823,6 +49823,19 @@ A user can define MCP servers on Claude Code's side, in `~/.claude.json`, in a p
 * **`allowedPluginMcpServers`**: the Code session doesn't load MCP servers that users define on Claude Code's side. MCP servers bundled in plugins from marketplaces, or in plugins users install themselves, connect only when their URL matches an entry. No such plugin's local (stdio) server is admitted, and an empty list admits none. Your managed servers and the servers from the organization plugins directory still load.
 * **`deniedPluginMcpServers`**: when the key is unset or its list is empty, the app sets no `deniedMcpServers` list. When the value is not a list, or holds an entry that the app can't read, the app sets a list whose one entry is `*`, a pattern that matches every URL. See the [`deniedPluginMcpServers` reference](/docs/third-party/claude-desktop/configuration#deniedpluginmcpservers) for what the setting does and what an entry matches.
 
+> [!NOTE]
+>
+> From January 6, 2027, at the earliest, Code sessions in a new version of Claude Desktop also load the MCP servers that users define on Claude Code's side, even when `managedMcpServers` lists a server. The servers that users define include local programs that a project's `.mcp.json` starts.
+>
+> To keep the servers that users define on Claude Code's side out of Code sessions, set [`strictPluginOnlyCustomization`](/docs/third-party/claude-desktop/configuration#strictpluginonlycustomization) to `["mcp"]` in your [managed configuration](/docs/third-party/claude-desktop/configuration-format). Your managed servers, MCP servers bundled in plugins, and servers that users add in the app still load.
+>
+> Add the key in this order:
+>
+> 1. Update all your devices to Claude Desktop 19.56994.0 or later, which reads the key.
+> 2. Add the key before the version that loads the users' servers reaches your devices.
+>
+> On a device whose version doesn't read the key, the key [can turn off other settings](/docs/third-party/claude-desktop/mdm#keys-that-an-earlier-version-does-not-recognize).
+
 
 # Start Code sessions through a corporate launcher
 Source: https://claude.com/docs/third-party/claude-desktop/code-launcher
@@ -51722,7 +51735,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```json theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
