@@ -1150,662 +1150,6 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 > * `TypeError`: Ensure you're using the correct types for tool arguments
 > * `BadRequestError`: Ensure you have enough credits to access the Anthropic API
 
-> [tab] Java
->
-> > [!NOTE]
-> >
-> > This client uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Java SDK. It connects to servers that accept that version, but not to servers that accept only 2026-07-28. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
->
-> > [!NOTE]
-> >
-> > This is a quickstart demo based on Spring AI MCP auto-configuration and boot starters.
-> > To learn how to create sync and async MCP Clients manually, consult the [Java SDK Client](https://java.sdk.modelcontextprotocol.io/) documentation.
->
-> This example demonstrates how to build an interactive chatbot that combines Spring AI's Model Context Protocol (MCP) with the [Brave Search MCP Server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search). The application creates a conversational interface powered by Anthropic's Claude AI model that can perform internet searches through Brave Search, enabling natural language interactions with real-time web data.
-> [You can find the complete code for this tutorial here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/web-search/brave-chatbot)
->
-> ## System Requirements
->
-> Before starting, ensure your system meets these requirements:
->
-> * Java 17 or higher
-> * Maven 3.6+
-> * npm
-> * Anthropic API key (Claude)
-> * Brave Search API key
->
-> ## Setting Up Your Environment
->
-> 1. Install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm), which includes `npx`.
->
-> 2. Clone the repository:
->
->    ```bash theme={null}
->    git clone https://github.com/spring-projects/spring-ai-examples.git
->    cd spring-ai-examples/model-context-protocol/web-search/brave-chatbot
->    ```
->
-> 3. Set up your API keys:
->
->    ```bash theme={null}
->    export ANTHROPIC_API_KEY='your-anthropic-api-key-here'
->    export BRAVE_API_KEY='your-brave-api-key-here'
->    ```
->
-> 4. Build the application:
->
->    ```bash theme={null}
->    ./mvnw clean install
->    ```
->
-> 5. Run the application using Maven:
->    ```bash theme={null}
->    ./mvnw spring-boot:run
->    ```
->
-> > [!WARNING]
-> >
-> > Make sure you keep your `ANTHROPIC_API_KEY` and `BRAVE_API_KEY` keys secure!
->
-> ## How it Works
->
-> The application integrates Spring AI with the Brave Search MCP server through several components:
->
-> ### MCP Client Configuration
->
-> 1. Required dependencies in pom.xml:
->
-> ```xml theme={null}
-> <dependency>
->     <groupId>org.springframework.ai</groupId>
->     <artifactId>spring-ai-starter-mcp-client</artifactId>
-> </dependency>
-> <dependency>
->     <groupId>org.springframework.ai</groupId>
->     <artifactId>spring-ai-starter-model-anthropic</artifactId>
-> </dependency>
-> ```
->
-> 2. Application properties (application.yml):
->
-> ```yml theme={null}
-> spring:
->   ai:
->     mcp:
->       client:
->         enabled: true
->         name: brave-search-client
->         version: 1.0.0
->         type: SYNC
->         request-timeout: 20s
->         stdio:
->           servers-configuration: classpath:/mcp-servers-config.json
->         toolcallback:
->           enabled: true
->     anthropic:
->       api-key: ${ANTHROPIC_API_KEY}
-> ```
->
-> This activates the `spring-ai-starter-mcp-client` to create one or more `McpClient`s based on the provided server configuration.
-> The `spring.ai.mcp.client.toolcallback.enabled=true` property enables the tool callback mechanism, that automatically registers all MCP tool as spring ai tools.
-> It is enabled by default.
->
-> 3. MCP Server Configuration (`mcp-servers-config.json`):
->
-> ```json theme={null}
-> {
->   "mcpServers": {
->     "brave-search": {
->       "command": "npx",
->       "args": ["-y", "@modelcontextprotocol/server-brave-search@0.6.2"],
->       "env": {
->         "BRAVE_API_KEY": "<PUT YOUR BRAVE API KEY>"
->       }
->     }
->   }
-> }
-> ```
->
-> ### Chat Implementation
->
-> The chatbot is implemented using Spring AI's ChatClient with MCP tool integration:
->
-> ```java theme={null}
-> var chatClient = chatClientBuilder
->     .defaultSystem("You are useful assistant, expert in AI and Java.")
->     .defaultTools(SyncMcpToolCallbackProvider.builder().mcpClients(mcpSyncClients).build())
->     .defaultAdvisors(MessageChatMemoryAdvisor.builder(MessageWindowChatMemory.builder().build()).build())
->     .build();
-> ```
->
-> Key features:
->
-> * Uses Claude AI model for natural language understanding
-> * Integrates Brave Search through MCP for real-time web search capabilities
-> * Maintains conversation memory using MessageWindowChatMemory
-> * Runs as an interactive command-line application
->
-> ### Build and run
->
-> ```bash theme={null}
-> ./mvnw clean install
-> java -jar ./target/ai-mcp-brave-chatbot-0.0.1-SNAPSHOT.jar
-> ```
->
-> or
->
-> ```bash theme={null}
-> ./mvnw spring-boot:run
-> ```
->
-> The application will start an interactive chat session where you can ask questions. The chatbot will use Brave Search when it needs to find information from the internet to answer your queries.
->
-> The chatbot can:
->
-> * Answer questions using its built-in knowledge
-> * Perform web searches when needed using Brave Search
-> * Remember context from previous messages in the conversation
-> * Combine information from multiple sources to provide comprehensive answers
->
-> ### Advanced Configuration
->
-> The MCP client supports additional configuration options:
->
-> * Client customization through `McpClientCustomizer<McpClient.SyncSpec>` or `McpClientCustomizer<McpClient.AsyncSpec>` beans
-> * Multiple clients with multiple transport types: `STDIO` and Streamable HTTP
-> * Integration with Spring AI's tool execution framework
-> * Automatic client initialization and lifecycle management
->
-> To connect to a remote MCP server over Streamable HTTP, configure a connection URL:
->
-> ```properties theme={null}
-> spring.ai.mcp.client.streamable-http.connections.server1.url=http://localhost:8080
-> ```
->
-> For WebFlux-based applications, you can use the WebFlux starter instead:
->
-> ```xml theme={null}
-> <dependency>
->     <groupId>org.springframework.ai</groupId>
->     <artifactId>spring-ai-starter-mcp-client-webflux</artifactId>
-> </dependency>
-> ```
->
-> This provides similar functionality but uses a WebFlux-based Streamable HTTP transport implementation, recommended for production deployments.
-
-> [tab] Kotlin
->
-> > [!NOTE]
-> >
-> > This client uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. It connects to servers that accept that version, but not to servers that accept only 2026-07-28. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
->
-> [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/kotlin-mcp-client)
->
-> ## System Requirements
->
-> Before starting, ensure your system meets these requirements:
->
-> * JDK 17 or higher
-> * Anthropic API key (Claude)
->
-> ## Setting up your environment
->
-> First, let's install `java` and `gradle` if you haven't already.
-> You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/).
-> Verify your `java` installation:
->
-> ```bash theme={null}
-> java --version
-> ```
->
-> Now, let's create and set up your project:
->
-> ```bash macOS/Linux theme={null}
-> # Create a new directory for our project
-> mkdir kotlin-mcp-client
-> cd kotlin-mcp-client
->
-> # Initialize a new kotlin project
-> gradle init
-> ```
->
-> ```powershell Windows theme={null}
-> # Create a new directory for our project
-> md kotlin-mcp-client
-> cd kotlin-mcp-client
-> # Initialize a new kotlin project
-> gradle init
-> ```
->
-> After running `gradle init`, select **Application** as the project type, **Kotlin** as the programming language.
->
-> Alternatively, you can create a Kotlin application using the [IntelliJ IDEA project wizard](https://kotlinlang.org/docs/jvm-get-started.html).
->
-> After creating the project, replace the contents of your `build.gradle.kts` with:
->
-> ```kotlin build.gradle.kts theme={null}
-> // Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
-> val mcpVersion = "0.16.0"
-> val ktorVersion = "3.2.3"
-> val anthropicVersion = "2.15.0"
-> val slf4jVersion = "2.0.17"
->
-> plugins {
->     kotlin("jvm") version "2.3.20"
->     id("com.gradleup.shadow") version "8.3.9"
->     application
-> }
->
-> version = "0.1.0"
->
-> repositories {
->     mavenCentral()
-> }
->
-> application {
->     mainClass.set("MainKt")
-> }
->
-> dependencies {
->     implementation("io.modelcontextprotocol:kotlin-sdk:$mcpVersion")
->     implementation("io.ktor:ktor-client-cio:$ktorVersion")
->     implementation("com.anthropic:anthropic-java:$anthropicVersion")
->     implementation("org.slf4j:slf4j-simple:$slf4jVersion")
-> }
-> ```
->
-> Verify that everything is set up correctly:
->
-> ```bash theme={null}
-> ./gradlew build
-> ```
->
-> ## Setting up your API key
->
-> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
->
-> Set up your API key:
->
-> ```bash theme={null}
-> export ANTHROPIC_API_KEY='your-anthropic-api-key-here'
-> ```
->
-> > [!WARNING]
-> >
-> > Make sure you keep your `ANTHROPIC_API_KEY` secure!
->
-> ## Creating the Client
->
-> ### Basic Client Structure
->
-> First, let's create the basic client class:
->
-> ```kotlin theme={null}
-> private const val MODEL = "claude-haiku-5-5"
-> // The model thinks adaptively unless told otherwise, and max_tokens caps thinking
-> // plus the reply, so leave room for both.
-> private const val MAX_TOKENS = 10_000L
-> private const val MAX_TOOL_TURNS = 10
->
-> class MCPClient(apiKey: String) : AutoCloseable {
->     private val anthropic = AnthropicOkHttpClient.builder()
->         .apiKey(apiKey)
->         .build()
->
->   private val mcp: Client = Client(
->         clientInfo = Implementation(name = "mcp-client-cli", version = "1.0.0")
->   )
->     private var serverProcess: Process? = null
->     private lateinit var tools: List<ToolUnion>
->
->     // methods will go here
->
->     override fun close() {
->         runBlocking {
->             mcp.close()
->         }
->         serverProcess?.destroy()
->         anthropic.close()
->     }
-> }
-> ```
->
-> ### Server connection management
->
-> Next, we'll implement the method to connect to an MCP server:
->
-> ```kotlin theme={null}
-> suspend fun connectToServer(serverScriptPath: String) {
->     val command = buildList {
->         when (serverScriptPath.substringAfterLast(".")) {
->             "js" -> add("node")
->             "py" -> add(if (System.getProperty("os.name").lowercase().contains("win")) "python" else "python3")
->             "jar" -> addAll(listOf("java", "-jar"))
->             else -> throw IllegalArgumentException("Server script must be a .js, .py or .jar file")
->         }
->         add(serverScriptPath)
->     }
->
->     val process = ProcessBuilder(command).start()
->     serverProcess = process
->
->     val transport = StdioClientTransport(
->         input = process.inputStream.asSource().buffered(),
->         output = process.outputStream.asSink().buffered(),
->     )
->
->     mcp.connect(transport)
->
->     val toolsResult = mcp.listTools()
->     tools = toolsResult.tools.map { tool ->
->         ToolUnion.ofTool(
->             Tool.builder()
->                 .name(tool.name)
->                 .description(tool.description ?: "")
->                 .inputSchema(
->                     Tool.InputSchema.builder()
->                         .type(JsonValue.from(tool.inputSchema.type))
->                         .properties(tool.inputSchema.properties?.toJsonValue() ?: EmptyJsonObject.toJsonValue())
->                         .putAdditionalProperty("required", JsonValue.from(tool.inputSchema.required))
->                         .build(),
->                 )
->                 .build(),
->         )
->     }
->     println("Connected to server with tools: ${tools.joinToString(", ") { it.tool().get().name() }}")
-> }
-> ```
->
-> > [accordion] JsonObject.toJsonValue() helper
-> >
-> > This helper converts a kotlinx.serialization `JsonObject` to an Anthropic SDK `JsonValue` using Jackson:
-> >
-> > ```kotlin theme={null}
-> > private fun JsonObject.toJsonValue(): JsonValue {
-> >     val mapper = ObjectMapper()
-> >     val node = mapper.readTree(this.toString())
-> >     return JsonValue.fromJsonNode(node)
-> > }
-> > ```
->
-> ### Query processing logic
->
-> Now let's add the core functionality for processing queries and handling tool calls. Claude can request several tools in one turn and can request more after reading their results, so the client runs a loop: it executes every requested tool, sends all of the results back in one message, and repeats until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached:
->
-> ```kotlin theme={null}
-> suspend fun processQuery(query: String): String {
->     val messages = mutableListOf(
->         MessageParam.builder()
->             .role(MessageParam.Role.USER)
->             .content(query)
->             .build(),
->     )
->
->     var response = anthropic.messages().create(
->         MessageCreateParams.builder()
->             .model(MODEL)
->             .maxTokens(MAX_TOKENS)
->             .messages(messages)
->             .tools(tools)
->             .build(),
->     )
->
->     val finalText = mutableListOf<String>()
->
->     repeat(MAX_TOOL_TURNS) {
->         val toolUses = mutableListOf<ToolUseBlock>()
->         response.content().forEach { block ->
->             when {
->                 block.isText() -> finalText.add(block.text().get().text())
->                 block.isToolUse() -> toolUses.add(block.toolUse().get())
->             }
->         }
->
->         if (toolUses.isEmpty()) return finalText.joinToString("\n")
->
->         val toolResults = toolUses.map { toolUse ->
->             val toolArgs = toolUse._input().convert(object : TypeReference<Map<String, JsonValue>>() {})
->             finalText.add("[Calling tool ${toolUse.name()} with args $toolArgs]")
->
->             val result = mcp.callTool(
->                 name = toolUse.name(),
->                 arguments = toolArgs ?: emptyMap(),
->             )
->
->             // content is a list of block types, so forward only the text ones. MCP
->             // and Anthropic block shapes differ, so other kinds need converting.
->             ContentBlockParam.ofToolResult(
->                 ToolResultBlockParam.builder()
->                     .toolUseId(toolUse.id())
->                     .content(result.content.filterIsInstance<TextContent>().joinToString("\n") { it.text })
->                     .apply { if (result.isError == true) isError(true) }
->                     .build(),
->             )
->         }
->
->         // Replay the full assistant turn, tool_use blocks included, then send
->         // every tool result of this turn in one user message.
->         messages.add(
->             MessageParam.builder()
->                 .role(MessageParam.Role.ASSISTANT)
->                 .contentOfBlockParams(response.content().map { it.toParam() })
->                 .build(),
->         )
->         messages.add(
->             MessageParam.builder()
->                 .role(MessageParam.Role.USER)
->                 .contentOfBlockParams(toolResults)
->                 .build(),
->         )
->
->         response = anthropic.messages().create(
->             MessageCreateParams.builder()
->                 .model(MODEL)
->                 .maxTokens(MAX_TOKENS)
->                 .messages(messages)
->                 .tools(tools)
->                 .build(),
->         )
->     }
->
->     // The turn cap was hit. Keep the last response's text. If it asked for
->     // more tools, say they were not run.
->     var wantsTools = false
->     response.content().forEach { block ->
->         when {
->             block.isText() -> finalText.add(block.text().get().text())
->             block.isToolUse() -> wantsTools = true
->         }
->     }
->     if (wantsTools) finalText.add("[Stopped after $MAX_TOOL_TURNS tool-use turns]")
->
->     return finalText.joinToString("\n")
-> }
-> ```
->
-> `callTool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why the code narrows to `TextContent` before reading `.text`. A tool that fails does not throw here: it answers with `isError` set, and passing that flag on through `ToolResultBlockParam` lets Claude read the message and try something else. Every tool result carries the `id` of the `tool_use` block it answers, and the assistant turn goes back exactly as returned, so the conversation stays valid for the next call.
->
-> ### Interactive chat
->
-> We'll add the chat loop:
->
-> ```kotlin theme={null}
-> suspend fun chatLoop() {
->     println("\nMCP Client Started!")
->     println("Type your queries or 'quit' to exit.")
->
->     while (true) {
->         print("\nQuery: ")
->         val message = readlnOrNull() ?: break
->         if (message.trim().lowercase() == "quit") break
->
->         try {
->             val response = processQuery(message)
->             println("\n$response")
->         } catch (e: Exception) {
->             println("\nError: ${e.message}")
->         }
->     }
-> }
-> ```
->
-> ### Main entry point
->
-> Finally, we'll add the main execution function:
->
-> ```kotlin theme={null}
-> fun main(args: Array<String>) = runBlocking {
->     require(args.isNotEmpty()) { "Usage: java -jar <path> <path_to_server_script>" }
->
->     val apiKey = System.getenv("ANTHROPIC_API_KEY")
->     require(!apiKey.isNullOrBlank()) { "ANTHROPIC_API_KEY environment variable is not set" }
->
->     val client = MCPClient(apiKey)
->     client.use {
->         client.connectToServer(args.first())
->         client.chatLoop()
->     }
-> }
-> ```
->
-> ## Running the client
->
-> To run your client with any MCP server:
->
-> ```bash theme={null}
-> ./gradlew build
->
-> # Run the client
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar path/to/server.jar # JVM server
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar path/to/server.py  # Python server
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar path/to/build/index.js # Node server
-> ```
->
-> Alternatively, you can run directly with Gradle:
->
-> ```bash theme={null}
-> ./gradlew run --args="path/to/server.jar"
-> ```
->
-> > [!NOTE]
-> >
-> > If you're continuing the weather tutorial from the server quickstart, your command might look something like this: `java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar .../samples/weather-stdio-server/build/libs/weather-stdio-server-0.1.0-all.jar`
->
-> **The client will:**
->
-> 1. Connect to the specified server
-> 2. List available tools
-> 3. Start an interactive chat session where you can:
->    * Enter queries
->    * See tool executions
->    * Get responses from Claude
->
-> ## How it works
->
-> Here's a high-level workflow schema:
->
-> ```mermaid theme={null}
-> ---
-> config:
->     theme: neutral
-> ---
-> sequenceDiagram
->     actor User
->     participant Client
->     participant Claude
->     participant MCP_Server as MCP Server
->     participant Tools
->
->     User->>Client: Send query
->     Client<<->>MCP_Server: Get available tools
->     Client->>Claude: Send query with tool descriptions
->     loop Until Claude answers without tool_use blocks, or MAX_TOOL_TURNS is reached
->         Claude-->>Client: Return tool_use blocks
->         Client->>MCP_Server: Request every tool execution
->         MCP_Server->>Tools: Execute chosen tools
->         Tools-->>MCP_Server: Return results
->         MCP_Server-->>Client: Send results
->         Client->>Claude: Replay assistant turn, send all tool results in one message
->     end
->     Claude-->>Client: Provide final response
->     Client-->>User: Display response
-> ```
->
-> When you submit a query:
->
-> 1. The client gets the list of available tools from the server
-> 2. Your query is sent to Claude along with tool descriptions
-> 3. Claude decides which tools (if any) to use
-> 4. The client executes every requested tool call through the server and forwards the `isError` flag of any call that failed
-> 5. The client replays the assistant turn and sends all tool results back to Claude in one message, with the tool descriptions attached again
-> 6. Steps 3 to 5 repeat until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached
-> 7. The response is displayed to you
->
-> ## Best practices
->
-> 1. **Error Handling**
->    * Check `result.isError` on every tool result and forward it with `isError(true)`, since a failing tool answers with that flag instead of throwing
->    * Keep `MAX_TOOL_TURNS` in place so a run that keeps requesting tools stops with a visible message
->    * Leverage Kotlin's type system to model errors explicitly
->    * Wrap external tool and API calls in `try-catch` blocks when exceptions are possible
->    * Provide clear and meaningful error messages
->    * Handle network timeouts and connection issues gracefully
-> 2. **Security**
->    * Store API keys and secrets securely in `local.properties`, environment variables, or secret managers
->    * Validate all external responses to avoid unexpected or unsafe data usage
->    * Be cautious with permissions and trust boundaries when using tools
-> 3. **Environment**
->    * Set `ANTHROPIC_API_KEY` through environment variables rather than hardcoding
->    * Use `.env` files with appropriate `.gitignore` rules for local development
->
-> ## Troubleshooting
->
-> ### Server Path Issues
->
-> * Double-check the path to your server script is correct
-> * Use the absolute path if the relative path isn't working
-> * For Windows users, make sure to use forward slashes (/) or escaped backslashes (\\) in the path
-> * Make sure that the required runtime is installed (java for Java, npm for Node.js, or uv for Python)
-> * Verify the server file has the correct extension (.jar for Java, .js for Node.js or .py for Python)
->
-> Example of correct path usage:
->
-> ```bash theme={null}
-> # Relative path
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar ./server/build/libs/server.jar
->
-> # Absolute path
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar /Users/username/projects/mcp-server/build/libs/server.jar
->
-> # Windows path (either format works)
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:/projects/mcp-server/build/libs/server.jar
-> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:\\projects\\mcp-server\\build\\libs\\server.jar
-> ```
->
-> ### Build Issues
->
-> * Use `./gradlew build` or `./gradlew shadowJar` (not `./gradlew jar`) to create the shadow JAR with all dependencies
-> * If you get JDK version errors, ensure your installed JDK is version 17 or higher
->
-> ### Response Timing
->
-> * The first response might take up to 30 seconds to return
-> * This is normal and happens while:
->   * The server initializes
->   * Claude processes the query
->   * Tools are being executed
-> * Subsequent responses are typically faster
-> * Don't interrupt the process during this initial waiting period
->
-> ### Common Error Messages
->
-> If you see:
->
-> * `Connection closed`: Check your server path, and run the server command directly to see whether it starts
-> * `Tool execution failed`: Verify the tool's required environment variables are set
-> * `[Stopped after 10 tool-use turns]`: Claude was still requesting tools when `MAX_TOOL_TURNS` ran out, so raise the cap or narrow the query
-> * `ANTHROPIC_API_KEY is not set`: Check your environment variables
-
 > [tab] C#
 >
 > [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/csharp-sdk/tree/main/samples/QuickstartClient)
@@ -3174,6 +2518,662 @@ Before you begin, it helps to have gone through our [Build an MCP Server](/docs/
 > * `Anthropic request failed with ...`: The response body follows the status and names the cause, such as an invalid key or insufficient credits
 > * `[Stopped after 10 tool-use turns]`: The query reached `MAX_TOOL_TURNS`. Raise the constant for workflows that need more rounds
 
+> [tab] Java
+>
+> > [!NOTE]
+> >
+> > This client uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Java SDK. It connects to servers that accept that version, but not to servers that accept only 2026-07-28. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
+>
+> > [!NOTE]
+> >
+> > This is a quickstart demo based on Spring AI MCP auto-configuration and boot starters.
+> > To learn how to create sync and async MCP Clients manually, consult the [Java SDK Client](https://java.sdk.modelcontextprotocol.io/) documentation.
+>
+> This example demonstrates how to build an interactive chatbot that combines Spring AI's Model Context Protocol (MCP) with the [Brave Search MCP Server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search). The application creates a conversational interface powered by Anthropic's Claude AI model that can perform internet searches through Brave Search, enabling natural language interactions with real-time web data.
+> [You can find the complete code for this tutorial here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/web-search/brave-chatbot)
+>
+> ## System Requirements
+>
+> Before starting, ensure your system meets these requirements:
+>
+> * Java 17 or higher
+> * Maven 3.6+
+> * npm
+> * Anthropic API key (Claude)
+> * Brave Search API key
+>
+> ## Setting Up Your Environment
+>
+> 1. Install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm), which includes `npx`.
+>
+> 2. Clone the repository:
+>
+>    ```bash theme={null}
+>    git clone https://github.com/spring-projects/spring-ai-examples.git
+>    cd spring-ai-examples/model-context-protocol/web-search/brave-chatbot
+>    ```
+>
+> 3. Set up your API keys:
+>
+>    ```bash theme={null}
+>    export ANTHROPIC_API_KEY='your-anthropic-api-key-here'
+>    export BRAVE_API_KEY='your-brave-api-key-here'
+>    ```
+>
+> 4. Build the application:
+>
+>    ```bash theme={null}
+>    ./mvnw clean install
+>    ```
+>
+> 5. Run the application using Maven:
+>    ```bash theme={null}
+>    ./mvnw spring-boot:run
+>    ```
+>
+> > [!WARNING]
+> >
+> > Make sure you keep your `ANTHROPIC_API_KEY` and `BRAVE_API_KEY` keys secure!
+>
+> ## How it Works
+>
+> The application integrates Spring AI with the Brave Search MCP server through several components:
+>
+> ### MCP Client Configuration
+>
+> 1. Required dependencies in pom.xml:
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>org.springframework.ai</groupId>
+>     <artifactId>spring-ai-starter-mcp-client</artifactId>
+> </dependency>
+> <dependency>
+>     <groupId>org.springframework.ai</groupId>
+>     <artifactId>spring-ai-starter-model-anthropic</artifactId>
+> </dependency>
+> ```
+>
+> 2. Application properties (application.yml):
+>
+> ```yml theme={null}
+> spring:
+>   ai:
+>     mcp:
+>       client:
+>         enabled: true
+>         name: brave-search-client
+>         version: 1.0.0
+>         type: SYNC
+>         request-timeout: 20s
+>         stdio:
+>           servers-configuration: classpath:/mcp-servers-config.json
+>         toolcallback:
+>           enabled: true
+>     anthropic:
+>       api-key: ${ANTHROPIC_API_KEY}
+> ```
+>
+> This activates the `spring-ai-starter-mcp-client` to create one or more `McpClient`s based on the provided server configuration.
+> The `spring.ai.mcp.client.toolcallback.enabled=true` property enables the tool callback mechanism, that automatically registers all MCP tool as spring ai tools.
+> It is enabled by default.
+>
+> 3. MCP Server Configuration (`mcp-servers-config.json`):
+>
+> ```json theme={null}
+> {
+>   "mcpServers": {
+>     "brave-search": {
+>       "command": "npx",
+>       "args": ["-y", "@modelcontextprotocol/server-brave-search@0.6.2"],
+>       "env": {
+>         "BRAVE_API_KEY": "<PUT YOUR BRAVE API KEY>"
+>       }
+>     }
+>   }
+> }
+> ```
+>
+> ### Chat Implementation
+>
+> The chatbot is implemented using Spring AI's ChatClient with MCP tool integration:
+>
+> ```java theme={null}
+> var chatClient = chatClientBuilder
+>     .defaultSystem("You are useful assistant, expert in AI and Java.")
+>     .defaultTools(SyncMcpToolCallbackProvider.builder().mcpClients(mcpSyncClients).build())
+>     .defaultAdvisors(MessageChatMemoryAdvisor.builder(MessageWindowChatMemory.builder().build()).build())
+>     .build();
+> ```
+>
+> Key features:
+>
+> * Uses Claude AI model for natural language understanding
+> * Integrates Brave Search through MCP for real-time web search capabilities
+> * Maintains conversation memory using MessageWindowChatMemory
+> * Runs as an interactive command-line application
+>
+> ### Build and run
+>
+> ```bash theme={null}
+> ./mvnw clean install
+> java -jar ./target/ai-mcp-brave-chatbot-0.0.1-SNAPSHOT.jar
+> ```
+>
+> or
+>
+> ```bash theme={null}
+> ./mvnw spring-boot:run
+> ```
+>
+> The application will start an interactive chat session where you can ask questions. The chatbot will use Brave Search when it needs to find information from the internet to answer your queries.
+>
+> The chatbot can:
+>
+> * Answer questions using its built-in knowledge
+> * Perform web searches when needed using Brave Search
+> * Remember context from previous messages in the conversation
+> * Combine information from multiple sources to provide comprehensive answers
+>
+> ### Advanced Configuration
+>
+> The MCP client supports additional configuration options:
+>
+> * Client customization through `McpClientCustomizer<McpClient.SyncSpec>` or `McpClientCustomizer<McpClient.AsyncSpec>` beans
+> * Multiple clients with multiple transport types: `STDIO` and Streamable HTTP
+> * Integration with Spring AI's tool execution framework
+> * Automatic client initialization and lifecycle management
+>
+> To connect to a remote MCP server over Streamable HTTP, configure a connection URL:
+>
+> ```properties theme={null}
+> spring.ai.mcp.client.streamable-http.connections.server1.url=http://localhost:8080
+> ```
+>
+> For WebFlux-based applications, you can use the WebFlux starter instead:
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>org.springframework.ai</groupId>
+>     <artifactId>spring-ai-starter-mcp-client-webflux</artifactId>
+> </dependency>
+> ```
+>
+> This provides similar functionality but uses a WebFlux-based Streamable HTTP transport implementation, recommended for production deployments.
+
+> [tab] Kotlin
+>
+> > [!NOTE]
+> >
+> > This client uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. It connects to servers that accept that version, but not to servers that accept only 2026-07-28. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
+>
+> [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/kotlin-mcp-client)
+>
+> ## System Requirements
+>
+> Before starting, ensure your system meets these requirements:
+>
+> * JDK 17 or higher
+> * Anthropic API key (Claude)
+>
+> ## Setting up your environment
+>
+> First, let's install `java` and `gradle` if you haven't already.
+> You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/).
+> Verify your `java` installation:
+>
+> ```bash theme={null}
+> java --version
+> ```
+>
+> Now, let's create and set up your project:
+>
+> ```bash macOS/Linux theme={null}
+> # Create a new directory for our project
+> mkdir kotlin-mcp-client
+> cd kotlin-mcp-client
+>
+> # Initialize a new kotlin project
+> gradle init
+> ```
+>
+> ```powershell Windows theme={null}
+> # Create a new directory for our project
+> md kotlin-mcp-client
+> cd kotlin-mcp-client
+> # Initialize a new kotlin project
+> gradle init
+> ```
+>
+> After running `gradle init`, select **Application** as the project type, **Kotlin** as the programming language.
+>
+> Alternatively, you can create a Kotlin application using the [IntelliJ IDEA project wizard](https://kotlinlang.org/docs/jvm-get-started.html).
+>
+> After creating the project, replace the contents of your `build.gradle.kts` with:
+>
+> ```kotlin build.gradle.kts theme={null}
+> // Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
+> val mcpVersion = "0.16.0"
+> val ktorVersion = "3.2.3"
+> val anthropicVersion = "2.15.0"
+> val slf4jVersion = "2.0.17"
+>
+> plugins {
+>     kotlin("jvm") version "2.3.20"
+>     id("com.gradleup.shadow") version "8.3.9"
+>     application
+> }
+>
+> version = "0.1.0"
+>
+> repositories {
+>     mavenCentral()
+> }
+>
+> application {
+>     mainClass.set("MainKt")
+> }
+>
+> dependencies {
+>     implementation("io.modelcontextprotocol:kotlin-sdk:$mcpVersion")
+>     implementation("io.ktor:ktor-client-cio:$ktorVersion")
+>     implementation("com.anthropic:anthropic-java:$anthropicVersion")
+>     implementation("org.slf4j:slf4j-simple:$slf4jVersion")
+> }
+> ```
+>
+> Verify that everything is set up correctly:
+>
+> ```bash theme={null}
+> ./gradlew build
+> ```
+>
+> ## Setting up your API key
+>
+> You'll need an Anthropic API key from the [Claude Console](https://platform.claude.com/keys/api-keys).
+>
+> Set up your API key:
+>
+> ```bash theme={null}
+> export ANTHROPIC_API_KEY='your-anthropic-api-key-here'
+> ```
+>
+> > [!WARNING]
+> >
+> > Make sure you keep your `ANTHROPIC_API_KEY` secure!
+>
+> ## Creating the Client
+>
+> ### Basic Client Structure
+>
+> First, let's create the basic client class:
+>
+> ```kotlin theme={null}
+> private const val MODEL = "claude-haiku-5-5"
+> // The model thinks adaptively unless told otherwise, and max_tokens caps thinking
+> // plus the reply, so leave room for both.
+> private const val MAX_TOKENS = 10_000L
+> private const val MAX_TOOL_TURNS = 10
+>
+> class MCPClient(apiKey: String) : AutoCloseable {
+>     private val anthropic = AnthropicOkHttpClient.builder()
+>         .apiKey(apiKey)
+>         .build()
+>
+>   private val mcp: Client = Client(
+>         clientInfo = Implementation(name = "mcp-client-cli", version = "1.0.0")
+>   )
+>     private var serverProcess: Process? = null
+>     private lateinit var tools: List<ToolUnion>
+>
+>     // methods will go here
+>
+>     override fun close() {
+>         runBlocking {
+>             mcp.close()
+>         }
+>         serverProcess?.destroy()
+>         anthropic.close()
+>     }
+> }
+> ```
+>
+> ### Server connection management
+>
+> Next, we'll implement the method to connect to an MCP server:
+>
+> ```kotlin theme={null}
+> suspend fun connectToServer(serverScriptPath: String) {
+>     val command = buildList {
+>         when (serverScriptPath.substringAfterLast(".")) {
+>             "js" -> add("node")
+>             "py" -> add(if (System.getProperty("os.name").lowercase().contains("win")) "python" else "python3")
+>             "jar" -> addAll(listOf("java", "-jar"))
+>             else -> throw IllegalArgumentException("Server script must be a .js, .py or .jar file")
+>         }
+>         add(serverScriptPath)
+>     }
+>
+>     val process = ProcessBuilder(command).start()
+>     serverProcess = process
+>
+>     val transport = StdioClientTransport(
+>         input = process.inputStream.asSource().buffered(),
+>         output = process.outputStream.asSink().buffered(),
+>     )
+>
+>     mcp.connect(transport)
+>
+>     val toolsResult = mcp.listTools()
+>     tools = toolsResult.tools.map { tool ->
+>         ToolUnion.ofTool(
+>             Tool.builder()
+>                 .name(tool.name)
+>                 .description(tool.description ?: "")
+>                 .inputSchema(
+>                     Tool.InputSchema.builder()
+>                         .type(JsonValue.from(tool.inputSchema.type))
+>                         .properties(tool.inputSchema.properties?.toJsonValue() ?: EmptyJsonObject.toJsonValue())
+>                         .putAdditionalProperty("required", JsonValue.from(tool.inputSchema.required))
+>                         .build(),
+>                 )
+>                 .build(),
+>         )
+>     }
+>     println("Connected to server with tools: ${tools.joinToString(", ") { it.tool().get().name() }}")
+> }
+> ```
+>
+> > [accordion] JsonObject.toJsonValue() helper
+> >
+> > This helper converts a kotlinx.serialization `JsonObject` to an Anthropic SDK `JsonValue` using Jackson:
+> >
+> > ```kotlin theme={null}
+> > private fun JsonObject.toJsonValue(): JsonValue {
+> >     val mapper = ObjectMapper()
+> >     val node = mapper.readTree(this.toString())
+> >     return JsonValue.fromJsonNode(node)
+> > }
+> > ```
+>
+> ### Query processing logic
+>
+> Now let's add the core functionality for processing queries and handling tool calls. Claude can request several tools in one turn and can request more after reading their results, so the client runs a loop: it executes every requested tool, sends all of the results back in one message, and repeats until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached:
+>
+> ```kotlin theme={null}
+> suspend fun processQuery(query: String): String {
+>     val messages = mutableListOf(
+>         MessageParam.builder()
+>             .role(MessageParam.Role.USER)
+>             .content(query)
+>             .build(),
+>     )
+>
+>     var response = anthropic.messages().create(
+>         MessageCreateParams.builder()
+>             .model(MODEL)
+>             .maxTokens(MAX_TOKENS)
+>             .messages(messages)
+>             .tools(tools)
+>             .build(),
+>     )
+>
+>     val finalText = mutableListOf<String>()
+>
+>     repeat(MAX_TOOL_TURNS) {
+>         val toolUses = mutableListOf<ToolUseBlock>()
+>         response.content().forEach { block ->
+>             when {
+>                 block.isText() -> finalText.add(block.text().get().text())
+>                 block.isToolUse() -> toolUses.add(block.toolUse().get())
+>             }
+>         }
+>
+>         if (toolUses.isEmpty()) return finalText.joinToString("\n")
+>
+>         val toolResults = toolUses.map { toolUse ->
+>             val toolArgs = toolUse._input().convert(object : TypeReference<Map<String, JsonValue>>() {})
+>             finalText.add("[Calling tool ${toolUse.name()} with args $toolArgs]")
+>
+>             val result = mcp.callTool(
+>                 name = toolUse.name(),
+>                 arguments = toolArgs ?: emptyMap(),
+>             )
+>
+>             // content is a list of block types, so forward only the text ones. MCP
+>             // and Anthropic block shapes differ, so other kinds need converting.
+>             ContentBlockParam.ofToolResult(
+>                 ToolResultBlockParam.builder()
+>                     .toolUseId(toolUse.id())
+>                     .content(result.content.filterIsInstance<TextContent>().joinToString("\n") { it.text })
+>                     .apply { if (result.isError == true) isError(true) }
+>                     .build(),
+>             )
+>         }
+>
+>         // Replay the full assistant turn, tool_use blocks included, then send
+>         // every tool result of this turn in one user message.
+>         messages.add(
+>             MessageParam.builder()
+>                 .role(MessageParam.Role.ASSISTANT)
+>                 .contentOfBlockParams(response.content().map { it.toParam() })
+>                 .build(),
+>         )
+>         messages.add(
+>             MessageParam.builder()
+>                 .role(MessageParam.Role.USER)
+>                 .contentOfBlockParams(toolResults)
+>                 .build(),
+>         )
+>
+>         response = anthropic.messages().create(
+>             MessageCreateParams.builder()
+>                 .model(MODEL)
+>                 .maxTokens(MAX_TOKENS)
+>                 .messages(messages)
+>                 .tools(tools)
+>                 .build(),
+>         )
+>     }
+>
+>     // The turn cap was hit. Keep the last response's text. If it asked for
+>     // more tools, say they were not run.
+>     var wantsTools = false
+>     response.content().forEach { block ->
+>         when {
+>             block.isText() -> finalText.add(block.text().get().text())
+>             block.isToolUse() -> wantsTools = true
+>         }
+>     }
+>     if (wantsTools) finalText.add("[Stopped after $MAX_TOOL_TURNS tool-use turns]")
+>
+>     return finalText.joinToString("\n")
+> }
+> ```
+>
+> `callTool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why the code narrows to `TextContent` before reading `.text`. A tool that fails does not throw here: it answers with `isError` set, and passing that flag on through `ToolResultBlockParam` lets Claude read the message and try something else. Every tool result carries the `id` of the `tool_use` block it answers, and the assistant turn goes back exactly as returned, so the conversation stays valid for the next call.
+>
+> ### Interactive chat
+>
+> We'll add the chat loop:
+>
+> ```kotlin theme={null}
+> suspend fun chatLoop() {
+>     println("\nMCP Client Started!")
+>     println("Type your queries or 'quit' to exit.")
+>
+>     while (true) {
+>         print("\nQuery: ")
+>         val message = readlnOrNull() ?: break
+>         if (message.trim().lowercase() == "quit") break
+>
+>         try {
+>             val response = processQuery(message)
+>             println("\n$response")
+>         } catch (e: Exception) {
+>             println("\nError: ${e.message}")
+>         }
+>     }
+> }
+> ```
+>
+> ### Main entry point
+>
+> Finally, we'll add the main execution function:
+>
+> ```kotlin theme={null}
+> fun main(args: Array<String>) = runBlocking {
+>     require(args.isNotEmpty()) { "Usage: java -jar <path> <path_to_server_script>" }
+>
+>     val apiKey = System.getenv("ANTHROPIC_API_KEY")
+>     require(!apiKey.isNullOrBlank()) { "ANTHROPIC_API_KEY environment variable is not set" }
+>
+>     val client = MCPClient(apiKey)
+>     client.use {
+>         client.connectToServer(args.first())
+>         client.chatLoop()
+>     }
+> }
+> ```
+>
+> ## Running the client
+>
+> To run your client with any MCP server:
+>
+> ```bash theme={null}
+> ./gradlew build
+>
+> # Run the client
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar path/to/server.jar # JVM server
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar path/to/server.py  # Python server
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar path/to/build/index.js # Node server
+> ```
+>
+> Alternatively, you can run directly with Gradle:
+>
+> ```bash theme={null}
+> ./gradlew run --args="path/to/server.jar"
+> ```
+>
+> > [!NOTE]
+> >
+> > If you're continuing the weather tutorial from the server quickstart, your command might look something like this: `java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar .../samples/weather-stdio-server/build/libs/weather-stdio-server-0.1.0-all.jar`
+>
+> **The client will:**
+>
+> 1. Connect to the specified server
+> 2. List available tools
+> 3. Start an interactive chat session where you can:
+>    * Enter queries
+>    * See tool executions
+>    * Get responses from Claude
+>
+> ## How it works
+>
+> Here's a high-level workflow schema:
+>
+> ```mermaid theme={null}
+> ---
+> config:
+>     theme: neutral
+> ---
+> sequenceDiagram
+>     actor User
+>     participant Client
+>     participant Claude
+>     participant MCP_Server as MCP Server
+>     participant Tools
+>
+>     User->>Client: Send query
+>     Client<<->>MCP_Server: Get available tools
+>     Client->>Claude: Send query with tool descriptions
+>     loop Until Claude answers without tool_use blocks, or MAX_TOOL_TURNS is reached
+>         Claude-->>Client: Return tool_use blocks
+>         Client->>MCP_Server: Request every tool execution
+>         MCP_Server->>Tools: Execute chosen tools
+>         Tools-->>MCP_Server: Return results
+>         MCP_Server-->>Client: Send results
+>         Client->>Claude: Replay assistant turn, send all tool results in one message
+>     end
+>     Claude-->>Client: Provide final response
+>     Client-->>User: Display response
+> ```
+>
+> When you submit a query:
+>
+> 1. The client gets the list of available tools from the server
+> 2. Your query is sent to Claude along with tool descriptions
+> 3. Claude decides which tools (if any) to use
+> 4. The client executes every requested tool call through the server and forwards the `isError` flag of any call that failed
+> 5. The client replays the assistant turn and sends all tool results back to Claude in one message, with the tool descriptions attached again
+> 6. Steps 3 to 5 repeat until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached
+> 7. The response is displayed to you
+>
+> ## Best practices
+>
+> 1. **Error Handling**
+>    * Check `result.isError` on every tool result and forward it with `isError(true)`, since a failing tool answers with that flag instead of throwing
+>    * Keep `MAX_TOOL_TURNS` in place so a run that keeps requesting tools stops with a visible message
+>    * Leverage Kotlin's type system to model errors explicitly
+>    * Wrap external tool and API calls in `try-catch` blocks when exceptions are possible
+>    * Provide clear and meaningful error messages
+>    * Handle network timeouts and connection issues gracefully
+> 2. **Security**
+>    * Store API keys and secrets securely in `local.properties`, environment variables, or secret managers
+>    * Validate all external responses to avoid unexpected or unsafe data usage
+>    * Be cautious with permissions and trust boundaries when using tools
+> 3. **Environment**
+>    * Set `ANTHROPIC_API_KEY` through environment variables rather than hardcoding
+>    * Use `.env` files with appropriate `.gitignore` rules for local development
+>
+> ## Troubleshooting
+>
+> ### Server Path Issues
+>
+> * Double-check the path to your server script is correct
+> * Use the absolute path if the relative path isn't working
+> * For Windows users, make sure to use forward slashes (/) or escaped backslashes (\\) in the path
+> * Make sure that the required runtime is installed (java for Java, npm for Node.js, or uv for Python)
+> * Verify the server file has the correct extension (.jar for Java, .js for Node.js or .py for Python)
+>
+> Example of correct path usage:
+>
+> ```bash theme={null}
+> # Relative path
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar ./server/build/libs/server.jar
+>
+> # Absolute path
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar /Users/username/projects/mcp-server/build/libs/server.jar
+>
+> # Windows path (either format works)
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:/projects/mcp-server/build/libs/server.jar
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:\\projects\\mcp-server\\build\\libs\\server.jar
+> ```
+>
+> ### Build Issues
+>
+> * Use `./gradlew build` or `./gradlew shadowJar` (not `./gradlew jar`) to create the shadow JAR with all dependencies
+> * If you get JDK version errors, ensure your installed JDK is version 17 or higher
+>
+> ### Response Timing
+>
+> * The first response might take up to 30 seconds to return
+> * This is normal and happens while:
+>   * The server initializes
+>   * Claude processes the query
+>   * Tools are being executed
+> * Subsequent responses are typically faster
+> * Don't interrupt the process during this initial waiting period
+>
+> ### Common Error Messages
+>
+> If you see:
+>
+> * `Connection closed`: Check your server path, and run the server command directly to see whether it starts
+> * `Tool execution failed`: Verify the tool's required environment variables are set
+> * `[Stopped after 10 tool-use turns]`: Claude was still requesting tools when `MAX_TOOL_TURNS` ran out, so raise the cap or narrow the query
+> * `ANTHROPIC_API_KEY is not set`: Check your environment variables
+
 ## Next steps
 
 > [card] [Example servers](/examples)
@@ -4125,671 +4125,6 @@ This tutorial will primarily focus on tools.
 >
 > Save the file, and restart **Claude for Desktop**.
 
-> [tab] Java
->
-> > [!NOTE]
-> >
-> > This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Java SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
->
-> > [!NOTE]
-> >
-> > This is a quickstart demo based on Spring AI MCP auto-configuration and boot starters.
-> > To learn how to create sync and async MCP Servers, manually, consult the [Java SDK Server](https://java.sdk.modelcontextprotocol.io/) documentation.
->
-> Let's get started with building our weather server!
-> [You can find the complete code for what we'll be building here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-stdio-server)
->
-> For more information, see the [MCP Server Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) reference documentation.
-> For manual MCP Server implementation, refer to the [MCP Server Java SDK documentation](https://java.sdk.modelcontextprotocol.io/).
->
-> ### Logging in MCP Servers
->
-> When implementing MCP servers, be careful about how you handle logging:
->
-> **For STDIO-based servers:** Never use `System.out.println()` or `System.out.print()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.
->
-> **For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
->
-> ### Best Practices
->
-> * Use a logging library that writes to stderr or files.
-> * Ensure any configured logging library will not write to stdout.
->
-> ### System requirements
->
-> * Java 17 or higher installed.
-> * [Spring Boot 4.1.x](https://docs.spring.io/spring-boot/installing.html) or higher
->
-> ### Set up your environment
->
-> Use the [Spring Initializer](https://start.spring.io/) to bootstrap the project.
->
-> You will need to add the following dependencies:
->
-> ```xml Maven theme={null}
-> <dependencies>
->       <dependency>
->           <groupId>org.springframework.ai</groupId>
->           <artifactId>spring-ai-starter-mcp-server</artifactId>
->       </dependency>
->
->       <dependency>
->           <groupId>org.springframework</groupId>
->           <artifactId>spring-web</artifactId>
->       </dependency>
-> </dependencies>
-> ```
->
-> ```groovy Gradle theme={null}
-> dependencies {
->   implementation "org.springframework.ai:spring-ai-starter-mcp-server"
->   implementation "org.springframework:spring-web"
-> }
-> ```
->
-> Then configure your application by setting the application properties:
->
-> ```bash application.properties theme={null}
-> spring.main.bannerMode=off
-> logging.pattern.console=
-> ```
->
-> ```yaml application.yml theme={null}
-> logging:
->   pattern:
->     console:
-> spring:
->   main:
->     banner-mode: off
-> ```
->
-> The [Server Configuration Properties](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html#_configuration_properties) documents all available properties.
->
-> Now let's dive into building your server.
->
-> ## Building your server
->
-> ### Weather Service
->
-> Let's implement a [WeatherService.java](https://github.com/spring-projects/spring-ai-examples/blob/main/model-context-protocol/weather/starter-stdio-server/src/main/java/org/springframework/ai/mcp/sample/server/WeatherService.java) that uses a REST client to query the data from the National Weather Service API:
->
-> ```java theme={null}
-> @Service
-> public class WeatherService {
->
-> 	private final RestClient restClient;
->
-> 	public WeatherService() {
-> 		this.restClient = RestClient.builder()
-> 			.baseUrl("https://api.weather.gov")
-> 			.defaultHeader("Accept", "application/geo+json")
-> 			.defaultHeader("User-Agent", "WeatherApiClient/1.0 (your@email.com)")
-> 			.build();
-> 	}
->
->   @Tool(description = "Get weather forecast for a specific latitude/longitude")
->   public String getWeatherForecastByLocation(
->       double latitude,   // Latitude coordinate
->       double longitude   // Longitude coordinate
->   ) {
->       // Returns detailed forecast including:
->       // - Temperature and unit
->       // - Wind speed and direction
->       // - Detailed forecast description
->   }
->
->   @Tool(description = "Get weather alerts for a US state")
->   public String getAlerts(
->       @ToolParam(description = "Two-letter US state code (e.g. CA, NY)") String state
->   ) {
->       // Returns active alerts including:
->       // - Event type
->       // - Affected area
->       // - Severity
->       // - Description
->       // - Safety instructions
->   }
->
->   // ......
-> }
-> ```
->
-> The `@Service` annotation will auto-register the service in your application context.
-> The Spring AI `@Tool` annotation makes it easy to create and maintain MCP tools.
->
-> The auto-configuration will automatically register these tools with the MCP server.
->
-> ### Create your Boot Application
->
-> ```java theme={null}
-> @SpringBootApplication
-> public class McpServerApplication {
->
-> 	public static void main(String[] args) {
-> 		SpringApplication.run(McpServerApplication.class, args);
-> 	}
->
-> 	@Bean
-> 	public ToolCallbackProvider weatherTools(WeatherService weatherService) {
-> 		return  MethodToolCallbackProvider.builder().toolObjects(weatherService).build();
-> 	}
-> }
-> ```
->
-> Uses the `MethodToolCallbackProvider` utils to convert the `@Tool` methods into actionable callbacks used by the MCP server.
->
-> ### Running the server
->
-> Finally, let's build the server:
->
-> ```bash theme={null}
-> ./mvnw clean install
-> ```
->
-> This will generate an `mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar` file within the `target` folder.
->
-> Let's now test your server from an existing MCP host, Claude for Desktop.
->
-> ## Testing your server with Claude for Desktop
->
-> First, make sure you have Claude for Desktop installed.
-> [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
->
-> We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
-> To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
-> Make sure to create the file if it doesn't exist.
->
-> For example, if you have [VS Code](https://code.visualstudio.com/) installed:
->
-> ```bash Linux theme={null}
-> code ~/.config/Claude/claude_desktop_config.json
-> ```
->
-> ```bash macOS theme={null}
-> code ~/Library/Application\ Support/Claude/claude_desktop_config.json
-> ```
->
-> ```powershell Windows theme={null}
-> code $env:AppData\Claude\claude_desktop_config.json
-> ```
->
-> You'll then add your servers in the `mcpServers` key.
-> The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
->
-> In this case, we'll add our single weather server like so:
->
-> ```json macOS/Linux theme={null}
-> {
->   "mcpServers": {
->     "spring-ai-mcp-weather": {
->       "command": "java",
->       "args": [
->         "-Dspring.ai.mcp.server.stdio=true",
->         "-jar",
->         "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
->       ]
->     }
->   }
-> }
-> ```
->
-> ```json Windows theme={null}
-> {
->   "mcpServers": {
->     "spring-ai-mcp-weather": {
->       "command": "java",
->       "args": [
->         "-Dspring.ai.mcp.server.stdio=true",
->         "-jar",
->         "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
->       ]
->     }
->   }
-> }
-> ```
->
-> > [!NOTE]
-> >
-> > Make sure you pass in the absolute path to your server.
->
-> This tells Claude for Desktop:
->
-> 1. There's an MCP server named "spring-ai-mcp-weather"
-> 2. To launch it by running `java -Dspring.ai.mcp.server.stdio=true -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
->
-> Save the file, and restart **Claude for Desktop**.
->
-> ## Testing your server with Java client
->
-> ### Create an MCP Client manually
->
-> Use the `McpClient` to connect to the server:
->
-> ```java theme={null}
-> var stdioParams = ServerParameters.builder("java")
->   .args("-Dspring.ai.mcp.server.stdio=true", "-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
->   .build();
->
-> var stdioTransport = new StdioClientTransport(stdioParams, McpJsonDefaults.getMapper());
->
-> var mcpClient = McpClient.sync(stdioTransport).build();
->
-> mcpClient.initialize();
->
-> ListToolsResult toolsList = mcpClient.listTools();
->
-> CallToolResult weather = mcpClient.callTool(
->   new CallToolRequest("getWeatherForecastByLocation",
->       Map.of("latitude", 47.6062, "longitude", -122.3321)));
->
-> CallToolResult alert = mcpClient.callTool(
->   new CallToolRequest("getAlerts", Map.of("state", "NY")));
->
-> mcpClient.closeGracefully();
-> ```
->
-> ### Use MCP Client Boot Starter
->
-> Create a new boot starter application using the `spring-ai-starter-mcp-client` dependency:
->
-> ```xml theme={null}
-> <dependency>
->     <groupId>org.springframework.ai</groupId>
->     <artifactId>spring-ai-starter-mcp-client</artifactId>
-> </dependency>
-> ```
->
-> and set the `spring.ai.mcp.client.stdio.servers-configuration` property to point to your `claude_desktop_config.json`.
-> You can reuse the existing Anthropic Desktop configuration:
->
-> ```properties theme={null}
-> spring.ai.mcp.client.stdio.servers-configuration=file:PATH/TO/claude_desktop_config.json
-> ```
->
-> When you start your client application, the auto-configuration will automatically create MCP clients from the claude_desktop_config.json.
->
-> For more information, see the [MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html) reference documentation.
->
-> ## More Java MCP Server examples
->
-> The [starter-webflux-server](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-webflux-server) demonstrates how to create an HTTP-based MCP server with the WebFlux starter.
-> Set the `spring.ai.mcp.server.protocol=STREAMABLE` property to serve it over Streamable HTTP.
-> It showcases how to define and register MCP Tools, Resources, and Prompts, using the Spring Boot's auto-configuration capabilities.
-
-> [tab] Kotlin
->
-> > [!NOTE]
-> >
-> > This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
->
-> Let's get started with building our weather server! [You can find the complete code for what we'll be building here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/weather-stdio-server)
->
-> ### Prerequisite knowledge
->
-> This quickstart assumes you have familiarity with:
->
-> * Kotlin
-> * LLMs like Claude
->
-> ### Logging in MCP Servers
->
-> When implementing MCP servers, be careful about how you handle logging:
->
-> **For STDIO-based servers:** Never use `println()`, as it writes to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.
->
-> **For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
->
-> ### Best Practices
->
-> * Use a logging library that writes to stderr or files.
->
-> ### System requirements
->
-> * JDK 17 or higher installed.
->
-> ### Set up your environment
->
-> First, let's install `java` and `gradle` if you haven't already.
-> You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/).
-> Verify your `java` installation:
->
-> ```bash theme={null}
-> java --version
-> ```
->
-> Now, let's create and set up your project:
->
-> ```bash macOS/Linux theme={null}
-> # Create a new directory for our project
-> mkdir weather
-> cd weather
->
-> # Initialize a new kotlin project
-> gradle init
-> ```
->
-> ```powershell Windows theme={null}
-> # Create a new directory for our project
-> md weather
-> cd weather
->
-> # Initialize a new kotlin project
-> gradle init
-> ```
->
-> After running `gradle init`, select **Application** as the project type, **Kotlin** as the programming language.
->
-> Alternatively, you can create a Kotlin application using the [IntelliJ IDEA project wizard](https://kotlinlang.org/docs/jvm-get-started.html).
->
-> After creating the project, replace the contents of your `build.gradle.kts` with:
->
-> ```kotlin build.gradle.kts theme={null}
-> // Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
-> val mcpVersion = "0.16.0"
-> val ktorVersion = "3.2.3"
-> val slf4jVersion = "2.0.17"
->
-> plugins {
->     kotlin("jvm") version "2.3.20"
->     kotlin("plugin.serialization") version "2.3.20"
->     id("com.gradleup.shadow") version "8.3.9"
->     application
-> }
->
-> repositories {
->     mavenCentral()
-> }
->
-> application {
->     mainClass.set("MainKt")
-> }
->
-> dependencies {
->     implementation("io.modelcontextprotocol:kotlin-sdk:$mcpVersion")
->     implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
->     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
->     implementation("io.ktor:ktor-client-cio:$ktorVersion")
->     implementation("org.slf4j:slf4j-simple:$slf4jVersion")
-> }
-> ```
->
-> Verify that everything is set up correctly:
->
-> ```bash theme={null}
-> ./gradlew build
-> ```
->
-> Now let's dive into building your server.
->
-> ## Building your server
->
-> ### Setting up the instance
->
-> Add a server initialization function:
->
-> ```kotlin theme={null}
-> fun runMcpServer() {
->     val server = Server(
->         Implementation(
->             name = "weather",
->             version = "1.0.0",
->         ),
->         ServerOptions(
->             capabilities = ServerCapabilities(tools = ServerCapabilities.Tools(listChanged = true)),
->         ),
->     )
->
->     // register tools on server here
->
->     val transport = StdioServerTransport(
->         System.`in`.asInput(),
->         System.out.asSink().buffered(),
->     )
->
->     runBlocking {
->         val session = server.createSession(transport)
->         val done = Job()
->         session.onClose {
->             done.complete()
->         }
->         done.join()
->     }
-> }
-> ```
->
-> ### Weather API helper functions
->
-> Next, let's add functions and data classes for querying and converting responses from the National Weather Service API:
->
-> ```kotlin theme={null}
-> val httpClient = HttpClient(CIO) {
->     defaultRequest {
->         url("https://api.weather.gov")
->         headers {
->             append("Accept", "application/geo+json")
->             append("User-Agent", "WeatherApiClient/1.0")
->         }
->         contentType(ContentType.Application.Json)
->     }
->     install(ContentNegotiation) {
->         json(Json { ignoreUnknownKeys = true })
->     }
-> }
->
-> // Extension function to fetch weather alerts for a given state
-> suspend fun HttpClient.getAlerts(state: String): List<String> {
->     val alerts = this.get("/alerts/active/area/${state.uppercase()}").body<AlertsResponse>()
->     return alerts.features.map { feature ->
->         """
->             Event: ${feature.properties.event}
->             Area: ${feature.properties.areaDesc}
->             Severity: ${feature.properties.severity}
->             Status: ${feature.properties.status}
->             Headline: ${feature.properties.headline}
->         """.trimIndent()
->     }
-> }
->
-> // Extension function to fetch forecast information for given latitude and longitude
-> suspend fun HttpClient.getForecast(latitude: Double, longitude: Double): List<String> {
->     val points = this.get("/points/$latitude,$longitude").body<PointsResponse>()
->     val forecastUrl = points.properties.forecast ?: error("No forecast URL available")
->     val forecast = this.get(forecastUrl).body<ForecastResponse>()
->     return forecast.properties.periods.map { period ->
->         """
->             ${period.name}:
->             Temperature: ${period.temperature}°${period.temperatureUnit}
->             Wind: ${period.windSpeed} ${period.windDirection}
->             ${period.shortForecast}
->         """.trimIndent()
->     }
-> }
->
-> @Serializable
-> data class PointsResponse(val properties: PointsProperties)
->
-> @Serializable
-> data class PointsProperties(val forecast: String? = null)
->
-> @Serializable
-> data class ForecastResponse(val properties: ForecastProperties)
->
-> @Serializable
-> data class ForecastProperties(val periods: List<ForecastPeriod> = emptyList())
->
-> @Serializable
-> data class ForecastPeriod(
->     val name: String? = null,
->     val temperature: Int? = null,
->     val temperatureUnit: String? = null,
->     val windSpeed: String? = null,
->     val windDirection: String? = null,
->     val shortForecast: String? = null,
-> )
->
-> @Serializable
-> data class AlertsResponse(val features: List<AlertFeature> = emptyList())
->
-> @Serializable
-> data class AlertFeature(val properties: AlertProperties)
->
-> @Serializable
-> data class AlertProperties(
->     val event: String? = null,
->     val areaDesc: String? = null,
->     val severity: String? = null,
->     val status: String? = null,
->     val headline: String? = null,
-> )
-> ```
->
-> ### Implementing tool execution
->
-> The tool execution handler is responsible for actually executing the logic of each tool. Let's add it:
->
-> ```kotlin theme={null}
-> // Register weather tools
->
-> server.addTool(
->     name = "get_alerts",
->     description = "Get weather alerts for a US state. Input is a two-letter US state code (e.g. CA, NY)",
->     inputSchema = ToolSchema(
->         properties = buildJsonObject {
->             putJsonObject("state") {
->                 put("type", "string")
->                 put("description", "Two-letter US state code (e.g. CA, NY)")
->             }
->         },
->         required = listOf("state"),
->     ),
-> ) { request ->
->     val state = request.arguments?.get("state")?.jsonPrimitive?.content
->         ?: return@addTool CallToolResult(
->             content = listOf(TextContent("The 'state' parameter is required.")),
->             isError = true,
->         )
->
->     val alerts = httpClient.getAlerts(state)
->     CallToolResult(content = alerts.map { TextContent(it) })
-> }
->
-> server.addTool(
->     name = "get_forecast",
->     description = "Get weather forecast for a location. Note: only US locations are supported by the NWS API.",
->     inputSchema = ToolSchema(
->         properties = buildJsonObject {
->             putJsonObject("latitude") {
->                 put("type", "number")
->                 put("description", "Latitude of the location")
->             }
->             putJsonObject("longitude") {
->                 put("type", "number")
->                 put("description", "Longitude of the location")
->             }
->         },
->         required = listOf("latitude", "longitude"),
->     ),
-> ) { request ->
->     val latitude = request.arguments?.get("latitude")?.jsonPrimitive?.doubleOrNull
->     val longitude = request.arguments?.get("longitude")?.jsonPrimitive?.doubleOrNull
->     if (latitude == null || longitude == null) {
->         return@addTool CallToolResult(
->             content = listOf(TextContent("The 'latitude' and 'longitude' parameters are required.")),
->             isError = true,
->         )
->     }
->
->     val forecast = httpClient.getForecast(latitude, longitude)
->     CallToolResult(content = forecast.map { TextContent(it) })
-> }
-> ```
->
-> ### Running the server
->
-> Finally, implement the main function to run the server:
->
-> ```kotlin theme={null}
-> fun main() = runMcpServer()
-> ```
->
-> You can run the server directly during development:
->
-> ```bash theme={null}
-> ./gradlew run
-> ```
->
-> For production use, build the shadow JAR:
->
-> ```bash theme={null}
-> ./gradlew build
-> java -jar build/libs/weather-all.jar
-> ```
->
-> Let's now test your server from an existing MCP host, Claude for Desktop.
->
-> ## Testing your server with Claude for Desktop
->
-> First, make sure you have Claude for Desktop installed. [You can install the latest version
-> here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
->
-> We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
-> To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
-> Make sure to create the file if it doesn't exist.
->
-> For example, if you have [VS Code](https://code.visualstudio.com/) installed:
->
-> ```bash Linux theme={null}
-> code ~/.config/Claude/claude_desktop_config.json
-> ```
->
-> ```bash macOS theme={null}
-> code ~/Library/Application\ Support/Claude/claude_desktop_config.json
-> ```
->
-> ```powershell Windows theme={null}
-> code $env:AppData\Claude\claude_desktop_config.json
-> ```
->
-> You'll then add your servers in the `mcpServers` key.
-> The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
->
-> In this case, we'll add our single weather server like so:
->
-> ```json macOS/Linux theme={null}
-> {
->   "mcpServers": {
->     "weather": {
->       "command": "java",
->       "args": [
->         "-jar",
->         "/ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar"
->       ]
->     }
->   }
-> }
-> ```
->
-> ```json Windows theme={null}
-> {
->   "mcpServers": {
->     "weather": {
->       "command": "java",
->       "args": [
->         "-jar",
->         "C:\\PATH\\TO\\PARENT\\FOLDER\\weather\\build\\libs\\weather-all.jar"
->       ]
->     }
->   }
-> }
-> ```
->
-> This tells Claude for Desktop:
->
-> 1. There's an MCP server named "weather"
-> 2. Launch it by running `java -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar`
->
-> Save the file, and restart **Claude for Desktop**.
-
 > [tab] C#
 >
 > Let's get started with building our weather server! [You can find the complete code for what we'll be building here.](https://github.com/modelcontextprotocol/csharp-sdk/tree/main/samples/QuickstartWeatherServer)
@@ -5077,7 +4412,8 @@ This tutorial will primarily focus on tools.
 >
 > ### System requirements
 >
-> * Ruby 2.7 or higher installed.
+> * Ruby 3.4 or higher installed.
+> * You must use the [Ruby MCP SDK](https://github.com/modelcontextprotocol/ruby-sdk) 1.6.0 or higher (see the [SDK documentation](https://ruby.sdk.modelcontextprotocol.io/)).
 >
 > ### Set up your environment
 >
@@ -5135,13 +4471,25 @@ This tutorial will primarily focus on tools.
 >
 > NWS_API_BASE = "https://api.weather.gov"
 > USER_AGENT = "weather-app/1.0"
+>
+> # Hints for hosts: both tools only read data, and they read it from an outside
+> # service (the NWS API). The gem sends all four hints, so set each one
+> # explicitly: its defaults (destructive, not idempotent) suit a tool that writes.
+> WEATHER_TOOL_ANNOTATIONS = {
+>   read_only_hint: true,
+>   destructive_hint: false,
+>   idempotent_hint: true,
+>   open_world_hint: true
+> }.freeze
 > ```
 >
 > The `mcp` gem provides the Model Context Protocol SDK for Ruby, with classes for server implementation and stdio transport.
 >
+> `WEATHER_TOOL_ANNOTATIONS` holds the [annotations](/specification/2026-07-28/schema#toolannotations) that both tools share. They tell a host that the tools only read data, and that the data comes from an outside service, so a host can, for example, run them without asking the user to confirm each call. Annotations are hints, not guarantees: a host should rely on them only for servers it trusts.
+>
 > ### Helper methods
 >
-> Next, let's add helper methods for querying and formatting data from the National Weather Service API:
+> Next, let's add helper methods for querying the National Weather Service API, formatting alerts and reporting errors:
 >
 > ```ruby theme={null}
 > module HelperMethods
@@ -5151,114 +4499,224 @@ This tutorial will primarily focus on tools.
 >     request["User-Agent"] = USER_AGENT
 >     request["Accept"] = "application/geo+json"
 >
->     response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+>     response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, read_timeout: 30) do |http|
 >       http.request(request)
 >     end
->
->     raise "HTTP #{response.code}: #{response.message}" unless response.is_a?(Net::HTTPSuccess)
+>     return unless response.is_a?(Net::HTTPSuccess)
 >
 >     JSON.parse(response.body)
+>   rescue StandardError
+>     nil
 >   end
 >
->   def format_alert(feature)
->     properties = feature["properties"]
->
->     <<~ALERT
->       Event: #{properties["event"] || "Unknown"}
->       Area: #{properties["areaDesc"] || "Unknown"}
->       Severity: #{properties["severity"] || "Unknown"}
->       Description: #{properties["description"] || "No description available"}
->       Instructions: #{properties["instruction"] || "No specific instructions provided"}
+>   def format_alert(alert)
+>     <<~ALERT.chomp
+>       Event: #{alert[:event]}
+>       Area: #{alert[:area]}
+>       Severity: #{alert[:severity]}
+>       Description: #{alert[:description]}
+>       Instructions: #{alert[:instructions]}
 >     ALERT
+>   end
+>
+>   # A tool that declares an output schema MUST return conforming structured
+>   # content, so a failure path has to be an error result rather than a bare
+>   # text one. Error results are exempt from output schema validation.
+>   def error_response(text)
+>     MCP::Tool::Response.new([{ type: "text", text: text }], error: true)
 >   end
 > end
 > ```
 >
 > ### Implementing tool execution
 >
-> Now let's define our tool classes. Each tool subclasses `MCP::Tool` and implements the tool logic:
+> Now let's define our tool classes. Each tool subclasses `MCP::Tool`, describes itself with class-level declarations, and implements its logic in a `call` class method. Let's start with `get_alerts`:
 >
 > ```ruby theme={null}
 > class GetAlerts < MCP::Tool
 >   extend HelperMethods
 >
 >   tool_name "get_alerts"
->   description "Get weather alerts for a US state"
+>   title "Get Weather Alerts"
+>   description "Get weather alerts for a US state."
+>   annotations(**WEATHER_TOOL_ANNOTATIONS)
 >   input_schema(
 >     properties: {
 >       state: {
 >         type: "string",
+>         minLength: 2,
+>         maxLength: 2,
 >         description: "Two-letter US state code (e.g. CA, NY)"
 >       }
 >     },
 >     required: ["state"]
 >   )
 >
->   def self.call(state:)
->     url = "#{NWS_API_BASE}/alerts/active/area/#{state.upcase}"
->     data = make_nws_request(url)
+>   output_schema(
+>     properties: {
+>       alerts: {
+>         type: "array",
+>         description: "Active alerts, empty if there are none",
+>         items: {
+>           type: "object",
+>           properties: {
+>             event: { type: "string", description: "The kind of weather event" },
+>             area: { type: "string", description: "The area the alert covers" },
+>             severity: { type: "string", description: "How severe the event is" },
+>             description: { type: "string", description: "What is happening" },
+>             instructions: { type: "string", description: "What people in the area should do" }
+>           },
+>           required: ["event", "area", "severity", "description", "instructions"]
+>         }
+>       }
+>     },
+>     required: ["alerts"]
+>   )
 >
->     if data["features"].empty?
->       return MCP::Tool::Response.new([{
->         type: "text",
->         text: "No active alerts for this state."
->       }])
+>   class << self
+>     def call(state:, server_context: nil)
+>       state_code = state.upcase
+>       data = make_nws_request("#{NWS_API_BASE}/alerts/active/area/#{state_code}")
+>       return error_response("Unable to fetch alerts for #{state_code}.") unless data.is_a?(Hash) && data["features"]
+>
+>       # No alerts is an empty list, not an error.
+>       alerts = data["features"].map do |feature|
+>         properties = feature["properties"] || {}
+>         {
+>           event: properties["event"] || "Unknown",
+>           area: properties["areaDesc"] || "Unknown",
+>           severity: properties["severity"] || "Unknown",
+>           description: properties["description"] || "No description available",
+>           instructions: properties["instruction"] || "No specific instructions provided"
+>         }
+>       end
+>
+>       text = if alerts.empty?
+>         "No active alerts for #{state_code}."
+>       else
+>         alerts.map { |alert| format_alert(alert) }.join("\n---\n")
+>       end
+>
+>       MCP::Tool::Response.new(
+>         [{ type: "text", text: text }],
+>         structured_content: { alerts: alerts }
+>       )
 >     end
->
->     alerts = data["features"].map { |feature| format_alert(feature) }
->     MCP::Tool::Response.new([{
->       type: "text",
->       text: alerts.join("\n---\n")
->     }])
 >   end
 > end
+> ```
 >
+> The `output_schema` tells clients what shape of data to expect, and each `description` explains a field to whoever reads the schema. `get_alerts` wraps its list in an object because clients that use protocol version 2025-11-25 or earlier only accept an object at the top level of an output schema.
+>
+> Then add `get_forecast`:
+>
+> ```ruby theme={null}
 > class GetForecast < MCP::Tool
 >   extend HelperMethods
 >
 >   tool_name "get_forecast"
->   description "Get weather forecast for a location"
+>   title "Get Weather Forecast"
+>   description "Get weather forecast for a location."
+>   annotations(**WEATHER_TOOL_ANNOTATIONS)
 >   input_schema(
 >     properties: {
 >       latitude: {
 >         type: "number",
+>         minimum: -90,
+>         maximum: 90,
 >         description: "Latitude of the location"
 >       },
 >       longitude: {
 >         type: "number",
+>         minimum: -180,
+>         maximum: 180,
 >         description: "Longitude of the location"
 >       }
 >     },
 >     required: ["latitude", "longitude"]
 >   )
 >
->   def self.call(latitude:, longitude:)
->     # First get the forecast grid endpoint.
->     points_url = "#{NWS_API_BASE}/points/#{latitude},#{longitude}"
->     points_data = make_nws_request(points_url)
+>   output_schema(
+>     type: "object",
+>     properties: {
+>       latitude: { type: "number", description: "Latitude the forecast is for" },
+>       longitude: { type: "number", description: "Longitude the forecast is for" },
+>       periods: {
+>         type: "array",
+>         description: "The forecast periods, soonest first",
+>         items: {
+>           type: "object",
+>           properties: {
+>             name: { type: "string" },
+>             temperature: { type: "integer" },
+>             temperature_unit: { type: "string" },
+>             wind_speed: { type: "string" },
+>             wind_direction: { type: "string" },
+>             detailed_forecast: { type: "string" }
+>           },
+>           required: ["name", "temperature", "temperature_unit", "wind_speed", "wind_direction", "detailed_forecast"]
+>         }
+>       }
+>     },
+>     required: ["latitude", "longitude", "periods"]
+>   )
 >
->     # Get the forecast URL from the points response.
->     forecast_url = points_data["properties"]["forecast"]
->     forecast_data = make_nws_request(forecast_url)
+>   class << self
+>     def call(latitude:, longitude:, server_context: nil)
+>       # First get the forecast grid endpoint. NWS redirects coordinates with more
+>       # than 4 decimal places, so round them.
+>       points_data = make_nws_request(format("%s/points/%.4f,%.4f", NWS_API_BASE, latitude, longitude))
+>       forecast_url = points_data.dig("properties", "forecast") if points_data.is_a?(Hash)
+>       return error_response("Unable to fetch forecast data for this location.") unless forecast_url
 >
->     # Format the periods into a readable forecast.
->     periods = forecast_data["properties"]["periods"]
->     forecasts = periods.first(5).map do |period|
->       <<~FORECAST
->         #{period["name"]}:
->         Temperature: #{period["temperature"]}°#{period["temperatureUnit"]}
->         Wind: #{period["windSpeed"]} #{period["windDirection"]}
->         Forecast: #{period["detailedForecast"]}
->       FORECAST
+>       forecast_data = make_nws_request(forecast_url)
+>       return error_response("Unable to fetch detailed forecast.") unless forecast_data.is_a?(Hash)
+>
+>       # Only show the next 5 periods.
+>       periods = (forecast_data.dig("properties", "periods") || []).first(5)
+>       return error_response("No forecast periods available.") if periods.empty?
+>
+>       forecast = {
+>         latitude: latitude,
+>         longitude: longitude,
+>         periods: periods.map do |period|
+>           {
+>             name: period["name"],
+>             temperature: period["temperature"],
+>             temperature_unit: period["temperatureUnit"],
+>             wind_speed: period["windSpeed"],
+>             wind_direction: period["windDirection"],
+>             detailed_forecast: period["detailedForecast"]
+>           }
+>         end
+>       }
+>
+>       text = forecast[:periods].map do |period|
+>         <<~FORECAST.chomp
+>           #{period[:name]}:
+>           Temperature: #{period[:temperature]}°#{period[:temperature_unit]}
+>           Wind: #{period[:wind_speed]} #{period[:wind_direction]}
+>           Forecast: #{period[:detailed_forecast]}
+>         FORECAST
+>       end.join("\n---\n")
+>
+>       MCP::Tool::Response.new(
+>         [{ type: "text", text: text }],
+>         structured_content: forecast
+>       )
 >     end
->
->     MCP::Tool::Response.new([{
->       type: "text",
->       text: forecasts.join("\n---\n")
->     }])
 >   end
 > end
 > ```
+>
+> Each tool returns its result in two forms:
+>
+> * `content`, the first argument of `MCP::Tool::Response.new`, holds text for the model to read.
+> * `structured_content` holds the same data as JSON that matches the tool's output schema, for applications to use directly. See [Structured Content](/specification/2026-07-28/server/tools#structured-content) in the specification.
+>
+> The constraints in each `input_schema`, such as `minimum: -90`, become part of the schema that clients see, and the SDK rejects a call that breaks them before your code runs.
+>
+> When a request to the weather service fails, the tool returns `error_response`. The client receives it as a tool result marked as an error, so the model can see what went wrong.
 >
 > ### Running the server
 >
@@ -5268,12 +4726,16 @@ This tutorial will primarily focus on tools.
 > server = MCP::Server.new(
 >   name: "weather",
 >   version: "1.0.0",
->   tools: [GetAlerts, GetForecast]
+>   tools: [GetAlerts, GetForecast],
+>   # The gem otherwise advertises prompts, resources and logging as well.
+>   capabilities: { tools: {} }
 > )
 >
 > transport = MCP::Server::Transports::StdioTransport.new(server)
 > transport.open
 > ```
+>
+> `capabilities` tells clients what the server offers. This one has only tools, so it lists nothing else.
 >
 > Your server is complete! Run `bundle exec ruby weather.rb` to start the MCP server, which will listen for messages from MCP hosts.
 >
@@ -6281,6 +5743,671 @@ This tutorial will primarily focus on tools.
 >
 > 1. There's an MCP server named "weather"
 > 2. Launch it by running the compiled binary at the specified path
+>
+> Save the file, and restart **Claude for Desktop**.
+
+> [tab] Java
+>
+> > [!NOTE]
+> >
+> > This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Java SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
+>
+> > [!NOTE]
+> >
+> > This is a quickstart demo based on Spring AI MCP auto-configuration and boot starters.
+> > To learn how to create sync and async MCP Servers, manually, consult the [Java SDK Server](https://java.sdk.modelcontextprotocol.io/) documentation.
+>
+> Let's get started with building our weather server!
+> [You can find the complete code for what we'll be building here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-stdio-server)
+>
+> For more information, see the [MCP Server Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) reference documentation.
+> For manual MCP Server implementation, refer to the [MCP Server Java SDK documentation](https://java.sdk.modelcontextprotocol.io/).
+>
+> ### Logging in MCP Servers
+>
+> When implementing MCP servers, be careful about how you handle logging:
+>
+> **For STDIO-based servers:** Never use `System.out.println()` or `System.out.print()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.
+>
+> **For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
+>
+> ### Best Practices
+>
+> * Use a logging library that writes to stderr or files.
+> * Ensure any configured logging library will not write to stdout.
+>
+> ### System requirements
+>
+> * Java 17 or higher installed.
+> * [Spring Boot 4.1.x](https://docs.spring.io/spring-boot/installing.html) or higher
+>
+> ### Set up your environment
+>
+> Use the [Spring Initializer](https://start.spring.io/) to bootstrap the project.
+>
+> You will need to add the following dependencies:
+>
+> ```xml Maven theme={null}
+> <dependencies>
+>       <dependency>
+>           <groupId>org.springframework.ai</groupId>
+>           <artifactId>spring-ai-starter-mcp-server</artifactId>
+>       </dependency>
+>
+>       <dependency>
+>           <groupId>org.springframework</groupId>
+>           <artifactId>spring-web</artifactId>
+>       </dependency>
+> </dependencies>
+> ```
+>
+> ```groovy Gradle theme={null}
+> dependencies {
+>   implementation "org.springframework.ai:spring-ai-starter-mcp-server"
+>   implementation "org.springframework:spring-web"
+> }
+> ```
+>
+> Then configure your application by setting the application properties:
+>
+> ```bash application.properties theme={null}
+> spring.main.bannerMode=off
+> logging.pattern.console=
+> ```
+>
+> ```yaml application.yml theme={null}
+> logging:
+>   pattern:
+>     console:
+> spring:
+>   main:
+>     banner-mode: off
+> ```
+>
+> The [Server Configuration Properties](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html#_configuration_properties) documents all available properties.
+>
+> Now let's dive into building your server.
+>
+> ## Building your server
+>
+> ### Weather Service
+>
+> Let's implement a [WeatherService.java](https://github.com/spring-projects/spring-ai-examples/blob/main/model-context-protocol/weather/starter-stdio-server/src/main/java/org/springframework/ai/mcp/sample/server/WeatherService.java) that uses a REST client to query the data from the National Weather Service API:
+>
+> ```java theme={null}
+> @Service
+> public class WeatherService {
+>
+> 	private final RestClient restClient;
+>
+> 	public WeatherService() {
+> 		this.restClient = RestClient.builder()
+> 			.baseUrl("https://api.weather.gov")
+> 			.defaultHeader("Accept", "application/geo+json")
+> 			.defaultHeader("User-Agent", "WeatherApiClient/1.0 (your@email.com)")
+> 			.build();
+> 	}
+>
+>   @Tool(description = "Get weather forecast for a specific latitude/longitude")
+>   public String getWeatherForecastByLocation(
+>       double latitude,   // Latitude coordinate
+>       double longitude   // Longitude coordinate
+>   ) {
+>       // Returns detailed forecast including:
+>       // - Temperature and unit
+>       // - Wind speed and direction
+>       // - Detailed forecast description
+>   }
+>
+>   @Tool(description = "Get weather alerts for a US state")
+>   public String getAlerts(
+>       @ToolParam(description = "Two-letter US state code (e.g. CA, NY)") String state
+>   ) {
+>       // Returns active alerts including:
+>       // - Event type
+>       // - Affected area
+>       // - Severity
+>       // - Description
+>       // - Safety instructions
+>   }
+>
+>   // ......
+> }
+> ```
+>
+> The `@Service` annotation will auto-register the service in your application context.
+> The Spring AI `@Tool` annotation makes it easy to create and maintain MCP tools.
+>
+> The auto-configuration will automatically register these tools with the MCP server.
+>
+> ### Create your Boot Application
+>
+> ```java theme={null}
+> @SpringBootApplication
+> public class McpServerApplication {
+>
+> 	public static void main(String[] args) {
+> 		SpringApplication.run(McpServerApplication.class, args);
+> 	}
+>
+> 	@Bean
+> 	public ToolCallbackProvider weatherTools(WeatherService weatherService) {
+> 		return  MethodToolCallbackProvider.builder().toolObjects(weatherService).build();
+> 	}
+> }
+> ```
+>
+> Uses the `MethodToolCallbackProvider` utils to convert the `@Tool` methods into actionable callbacks used by the MCP server.
+>
+> ### Running the server
+>
+> Finally, let's build the server:
+>
+> ```bash theme={null}
+> ./mvnw clean install
+> ```
+>
+> This will generate an `mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar` file within the `target` folder.
+>
+> Let's now test your server from an existing MCP host, Claude for Desktop.
+>
+> ## Testing your server with Claude for Desktop
+>
+> First, make sure you have Claude for Desktop installed.
+> [You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
+>
+> We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
+> To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
+> Make sure to create the file if it doesn't exist.
+>
+> For example, if you have [VS Code](https://code.visualstudio.com/) installed:
+>
+> ```bash Linux theme={null}
+> code ~/.config/Claude/claude_desktop_config.json
+> ```
+>
+> ```bash macOS theme={null}
+> code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+> ```
+>
+> ```powershell Windows theme={null}
+> code $env:AppData\Claude\claude_desktop_config.json
+> ```
+>
+> You'll then add your servers in the `mcpServers` key.
+> The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
+>
+> In this case, we'll add our single weather server like so:
+>
+> ```json macOS/Linux theme={null}
+> {
+>   "mcpServers": {
+>     "spring-ai-mcp-weather": {
+>       "command": "java",
+>       "args": [
+>         "-Dspring.ai.mcp.server.stdio=true",
+>         "-jar",
+>         "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
+>       ]
+>     }
+>   }
+> }
+> ```
+>
+> ```json Windows theme={null}
+> {
+>   "mcpServers": {
+>     "spring-ai-mcp-weather": {
+>       "command": "java",
+>       "args": [
+>         "-Dspring.ai.mcp.server.stdio=true",
+>         "-jar",
+>         "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
+>       ]
+>     }
+>   }
+> }
+> ```
+>
+> > [!NOTE]
+> >
+> > Make sure you pass in the absolute path to your server.
+>
+> This tells Claude for Desktop:
+>
+> 1. There's an MCP server named "spring-ai-mcp-weather"
+> 2. To launch it by running `java -Dspring.ai.mcp.server.stdio=true -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
+>
+> Save the file, and restart **Claude for Desktop**.
+>
+> ## Testing your server with Java client
+>
+> ### Create an MCP Client manually
+>
+> Use the `McpClient` to connect to the server:
+>
+> ```java theme={null}
+> var stdioParams = ServerParameters.builder("java")
+>   .args("-Dspring.ai.mcp.server.stdio=true", "-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
+>   .build();
+>
+> var stdioTransport = new StdioClientTransport(stdioParams, McpJsonDefaults.getMapper());
+>
+> var mcpClient = McpClient.sync(stdioTransport).build();
+>
+> mcpClient.initialize();
+>
+> ListToolsResult toolsList = mcpClient.listTools();
+>
+> CallToolResult weather = mcpClient.callTool(
+>   new CallToolRequest("getWeatherForecastByLocation",
+>       Map.of("latitude", 47.6062, "longitude", -122.3321)));
+>
+> CallToolResult alert = mcpClient.callTool(
+>   new CallToolRequest("getAlerts", Map.of("state", "NY")));
+>
+> mcpClient.closeGracefully();
+> ```
+>
+> ### Use MCP Client Boot Starter
+>
+> Create a new boot starter application using the `spring-ai-starter-mcp-client` dependency:
+>
+> ```xml theme={null}
+> <dependency>
+>     <groupId>org.springframework.ai</groupId>
+>     <artifactId>spring-ai-starter-mcp-client</artifactId>
+> </dependency>
+> ```
+>
+> and set the `spring.ai.mcp.client.stdio.servers-configuration` property to point to your `claude_desktop_config.json`.
+> You can reuse the existing Anthropic Desktop configuration:
+>
+> ```properties theme={null}
+> spring.ai.mcp.client.stdio.servers-configuration=file:PATH/TO/claude_desktop_config.json
+> ```
+>
+> When you start your client application, the auto-configuration will automatically create MCP clients from the claude_desktop_config.json.
+>
+> For more information, see the [MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html) reference documentation.
+>
+> ## More Java MCP Server examples
+>
+> The [starter-webflux-server](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-webflux-server) demonstrates how to create an HTTP-based MCP server with the WebFlux starter.
+> Set the `spring.ai.mcp.server.protocol=STREAMABLE` property to serve it over Streamable HTTP.
+> It showcases how to define and register MCP Tools, Resources, and Prompts, using the Spring Boot's auto-configuration capabilities.
+
+> [tab] Kotlin
+>
+> > [!NOTE]
+> >
+> > This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions).
+>
+> Let's get started with building our weather server! [You can find the complete code for what we'll be building here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/weather-stdio-server)
+>
+> ### Prerequisite knowledge
+>
+> This quickstart assumes you have familiarity with:
+>
+> * Kotlin
+> * LLMs like Claude
+>
+> ### Logging in MCP Servers
+>
+> When implementing MCP servers, be careful about how you handle logging:
+>
+> **For STDIO-based servers:** Never use `println()`, as it writes to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.
+>
+> **For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
+>
+> ### Best Practices
+>
+> * Use a logging library that writes to stderr or files.
+>
+> ### System requirements
+>
+> * JDK 17 or higher installed.
+>
+> ### Set up your environment
+>
+> First, let's install `java` and `gradle` if you haven't already.
+> You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/).
+> Verify your `java` installation:
+>
+> ```bash theme={null}
+> java --version
+> ```
+>
+> Now, let's create and set up your project:
+>
+> ```bash macOS/Linux theme={null}
+> # Create a new directory for our project
+> mkdir weather
+> cd weather
+>
+> # Initialize a new kotlin project
+> gradle init
+> ```
+>
+> ```powershell Windows theme={null}
+> # Create a new directory for our project
+> md weather
+> cd weather
+>
+> # Initialize a new kotlin project
+> gradle init
+> ```
+>
+> After running `gradle init`, select **Application** as the project type, **Kotlin** as the programming language.
+>
+> Alternatively, you can create a Kotlin application using the [IntelliJ IDEA project wizard](https://kotlinlang.org/docs/jvm-get-started.html).
+>
+> After creating the project, replace the contents of your `build.gradle.kts` with:
+>
+> ```kotlin build.gradle.kts theme={null}
+> // Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
+> val mcpVersion = "0.16.0"
+> val ktorVersion = "3.2.3"
+> val slf4jVersion = "2.0.17"
+>
+> plugins {
+>     kotlin("jvm") version "2.3.20"
+>     kotlin("plugin.serialization") version "2.3.20"
+>     id("com.gradleup.shadow") version "8.3.9"
+>     application
+> }
+>
+> repositories {
+>     mavenCentral()
+> }
+>
+> application {
+>     mainClass.set("MainKt")
+> }
+>
+> dependencies {
+>     implementation("io.modelcontextprotocol:kotlin-sdk:$mcpVersion")
+>     implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+>     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+>     implementation("io.ktor:ktor-client-cio:$ktorVersion")
+>     implementation("org.slf4j:slf4j-simple:$slf4jVersion")
+> }
+> ```
+>
+> Verify that everything is set up correctly:
+>
+> ```bash theme={null}
+> ./gradlew build
+> ```
+>
+> Now let's dive into building your server.
+>
+> ## Building your server
+>
+> ### Setting up the instance
+>
+> Add a server initialization function:
+>
+> ```kotlin theme={null}
+> fun runMcpServer() {
+>     val server = Server(
+>         Implementation(
+>             name = "weather",
+>             version = "1.0.0",
+>         ),
+>         ServerOptions(
+>             capabilities = ServerCapabilities(tools = ServerCapabilities.Tools(listChanged = true)),
+>         ),
+>     )
+>
+>     // register tools on server here
+>
+>     val transport = StdioServerTransport(
+>         System.`in`.asInput(),
+>         System.out.asSink().buffered(),
+>     )
+>
+>     runBlocking {
+>         val session = server.createSession(transport)
+>         val done = Job()
+>         session.onClose {
+>             done.complete()
+>         }
+>         done.join()
+>     }
+> }
+> ```
+>
+> ### Weather API helper functions
+>
+> Next, let's add functions and data classes for querying and converting responses from the National Weather Service API:
+>
+> ```kotlin theme={null}
+> val httpClient = HttpClient(CIO) {
+>     defaultRequest {
+>         url("https://api.weather.gov")
+>         headers {
+>             append("Accept", "application/geo+json")
+>             append("User-Agent", "WeatherApiClient/1.0")
+>         }
+>         contentType(ContentType.Application.Json)
+>     }
+>     install(ContentNegotiation) {
+>         json(Json { ignoreUnknownKeys = true })
+>     }
+> }
+>
+> // Extension function to fetch weather alerts for a given state
+> suspend fun HttpClient.getAlerts(state: String): List<String> {
+>     val alerts = this.get("/alerts/active/area/${state.uppercase()}").body<AlertsResponse>()
+>     return alerts.features.map { feature ->
+>         """
+>             Event: ${feature.properties.event}
+>             Area: ${feature.properties.areaDesc}
+>             Severity: ${feature.properties.severity}
+>             Status: ${feature.properties.status}
+>             Headline: ${feature.properties.headline}
+>         """.trimIndent()
+>     }
+> }
+>
+> // Extension function to fetch forecast information for given latitude and longitude
+> suspend fun HttpClient.getForecast(latitude: Double, longitude: Double): List<String> {
+>     val points = this.get("/points/$latitude,$longitude").body<PointsResponse>()
+>     val forecastUrl = points.properties.forecast ?: error("No forecast URL available")
+>     val forecast = this.get(forecastUrl).body<ForecastResponse>()
+>     return forecast.properties.periods.map { period ->
+>         """
+>             ${period.name}:
+>             Temperature: ${period.temperature}°${period.temperatureUnit}
+>             Wind: ${period.windSpeed} ${period.windDirection}
+>             ${period.shortForecast}
+>         """.trimIndent()
+>     }
+> }
+>
+> @Serializable
+> data class PointsResponse(val properties: PointsProperties)
+>
+> @Serializable
+> data class PointsProperties(val forecast: String? = null)
+>
+> @Serializable
+> data class ForecastResponse(val properties: ForecastProperties)
+>
+> @Serializable
+> data class ForecastProperties(val periods: List<ForecastPeriod> = emptyList())
+>
+> @Serializable
+> data class ForecastPeriod(
+>     val name: String? = null,
+>     val temperature: Int? = null,
+>     val temperatureUnit: String? = null,
+>     val windSpeed: String? = null,
+>     val windDirection: String? = null,
+>     val shortForecast: String? = null,
+> )
+>
+> @Serializable
+> data class AlertsResponse(val features: List<AlertFeature> = emptyList())
+>
+> @Serializable
+> data class AlertFeature(val properties: AlertProperties)
+>
+> @Serializable
+> data class AlertProperties(
+>     val event: String? = null,
+>     val areaDesc: String? = null,
+>     val severity: String? = null,
+>     val status: String? = null,
+>     val headline: String? = null,
+> )
+> ```
+>
+> ### Implementing tool execution
+>
+> The tool execution handler is responsible for actually executing the logic of each tool. Let's add it:
+>
+> ```kotlin theme={null}
+> // Register weather tools
+>
+> server.addTool(
+>     name = "get_alerts",
+>     description = "Get weather alerts for a US state. Input is a two-letter US state code (e.g. CA, NY)",
+>     inputSchema = ToolSchema(
+>         properties = buildJsonObject {
+>             putJsonObject("state") {
+>                 put("type", "string")
+>                 put("description", "Two-letter US state code (e.g. CA, NY)")
+>             }
+>         },
+>         required = listOf("state"),
+>     ),
+> ) { request ->
+>     val state = request.arguments?.get("state")?.jsonPrimitive?.content
+>         ?: return@addTool CallToolResult(
+>             content = listOf(TextContent("The 'state' parameter is required.")),
+>             isError = true,
+>         )
+>
+>     val alerts = httpClient.getAlerts(state)
+>     CallToolResult(content = alerts.map { TextContent(it) })
+> }
+>
+> server.addTool(
+>     name = "get_forecast",
+>     description = "Get weather forecast for a location. Note: only US locations are supported by the NWS API.",
+>     inputSchema = ToolSchema(
+>         properties = buildJsonObject {
+>             putJsonObject("latitude") {
+>                 put("type", "number")
+>                 put("description", "Latitude of the location")
+>             }
+>             putJsonObject("longitude") {
+>                 put("type", "number")
+>                 put("description", "Longitude of the location")
+>             }
+>         },
+>         required = listOf("latitude", "longitude"),
+>     ),
+> ) { request ->
+>     val latitude = request.arguments?.get("latitude")?.jsonPrimitive?.doubleOrNull
+>     val longitude = request.arguments?.get("longitude")?.jsonPrimitive?.doubleOrNull
+>     if (latitude == null || longitude == null) {
+>         return@addTool CallToolResult(
+>             content = listOf(TextContent("The 'latitude' and 'longitude' parameters are required.")),
+>             isError = true,
+>         )
+>     }
+>
+>     val forecast = httpClient.getForecast(latitude, longitude)
+>     CallToolResult(content = forecast.map { TextContent(it) })
+> }
+> ```
+>
+> ### Running the server
+>
+> Finally, implement the main function to run the server:
+>
+> ```kotlin theme={null}
+> fun main() = runMcpServer()
+> ```
+>
+> You can run the server directly during development:
+>
+> ```bash theme={null}
+> ./gradlew run
+> ```
+>
+> For production use, build the shadow JAR:
+>
+> ```bash theme={null}
+> ./gradlew build
+> java -jar build/libs/weather-all.jar
+> ```
+>
+> Let's now test your server from an existing MCP host, Claude for Desktop.
+>
+> ## Testing your server with Claude for Desktop
+>
+> First, make sure you have Claude for Desktop installed. [You can install the latest version
+> here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
+>
+> We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
+> To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
+> Make sure to create the file if it doesn't exist.
+>
+> For example, if you have [VS Code](https://code.visualstudio.com/) installed:
+>
+> ```bash Linux theme={null}
+> code ~/.config/Claude/claude_desktop_config.json
+> ```
+>
+> ```bash macOS theme={null}
+> code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+> ```
+>
+> ```powershell Windows theme={null}
+> code $env:AppData\Claude\claude_desktop_config.json
+> ```
+>
+> You'll then add your servers in the `mcpServers` key.
+> The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
+>
+> In this case, we'll add our single weather server like so:
+>
+> ```json macOS/Linux theme={null}
+> {
+>   "mcpServers": {
+>     "weather": {
+>       "command": "java",
+>       "args": [
+>         "-jar",
+>         "/ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar"
+>       ]
+>     }
+>   }
+> }
+> ```
+>
+> ```json Windows theme={null}
+> {
+>   "mcpServers": {
+>     "weather": {
+>       "command": "java",
+>       "args": [
+>         "-jar",
+>         "C:\\PATH\\TO\\PARENT\\FOLDER\\weather\\build\\libs\\weather-all.jar"
+>       ]
+>     }
+>   }
+> }
+> ```
+>
+> This tells Claude for Desktop:
+>
+> 1. There's an MCP server named "weather"
+> 2. Launch it by running `java -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar`
 >
 > Save the file, and restart **Claude for Desktop**.
 
